@@ -1,0 +1,633 @@
+{
+  "installed": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "476e88054ce84bc7faf7b9802b95a8e6689e69f04c592068f4f720371ea7bc56",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+    "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ],
+    "compose_sha256": "ed551f1886d0e5e47774196000761b7e515567bef4c59616e7ad4e08776c2443",
+    "rollback_sha256": "d2044d5702f6e12823c90bec64f18b552f294f9c1cabd552c509c4d5153d6f7f"
+  },
+  "scope": "Supplementary live diagnostics; no pooled suite TTCR. Final failed snapshots rechecked in isolated CPU guests against their original digests where possible. One protected file change rejected; no reconstruction of unretained files.",
+  "wide": {
+    "date": "2026-12-12 UTC",
+    "scope": "amude 4x Vega20 gfx906, R12, isolated live loopback BA supplementary advanced-only, max_tokens=8192 within same 16384/task with a fresh process per arm, no boot time in TTCR. Same API alias, PLE shard, tokenizer, DFlash2, expert order and cache policy. B uses a separate Swift pack and target including DFlash target. Generated/decode pooled over all observations, TTCR only on correct tasks.",
+    "controls": {
+      "limits": {
+        "max_output_tokens": 16384,
+        "max_tokens": 8192,
+        "max_tools": 24,
+        "max_turns": 12,
+        "request_timeout": 180.0,
+        "task_timeout": 300.0,
+        "tool_timeout": 20.0
+      },
+      "sampling": {
+        "frequency_penalty": 0.0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "reasoning_effort": "low",
+        "repetition_penalty": 1.0,
+        "seed": 1234,
+        "temperature": 0.0,
+        "top_k": 1,
+        "top_p": 1.0
+      },
+      "implementation_sha256": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+      "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+      "tasks": {
+        "batch-plan": "b8956efce72eaf5de2d6483a01b2e87de74717c312c259144534e92dc1260cfe",
+        "prefix-arena": "f7d1bda3937d643d1ac76ec712d3e88772072c84774fca9263531c050aec65d5",
+        "spec-journal": "baba1f80c2b3a4423a187de857b6d4b26f712568f29e2dcc54668510de015248",
+        "trace-rollup": "67af1a249ddf316b17618a4c76d69c2b369ad4b97fa4959a9d23331b98c13880"
+      }
+    },
+    "runs": {
+      "b0": {
+        "run_sha256": "e0761d86ee186e79b56891b4457fddab0b4fc6df021774e5f7f33a4d7c711acf",
+        "status": "FAIL",
+        "ttcr_s": null,
+        "identity": {
+          "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+          "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+          "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+        },
+        "tasks": {
+          "prefix-arena": {
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 119.38722396199591,
+            "counts_complete": true,
+            "wall_s": 119.3883284899639,
+            "turns": 7,
+            "tool_calls": 7,
+            "tool_s": 7.452384926029481,
+            "engine_generated": 14254,
+            "decode_ms": 99299.0,
+            "prefill_ms": 12449.5,
+            "fresh_tokens": 10630,
+            "reused_tokens": 63041,
+            "draft_accepted": 9378,
+            "draft_offered": 14800,
+            "tg_tps": 143.5462592775355
+          },
+          "spec-journal": {
+            "status": "failure",
+            "reason": "completion_token_limit",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 62.360017539002,
+            "turns": 3,
+            "tool_calls": 2,
+            "tool_s": 1.7370237340219319,
+            "engine_generated": 8294,
+            "decode_ms": 56439.399999999994,
+            "prefill_ms": 4119.3,
+            "fresh_tokens": 4376,
+            "reused_tokens": 4774,
+            "draft_accepted": 5513,
+            "draft_offered": 8672,
+            "tg_tps": 146.95407817942785
+          },
+          "batch-plan": {
+            "status": "failure",
+            "reason": "BoundaryError",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 74.52649103605654,
+            "turns": 5,
+            "tool_calls": 5,
+            "tool_s": 3.7324528879253194,
+            "engine_generated": 8457,
+            "decode_ms": 60409.600000000006,
+            "prefill_ms": 9331.6,
+            "fresh_tokens": 8541,
+            "reused_tokens": 22217,
+            "draft_accepted": 5444,
+            "draft_offered": 9138,
+            "tg_tps": 139.99430554084117
+          },
+          "trace-rollup": {
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 102.15014757204335,
+            "counts_complete": true,
+            "wall_s": 102.15092981606722,
+            "turns": 9,
+            "tool_calls": 9,
+            "tool_s": 9.049603609833866,
+            "engine_generated": 13828,
+            "decode_ms": 83625.0,
+            "prefill_ms": 9259.9,
+            "fresh_tokens": 11503,
+            "reused_tokens": 86749,
+            "draft_accepted": 9974,
+            "draft_offered": 14537,
+            "tg_tps": 165.35724962630792
+          }
+        }
+      },
+      "a0": {
+        "run_sha256": "efa0e72c75e322aad3ae6ee0c1e94bea8f23098683df682501a35af9e36b38fa",
+        "status": "FAIL",
+        "ttcr_s": null,
+        "identity": {
+          "config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+          "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+          "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+        },
+        "tasks": {
+          "prefix-arena": {
+            "status": "failure",
+            "reason": "completion_token_limit",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 112.35936612496153,
+            "turns": 4,
+            "tool_calls": 3,
+            "tool_s": 2.6553552499972284,
+            "engine_generated": 14493,
+            "decode_ms": 98184.09999999999,
+            "prefill_ms": 11410.099999999999,
+            "fresh_tokens": 9851,
+            "reused_tokens": 7519,
+            "draft_accepted": 9743,
+            "draft_offered": 15519,
+            "tg_tps": 147.61045831249663
+          },
+          "spec-journal": {
+            "status": "failure",
+            "reason": "completion_token_limit",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 106.26083133602515,
+            "turns": 4,
+            "tool_calls": 3,
+            "tool_s": 2.609653146006167,
+            "engine_generated": 14491,
+            "decode_ms": 96043.40000000001,
+            "prefill_ms": 7495.0,
+            "fresh_tokens": 10667,
+            "reused_tokens": 9140,
+            "draft_accepted": 9883,
+            "draft_offered": 15413,
+            "tg_tps": 150.87970646603515
+          },
+          "batch-plan": {
+            "status": "failure",
+            "reason": "completion_token_limit",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 145.97519902302884,
+            "turns": 6,
+            "tool_calls": 5,
+            "tool_s": 4.619495862978511,
+            "engine_generated": 16342,
+            "decode_ms": 120675.2,
+            "prefill_ms": 20497.6,
+            "fresh_tokens": 18606,
+            "reused_tokens": 30498,
+            "draft_accepted": 10355,
+            "draft_offered": 17790,
+            "tg_tps": 135.42136246718465
+          },
+          "trace-rollup": {
+            "status": "failure",
+            "reason": "completion_token_limit",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 131.35893662797753,
+            "turns": 6,
+            "tool_calls": 6,
+            "tool_s": 6.001506961067207,
+            "engine_generated": 16339,
+            "decode_ms": 106399.9,
+            "prefill_ms": 18779.9,
+            "fresh_tokens": 18467,
+            "reused_tokens": 36470,
+            "draft_accepted": 11322,
+            "draft_offered": 17442,
+            "tg_tps": 153.56217440053985
+          }
+        }
+      }
+    },
+    "pairs": [
+      {
+        "labels": [
+          "a0",
+          "b0"
+        ],
+        "same_policy": true,
+        "complete": false,
+        "same_trajectories": 0,
+        "same_final_artifacts": 1
+      }
+    ],
+    "a": {
+      "successes": 0,
+      "generated": 61665,
+      "decode_ms": 421302.6,
+      "pooled_tps": 146.36748028614113,
+      "ttcr_s": null
+    },
+    "b": {
+      "successes": 2,
+      "generated": 44833,
+      "decode_ms": 299773.0,
+      "pooled_tps": 149.55649774996414,
+      "ttcr_s": null
+    },
+    "post_run_oracle": {
+      "a0": {
+        "prefix-arena": {
+          "ok": false,
+          "tests_run": 51,
+          "failed_count": 48,
+          "exit": "completion_token_limit",
+          "sha256": "4f14cc1d629552950b69634ab549ec393e86781e6e4682c7760343d42d4117e7",
+          "public_errors": 3,
+          "held_out_errors": 45
+        },
+        "spec-journal": {
+          "ok": false,
+          "tests_run": 102,
+          "failed_count": 98,
+          "exit": "completion_token_limit",
+          "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+          "public_errors": 4,
+          "held_out_errors": 94
+        },
+        "batch-plan": {
+          "ok": false,
+          "tests_run": 47,
+          "failed_count": 8,
+          "exit": "completion_token_limit",
+          "sha256": "053541cd2264120ec92f7eb41db53b46f43067cf7d8b8fe6c9e7fe12203892bc",
+          "public_errors": 1,
+          "held_out_errors": 7
+        },
+        "trace-rollup": {
+          "ok": false,
+          "tests_run": 69,
+          "failed_count": 4,
+          "exit": "completion_token_limit",
+          "sha256": "5ba5e1f376ec3d85dba271f713ebd9d452ba8091af8086331d1329a46b1456a8",
+          "public_errors": 0,
+          "held_out_errors": 4
+        }
+      },
+      "b0": {
+        "spec-journal": {
+          "ok": false,
+          "tests_run": 102,
+          "failed_count": 98,
+          "exit": "completion_token_limit",
+          "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+          "public_errors": 4,
+          "held_out_errors": 94
+        },
+        "batch-plan": {
+          "exit": "BoundaryError",
+          "reason": "protected task files changed",
+          "sha256": "25857543be1cd9c453a7dcb0b513d6bcf6f2323dc1f7311b2e09195b20419fcb",
+          "rechecked": false
+        }
+      }
+    }
+  },
+  "plain": {
+    "date": "2026-12-12 UTC",
+    "scope": "amude 4x Vega20 gfx906, R12, isolated live loopback AB supplementary advanced-only, reasoning_effort=none, max_tokens=4096 within same 16384/task with a fresh process per arm, no boot time in TTCR. Same API alias, PLE shard, tokenizer, DFlash2, expert order and cache policy. B uses a separate Swift pack and target including DFlash target. Generated/decode pooled over all observations, TTCR only on correct tasks.",
+    "controls": {
+      "limits": {
+        "max_output_tokens": 16384,
+        "max_tokens": 4096,
+        "max_tools": 24,
+        "max_turns": 12,
+        "request_timeout": 180.0,
+        "task_timeout": 300.0,
+        "tool_timeout": 20.0
+      },
+      "sampling": {
+        "frequency_penalty": 0.0,
+        "min_p": 0.0,
+        "presence_penalty": 0.0,
+        "reasoning_effort": "none",
+        "repetition_penalty": 1.0,
+        "seed": 1234,
+        "temperature": 0.0,
+        "top_k": 1,
+        "top_p": 1.0
+      },
+      "implementation_sha256": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+      "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+      "tasks": {
+        "batch-plan": "b8956efce72eaf5de2d6483a01b2e87de74717c312c259144534e92dc1260cfe",
+        "prefix-arena": "f7d1bda3937d643d1ac76ec712d3e88772072c84774fca9263531c050aec65d5",
+        "spec-journal": "baba1f80c2b3a4423a187de857b6d4b26f712568f29e2dcc54668510de015248",
+        "trace-rollup": "67af1a249ddf316b17618a4c76d69c2b369ad4b97fa4959a9d23331b98c13880"
+      }
+    },
+    "runs": {
+      "a0": {
+        "run_sha256": "4bff417bcdf263eab6f6ff04cb73dc83cb1ee0b4f450d9e76e832c858e8b95f2",
+        "status": "FAIL",
+        "ttcr_s": null,
+        "identity": {
+          "config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+          "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+          "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+        },
+        "tasks": {
+          "prefix-arena": {
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 40.72161752404645,
+            "turns": 12,
+            "tool_calls": 12,
+            "tool_s": 12.394507400109433,
+            "engine_generated": 3088,
+            "decode_ms": 18541.1,
+            "prefill_ms": 9566.4,
+            "fresh_tokens": 6006,
+            "reused_tokens": 66027,
+            "draft_accepted": 2276,
+            "draft_offered": 3318,
+            "tg_tps": 166.5489102588304
+          },
+          "spec-journal": {
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 73.70775220391806,
+            "turns": 12,
+            "tool_calls": 13,
+            "tool_s": 13.252073662937619,
+            "engine_generated": 9796,
+            "decode_ms": 49830.8,
+            "prefill_ms": 10347.0,
+            "fresh_tokens": 9676,
+            "reused_tokens": 105864,
+            "draft_accepted": 7662,
+            "draft_offered": 9827,
+            "tg_tps": 196.58524446727725
+          },
+          "batch-plan": {
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 48.581325446022674,
+            "turns": 12,
+            "tool_calls": 12,
+            "tool_s": 12.667544042342342,
+            "engine_generated": 4392,
+            "decode_ms": 26096.2,
+            "prefill_ms": 9595.0,
+            "fresh_tokens": 5780,
+            "reused_tokens": 62633,
+            "draft_accepted": 3197,
+            "draft_offered": 4591,
+            "tg_tps": 168.3003655704662
+          },
+          "trace-rollup": {
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 59.623099228949286,
+            "turns": 12,
+            "tool_calls": 12,
+            "tool_s": 10.98642830690369,
+            "engine_generated": 7086,
+            "decode_ms": 39764.2,
+            "prefill_ms": 8637.7,
+            "fresh_tokens": 6295,
+            "reused_tokens": 61070,
+            "draft_accepted": 5300,
+            "draft_offered": 7307,
+            "tg_tps": 178.20049189974904
+          }
+        }
+      },
+      "b0": {
+        "run_sha256": "a96850862bc2e404b667353815ce0bb1ac30cf6f3147c789dead319c2e65e9cb",
+        "status": "FAIL",
+        "ttcr_s": null,
+        "identity": {
+          "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+          "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+          "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+        },
+        "tasks": {
+          "prefix-arena": {
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 27.39689667103812,
+            "turns": 12,
+            "tool_calls": 12,
+            "tool_s": 11.255033936118707,
+            "engine_generated": 802,
+            "decode_ms": 6265.6,
+            "prefill_ms": 9676.8,
+            "fresh_tokens": 5475,
+            "reused_tokens": 35682,
+            "draft_accepted": 534,
+            "draft_offered": 893,
+            "tg_tps": 128.00051072522982
+          },
+          "spec-journal": {
+            "status": "failure",
+            "reason": "completion_token_limit",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 103.3429099660134,
+            "turns": 11,
+            "tool_calls": 10,
+            "tool_s": 11.008009175071493,
+            "engine_generated": 16384,
+            "decode_ms": 77163.1,
+            "prefill_ms": 14853.1,
+            "fresh_tokens": 14854,
+            "reused_tokens": 136266,
+            "draft_accepted": 13284,
+            "draft_offered": 16070,
+            "tg_tps": 212.32946835987667
+          },
+          "batch-plan": {
+            "status": "timeout",
+            "reason": "TimeoutError",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 42.53629117703531,
+            "turns": 7,
+            "tool_calls": 7,
+            "tool_s": 5.644059526966885,
+            "engine_generated": 2474,
+            "decode_ms": 11835.1,
+            "prefill_ms": 4327.6,
+            "fresh_tokens": 3177,
+            "reused_tokens": 20382,
+            "draft_accepted": 1981,
+            "draft_offered": 2468,
+            "tg_tps": 209.03921386384567
+          },
+          "trace-rollup": {
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "counts_complete": true,
+            "wall_s": 50.950641609029844,
+            "turns": 12,
+            "tool_calls": 16,
+            "tool_s": 14.11356538569089,
+            "engine_generated": 4856,
+            "decode_ms": 28750.9,
+            "prefill_ms": 7842.799999999999,
+            "fresh_tokens": 6633,
+            "reused_tokens": 64005,
+            "draft_accepted": 3589,
+            "draft_offered": 5427,
+            "tg_tps": 168.89906055114795
+          }
+        }
+      }
+    },
+    "pairs": [
+      {
+        "labels": [
+          "a0",
+          "b0"
+        ],
+        "same_policy": true,
+        "complete": false,
+        "same_trajectories": 0,
+        "same_final_artifacts": 0
+      }
+    ],
+    "a": {
+      "successes": 0,
+      "generated": 24362,
+      "decode_ms": 134232.3,
+      "pooled_tps": 181.49134001279873,
+      "ttcr_s": null
+    },
+    "b": {
+      "successes": 0,
+      "generated": 24516,
+      "decode_ms": 124014.70000000001,
+      "pooled_tps": 197.68624203421044,
+      "ttcr_s": null
+    },
+    "post_run_oracle": {
+      "a0": {
+        "prefix-arena": {
+          "ok": false,
+          "tests_run": 51,
+          "failed_count": 24,
+          "exit": "turn_budget",
+          "sha256": "2485bfa835872fa23f3c6cfd199c6072faa55288b8b0fe4d38e6127209ba5e42",
+          "public_errors": 2,
+          "held_out_errors": 22
+        },
+        "spec-journal": {
+          "ok": false,
+          "tests_run": 102,
+          "failed_count": 47,
+          "exit": "turn_budget",
+          "sha256": "208bb95b79cbf3b259691cf9e56350689a089e818e5590257ca8ac7443b04588",
+          "public_errors": 4,
+          "held_out_errors": 43
+        },
+        "batch-plan": {
+          "ok": false,
+          "tests_run": 47,
+          "failed_count": 36,
+          "exit": "turn_budget",
+          "sha256": "f801bad962b1d2b58b92b5a981297e54713905092d8a2a41e225c786c14a493c",
+          "public_errors": 2,
+          "held_out_errors": 34
+        },
+        "trace-rollup": {
+          "ok": false,
+          "tests_run": 69,
+          "failed_count": 31,
+          "exit": "turn_budget",
+          "sha256": "75a18ecff5123f7928ec2af622c5e15e3e85f17180043d19d3162138c43b1c6b",
+          "public_errors": 3,
+          "held_out_errors": 28
+        }
+      },
+      "b0": {
+        "prefix-arena": {
+          "ok": false,
+          "tests_run": 51,
+          "failed_count": 48,
+          "exit": "turn_budget",
+          "sha256": "4f14cc1d629552950b69634ab549ec393e86781e6e4682c7760343d42d4117e7",
+          "public_errors": 3,
+          "held_out_errors": 45
+        },
+        "spec-journal": {
+          "ok": false,
+          "tests_run": 102,
+          "failed_count": 45,
+          "exit": "completion_token_limit",
+          "sha256": "e08d7642617f00f490fd12c11ef90aaef88ca3067fccf92606cb639c56196804",
+          "public_errors": 3,
+          "held_out_errors": 42
+        },
+        "batch-plan": {
+          "exit": "TimeoutError",
+          "reason": "timeout on isolated oracle",
+          "sha256": "a3cf93f9f18f6fc5f3a880e53febdcb17ea1ced6abeef2df44b433b7b5254c25",
+          "rechecked": true
+        },
+        "trace-rollup": {
+          "ok": false,
+          "tests_run": 69,
+          "failed_count": 26,
+          "exit": "turn_budget",
+          "sha256": "d23d1b4da841b94aec93794811c0477f5618880e19af7ab204764366b550e054",
+          "public_errors": 2,
+          "held_out_errors": 24
+        }
+      }
+    }
+  }
+}

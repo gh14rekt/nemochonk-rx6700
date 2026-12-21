@@ -1,0 +1,580 @@
+{
+  "date": "2026-12-12 UTC+3",
+  "hardware": "amude 4x Vega20 gfx906",
+  "scope": "Direct loopback, pinned e12 frontend and permanent harness. No relay. Per-task TTCR summed, tokens pooled over native decode time. Metadata only.",
+  "baseline": "2026-12-12-architectural-frontier-r6.json",
+  "switches": [
+    "STRATA_DFLASH2_COST_BY_WIDTH",
+    "STRATA_DFLASH2_R6_PRIOR",
+    "STRATA_GDN_FRONT",
+    "STRATA_Q4_ROUTE_WAVE"
+  ],
+  "live": [
+    {
+      "arm": "r7-live0",
+      "run_sha256": "8473a4ce8e07faf7d2123ef6f5ddd6c956923c748844ff3645effcb7c0f4f27b",
+      "identity": {
+        "config_sha256": "ce07a89a65fec957b8e1f4aaba9f28eaeddb1b798890d12bf241398573e710c6",
+        "elf_sha256": "559b04cc7cd4d18d483e48f74917ce586068242b053b12ea5e85c287817d9e84",
+        "source_commit": "fb515b602f2abb4c942afd8cbdca018973accf56"
+      },
+      "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "status": "PASS",
+      "total_ttcr_s": 119.16260925598908,
+      "matched_trajectories_and_workspaces": true,
+      "tasks": [
+        {
+          "task": "stream-usage",
+          "ttcr_s": 19.346337532042526,
+          "tg_tps": 141.90847918616765
+        },
+        {
+          "task": "admission",
+          "ttcr_s": 25.08634316897951,
+          "tg_tps": 152.78989742660983
+        },
+        {
+          "task": "cache-audit",
+          "ttcr_s": 33.58019157394301,
+          "tg_tps": 124.09708248253496
+        },
+        {
+          "task": "retry-debug",
+          "ttcr_s": 41.149736981024034,
+          "tg_tps": 150.72040369165393
+        }
+      ],
+      "tg_tps": 142.41455871535646,
+      "engine_generated": 10513,
+      "fresh_tokens": 9640,
+      "reused_tokens": 71199,
+      "decode_ms": 73819.7,
+      "prefill_ms": 19576.2,
+      "draft_offered": 10817,
+      "draft_accepted": 7467
+    },
+    {
+      "arm": "r7-live1",
+      "run_sha256": "1912a4cb7bc900ff7de030523cfdecb1558046bd756edaae079c6c519cc3eccf",
+      "identity": {
+        "config_sha256": "ce07a89a65fec957b8e1f4aaba9f28eaeddb1b798890d12bf241398573e710c6",
+        "elf_sha256": "559b04cc7cd4d18d483e48f74917ce586068242b053b12ea5e85c287817d9e84",
+        "source_commit": "fb515b602f2abb4c942afd8cbdca018973accf56"
+      },
+      "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "status": "PASS",
+      "total_ttcr_s": 119.16380393202417,
+      "matched_trajectories_and_workspaces": true,
+      "tasks": [
+        {
+          "task": "stream-usage",
+          "ttcr_s": 19.57788321003318,
+          "tg_tps": 142.09670003183248
+        },
+        {
+          "task": "admission",
+          "ttcr_s": 24.976372780976817,
+          "tg_tps": 152.91578097450855
+        },
+        {
+          "task": "cache-audit",
+          "ttcr_s": 33.51861763803754,
+          "tg_tps": 124.52002738448412
+        },
+        {
+          "task": "retry-debug",
+          "ttcr_s": 41.09093030297663,
+          "tg_tps": 150.93034930070047
+        }
+      ],
+      "tg_tps": 142.67664258639246,
+      "engine_generated": 10513,
+      "fresh_tokens": 9640,
+      "reused_tokens": 71199,
+      "decode_ms": 73684.09999999999,
+      "prefill_ms": 19626.0,
+      "draft_offered": 10893,
+      "draft_accepted": 7484
+    }
+  ],
+  "selected": {
+    "generated": 21026,
+    "tg_tps": 142.54548018423932,
+    "ttcr_s": 238.32641318801325
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "14611a04a6b5a725f1dfc57190ff363e479712c08df26b88680e5237e8b95210",
+    "committed_result_finish_usage_prefix_generated_exact": 28,
+    "all_counters_exact": 17,
+    "varying_fields": {
+      "draft_offered": 11,
+      "draft_accepted": 7
+    }
+  },
+  "state": {
+    "status": "WARM_OWN_TARGET_STATE_AND_ROLLBACK_PASS",
+    "requests": {
+      "t1": 13,
+      "dflash": 13,
+      "fresh-replay": 13,
+      "forced-reject": 2
+    },
+    "full_GDN_comparisons": {
+      "t1": 2,
+      "dflash": 14,
+      "fresh-replay": 25,
+      "forced-reject": 2
+    },
+    "forced_rejections": {
+      "cold_rejected_windows": 45,
+      "drafter_ask_arithmetic_tested": false,
+      "payload_sha256": "be9f27b70ccdde32d4de80a62ae65ac0ba647697e841659ec865d1ca8eec569b",
+      "warm_rejected_windows": 1
+    },
+    "scope": "Target state exact at actual warm prefill boundaries; live carry witnessed when enabled; no checkpoint tap restoration claim"
+  },
+  "profile": {
+    "status": "MICRO4_OBSERVER_DIAGNOSTIC",
+    "observer": "9fe8a589d3165e639e9cb8e4615a8371d86598a4be11e5579f6777e70c5702ef",
+    "clean_phase_clean_tps": [
+      145.6356114636566,
+      133.7436179539633,
+      145.83079504025343
+    ],
+    "weighted_ms_per_window": {
+      "activation_quant_ms": 0.0,
+      "commit_emit_ms": 0.29546067415730337,
+      "cpu_ms": 0.0,
+      "draft_ms": 3.0390786516853936,
+      "gpu_reach_wait_ms": 0.0,
+      "jobs_ms": 0.0,
+      "layer_host_ms": 0.0,
+      "plan_ms": 0.0,
+      "staging_ms": 0.10840449438202247,
+      "verify_ms": 22.817438202247192
+    },
+    "windows": 445,
+    "scope": "Warm stream-usage, observer changes width mix (especially T4 to T5); sums over all groups are not critical path. No timing subtraction.",
+    "widths": {
+      "2": {
+        "windows": 20,
+        "mean_ms": {
+          "combine": 0.35111,
+          "gdn_recurrence_subset": 0.47384,
+          "hc_attn": 1.76244,
+          "hc_ffn": 1.75872,
+          "head_hc": 0.04166,
+          "head_input_quantize": 0.00617,
+          "head_matrix": 0.70821,
+          "head_pick": 0.02112,
+          "layer_other": 0.99575,
+          "layer_total": 16.61582,
+          "mixer_including_state": 6.27202,
+          "qsa_attention_subset": 1.04268,
+          "qsa_index_query_norm_rope_subset": 0.09656,
+          "qsa_index_query_projection_subset": 0.14298,
+          "qsa_input_quantize_subset": 0.06069,
+          "qsa_key_value_projection_norm_subset": 0.30964,
+          "qsa_kv_resolve_subset": 0.02818,
+          "qsa_output_gate_subset": 0.06366,
+          "qsa_output_projection_subset": 0.23037,
+          "qsa_output_quantize_subset": 0.05949,
+          "qsa_query_norm_rope_subset": 0.15966,
+          "qsa_query_projection_subset": 0.35695,
+          "qsa_scores_topk_subset": 0.2255,
+          "qsa_state_append_subset": 0.18958,
+          "routed_down": 1.56176,
+          "routed_gu": 2.22397,
+          "routed_hidden_quantize": 0.11871,
+          "routed_input_quantize": 0.24401,
+          "router_and_resident_plan": 0.96476,
+          "shared_dispatch_on_main": 0.12667,
+          "shared_expert_elapsed_subset": 1.38407,
+          "shared_join": 0.2359,
+          "shared_routed_envelope_intersection_subset": 0.06721
+        },
+        "entry_to_final_pick_mean_ms_bounds": [
+          17.685281526676622,
+          17.689624849314956
+        ],
+        "owner_group_mean_ms": [
+          [
+            4.0677
+          ],
+          [
+            4.1515
+          ],
+          [
+            4.0252
+          ],
+          [
+            4.3714
+          ]
+        ]
+      },
+      "3": {
+        "windows": 2,
+        "mean_ms": {
+          "combine": 0.35216,
+          "gdn_recurrence_subset": 0.60112,
+          "hc_attn": 2.06359,
+          "hc_ffn": 2.04999,
+          "head_hc": 0.0484,
+          "head_input_quantize": 0.00576,
+          "head_matrix": 0.84696,
+          "head_pick": 0.02104,
+          "layer_other": 1.23335,
+          "layer_total": 20.20984,
+          "mixer_including_state": 7.62285,
+          "qsa_attention_subset": 1.14464,
+          "qsa_index_query_norm_rope_subset": 0.0944,
+          "qsa_index_query_projection_subset": 0.17952,
+          "qsa_input_quantize_subset": 0.06464,
+          "qsa_key_value_projection_norm_subset": 0.36288,
+          "qsa_kv_resolve_subset": 0.02976,
+          "qsa_output_gate_subset": 0.06392,
+          "qsa_output_projection_subset": 0.29976,
+          "qsa_output_quantize_subset": 0.06112,
+          "qsa_query_norm_rope_subset": 0.16192,
+          "qsa_query_projection_subset": 0.40952,
+          "qsa_scores_topk_subset": 0.23872,
+          "qsa_state_append_subset": 0.2056,
+          "routed_down": 2.23135,
+          "routed_gu": 2.87135,
+          "routed_hidden_quantize": 0.12944,
+          "routed_input_quantize": 0.23952,
+          "router_and_resident_plan": 1.04456,
+          "shared_dispatch_on_main": 0.12664,
+          "shared_expert_elapsed_subset": 1.58855,
+          "shared_join": 0.24504,
+          "shared_routed_envelope_intersection_subset": 0.09696
+        },
+        "entry_to_final_pick_mean_ms_bounds": [
+          21.468816433552448,
+          21.473184647543263
+        ],
+        "owner_group_mean_ms": [
+          [
+            5.0284
+          ],
+          [
+            5.0342
+          ],
+          [
+            4.8592
+          ],
+          [
+            5.2881
+          ]
+        ]
+      },
+      "4": {
+        "windows": 5,
+        "mean_ms": {
+          "combine": 0.69907,
+          "gdn_recurrence_subset": 1.27839,
+          "hc_attn": 3.51253,
+          "hc_ffn": 3.51237,
+          "head_hc": 0.05907,
+          "head_input_quantize": 0.00624,
+          "head_matrix": 1.03056,
+          "head_pick": 0.02173,
+          "layer_other": 1.98508,
+          "layer_total": 33.1822,
+          "mixer_including_state": 12.53157,
+          "qsa_attention_subset": 1.90418,
+          "qsa_index_query_norm_rope_subset": 0.19232,
+          "qsa_index_query_projection_subset": 0.28304,
+          "qsa_input_quantize_subset": 0.1225,
+          "qsa_key_value_projection_norm_subset": 0.6183,
+          "qsa_kv_resolve_subset": 0.05613,
+          "qsa_output_gate_subset": 0.12563,
+          "qsa_output_projection_subset": 0.45689,
+          "qsa_output_quantize_subset": 0.116,
+          "qsa_query_norm_rope_subset": 0.31561,
+          "qsa_query_projection_subset": 0.70665,
+          "qsa_scores_topk_subset": 0.28077,
+          "qsa_state_append_subset": 0.36774,
+          "routed_down": 3.12488,
+          "routed_gu": 4.43646,
+          "routed_hidden_quantize": 0.23568,
+          "routed_input_quantize": 0.49152,
+          "router_and_resident_plan": 1.92758,
+          "shared_dispatch_on_main": 0.25433,
+          "shared_expert_elapsed_subset": 2.75225,
+          "shared_join": 0.47113,
+          "shared_routed_envelope_intersection_subset": 0.1185
+        },
+        "entry_to_final_pick_mean_ms_bounds": [
+          22.309234335113167,
+          22.313626668909006
+        ],
+        "owner_group_mean_ms": [
+          [
+            4.0385,
+            4.09
+          ],
+          [
+            4.0985,
+            4.1814
+          ],
+          [
+            3.995,
+            4.0872
+          ],
+          [
+            4.332,
+            4.3596
+          ]
+        ]
+      },
+      "6": {
+        "windows": 4,
+        "mean_ms": {
+          "combine": 1.05096,
+          "gdn_recurrence_subset": 2.24475,
+          "hc_attn": 5.26054,
+          "hc_ffn": 5.27166,
+          "head_hc": 0.09492,
+          "head_input_quantize": 0.006,
+          "head_matrix": 1.51911,
+          "head_pick": 0.02348,
+          "layer_other": 2.96383,
+          "layer_total": 50.65364,
+          "mixer_including_state": 19.69988,
+          "qsa_attention_subset": 3.14095,
+          "qsa_index_query_norm_rope_subset": 0.28984,
+          "qsa_index_query_projection_subset": 0.4244,
+          "qsa_input_quantize_subset": 0.18276,
+          "qsa_key_value_projection_norm_subset": 0.92184,
+          "qsa_kv_resolve_subset": 0.08432,
+          "qsa_output_gate_subset": 0.19012,
+          "qsa_output_projection_subset": 0.6914,
+          "qsa_output_quantize_subset": 0.17412,
+          "qsa_query_norm_rope_subset": 0.47,
+          "qsa_query_projection_subset": 1.05772,
+          "qsa_scores_topk_subset": 0.70172,
+          "qsa_state_append_subset": 0.5406,
+          "routed_down": 4.6775,
+          "routed_gu": 6.64189,
+          "routed_hidden_quantize": 0.35552,
+          "routed_input_quantize": 0.73616,
+          "router_and_resident_plan": 2.90603,
+          "shared_dispatch_on_main": 0.3798,
+          "shared_expert_elapsed_subset": 4.14118,
+          "shared_join": 0.70988,
+          "shared_routed_envelope_intersection_subset": 0.18016
+        },
+        "entry_to_final_pick_mean_ms_bounds": [
+          27.621211112295157,
+          27.625536407722514
+        ],
+        "owner_group_mean_ms": [
+          [
+            4.0754,
+            4.1234,
+            4.1749
+          ],
+          [
+            4.1678,
+            4.2331,
+            4.2833
+          ],
+          [
+            4.0344,
+            4.1295,
+            4.1721
+          ],
+          [
+            4.375,
+            4.42,
+            4.4648
+          ]
+        ]
+      },
+      "8": {
+        "windows": 20,
+        "mean_ms": {
+          "combine": 1.39808,
+          "gdn_recurrence_subset": 3.37705,
+          "hc_attn": 7.00512,
+          "hc_ffn": 7.02007,
+          "head_hc": 0.11733,
+          "head_input_quantize": 0.00607,
+          "head_matrix": 2.33806,
+          "head_pick": 0.02523,
+          "layer_other": 3.96267,
+          "layer_total": 67.91219,
+          "mixer_including_state": 26.64982,
+          "qsa_attention_subset": 4.18504,
+          "qsa_index_query_norm_rope_subset": 0.38516,
+          "qsa_index_query_projection_subset": 0.56662,
+          "qsa_input_quantize_subset": 0.24452,
+          "qsa_key_value_projection_norm_subset": 1.2276,
+          "qsa_kv_resolve_subset": 0.11271,
+          "qsa_output_gate_subset": 0.25664,
+          "qsa_output_projection_subset": 0.92172,
+          "qsa_output_quantize_subset": 0.23235,
+          "qsa_query_norm_rope_subset": 0.62699,
+          "qsa_query_projection_subset": 1.40523,
+          "qsa_scores_topk_subset": 0.93872,
+          "qsa_state_append_subset": 0.70528,
+          "routed_down": 6.23936,
+          "routed_gu": 8.86876,
+          "routed_hidden_quantize": 0.4738,
+          "routed_input_quantize": 0.98224,
+          "router_and_resident_plan": 3.85895,
+          "shared_dispatch_on_main": 0.50672,
+          "shared_expert_elapsed_subset": 5.51648,
+          "shared_join": 0.94661,
+          "shared_routed_envelope_intersection_subset": 0.25101
+        },
+        "entry_to_final_pick_mean_ms_bounds": [
+          33.02580093947144,
+          33.03008331719995
+        ],
+        "owner_group_mean_ms": [
+          [
+            4.085,
+            4.1355,
+            4.1761,
+            4.221
+          ],
+          [
+            4.1571,
+            4.2376,
+            4.2797,
+            4.3173
+          ],
+          [
+            4.0295,
+            4.1307,
+            4.1683,
+            4.2122
+          ],
+          [
+            4.3761,
+            4.4233,
+            4.4597,
+            4.5032
+          ]
+        ]
+      }
+    },
+    "noninitial_counts_T1_T8": [
+      [
+        0,
+        49,
+        4,
+        263,
+        3,
+        42,
+        0,
+        77
+      ],
+      [
+        32,
+        61,
+        2,
+        5,
+        266,
+        4,
+        1,
+        71
+      ],
+      [
+        0,
+        50,
+        4,
+        261,
+        3,
+        44,
+        0,
+        76
+      ]
+    ]
+  },
+  "matched_native_tps": {
+    "00-combo": 136.56430195104397,
+    "01-prior": 143.39427897375404,
+    "02-seven-nogdn": 145.09646677048462,
+    "03-seven": 145.51303632214865,
+    "04-seven": 145.26172316252323,
+    "05-seven-aff": 138.72420095395177,
+    "06-combo": 136.40866493087518
+  },
+  "regression": "Forced rejection tape substitutes for TP4 ask and adaptive pricing.",
+  "raw_sha256_relative_to_strata_rd": {
+    "pp-screen-r1/r7-live0/run/run.json": "8473a4ce8e07faf7d2123ef6f5ddd6c956923c748844ff3645effcb7c0f4f27b",
+    "pp-screen-r1/r6-live0/run/run.json": "6869472214af36ba9ef54ed138f269ef672b7b5ecbf71cbd115ee74b00484b3e",
+    "pp-screen-r1/r7-live1/run/run.json": "1912a4cb7bc900ff7de030523cfdecb1558046bd756edaae079c6c519cc3eccf",
+    "pp-screen-r1/r6-live1/run/run.json": "e087569016e451d74439af84f6e29aa29ad497bb4b4216bbf310df5c3b42d244",
+    "pp-screen-r1/seven.json": "ce07a89a65fec957b8e1f4aaba9f28eaeddb1b798890d12bf241398573e710c6",
+    "pp-screen-r1/combo.json": "993575db1ee2994d726ef47a22e382c29c8ffff4869d35cb88453318e0c2e7dd",
+    "pp-screen-r1/r7-replay0/run/run.json": "ae9bfbac0311f0b76115d2bab6df4604a06d6a5590e3093b4da29ade459cf20c",
+    "pp-screen-r1/r7-live0/run/private/replay.json": "a051e1c3f6752cb153663a20c017474948daadd17b6364949b813e6f208e2949",
+    "pp7-microphase/r7-phase-01/1-phase/phase-analysis.private.json": "cf8be1b19f31b82ae951f70a066af937d3f16bc57c06484a240c75692358403e",
+    "pp7-microphase/r7-phase-01/0-clean/matched.private.json": "732b2171adab00fa423df70a81fe847ed527ba46f35cdddca68d5b6a27ee0b7b",
+    "pp7-microphase/r7-phase-01/1-phase/matched.private.json": "1dd44d7952be4a4b96e47629b716a8fa39a3a3034490e4e268f3db7f40c6b6b4",
+    "pp7-microphase/r7-phase-01/2-clean/matched.private.json": "7d33f56795bb597245561b6774efb7e1dfbd0f1a27375bbcdd0dd6461bc84bba",
+    "pp-screen-r1/compose-r7/00-combo/matched.private.json": "b607715fa3f8ca43451c39b08ddbca18b22f7cf1e93e6b3faf1fb3579fa91aff",
+    "pp-screen-r1/compose-r7/01-prior/matched.private.json": "487ea6e7a87db08ae206d50202f057efa695d08d60c6203a48206e1891815e28",
+    "pp-screen-r1/compose-r7/02-seven-nogdn/matched.private.json": "f4b57bf1d1b614ea50f2449fe234c4950a4aac26402724d56542792de12fa85d",
+    "pp-screen-r1/compose-r7/03-seven/matched.private.json": "3e937330aecb5ab98334a6cfc5cbcd04479e3d254d7610af1a93a8c280d91c93",
+    "pp-screen-r1/compose-r7/04-seven/matched.private.json": "d98edc2d7cbc452cc006dbace8c0cf886ad2dfa52167f99cc2d9403b4bd469e7",
+    "pp-screen-r1/compose-r7/05-seven-aff/matched.private.json": "510be082430e77085ab17d757ea295d242af65511923318628097a1ff00c1db5",
+    "pp-screen-r1/compose-r7/06-combo/matched.private.json": "3e25b816111c2afaf286f6077503383d05984b726275017cb0c2f6b1219918d6",
+    "pp7-compose/qual/seven/state-output/summary.private.json": "93f5684f06dbd17b7c67a02f4fa3908c553118b1bb5ea35914ee7e2d8c1a72d9",
+    "pp7-compose/qual/seven/capacity-output/summary.private.json": "a13959683afc933b95263a01a2dbde8c676bc5b9b4efd7232365066838fbedaa"
+  },
+  "capacity": {
+    "status": "WARM_FILLED_CAPACITY_OWN_REPLAY_PASS",
+    "arms": [
+      {
+        "arm": "first",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "reused": 0,
+            "read_n": 349000,
+            "generated": 16,
+            "pp_ms": 145452.3,
+            "tg_ms": 553.0
+          },
+          {
+            "prompt": 349016,
+            "reused": 349015,
+            "read_n": 1,
+            "generated": 16,
+            "pp_ms": 1.6,
+            "tg_ms": 293.6
+          }
+        ]
+      },
+      {
+        "arm": "fresh-replay",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "reused": 0,
+            "read_n": 349000,
+            "generated": 16,
+            "pp_ms": 145595.9,
+            "tg_ms": 546.1
+          },
+          {
+            "prompt": 349016,
+            "reused": 349015,
+            "read_n": 1,
+            "generated": 16,
+            "pp_ms": 1.8,
+            "tg_ms": 290.8
+          }
+        ]
+      }
+    ]
+  }
+}

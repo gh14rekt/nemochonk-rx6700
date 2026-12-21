@@ -1,0 +1,1064 @@
+{
+  "scope": "amude 4x Vega20. Swift first shard R12. Only --ple-gguf changed. Fresh process per arm, single stream, unchanged AgentOps. Comparison on paired successes within each setting; failures have no TTCR. No cross-setting time comparison. Rechecked failed workspace snapshots separately; no retrospective credit.",
+  "engram_a": {
+    "file": "Qwen4-35B-A3B-UD-Q4_K_M-abliterated-00002-of-00002.gguf",
+    "bytes": 11520258240,
+    "type": "IQ4_NL"
+  },
+  "engram_b": {
+    "original": "Swift-Qwen4-35B-A3B-engram-Q8_0.gguf",
+    "standalone": "Swift-Qwen4-35B-A3B-engram-Q8_0-standalone.gguf",
+    "original_sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e",
+    "standalone_sha256": "ac85dfe8e70ff5a08db7c9b61bd9e679ee36d2d2e6c753c0a75bc2258717665a",
+    "table_sha256": "3d2a20b504be4f7fe9369e7b22da6a1634496acac504553609aeea327a0d9fa7",
+    "original_offset": 192,
+    "standalone_offset": 160,
+    "bytes": 21760487424,
+    "config_sha256": "3fa669d505faf70b8ce6dfcb02ac1f6a49100ca48f299deea2d960eeecc5845b",
+    "type": "Q8_0",
+    "note": "Original unnumbered split was rejected before requests. Standalone GGUF header, identical per_layer_token_embd.weight bytes verified by SHA256. A0 retained across production restart before B0."
+  },
+  "settings": {
+    "hard": {
+      "order": "a0 b0 b1 a1",
+      "controls": {
+        "limits": {
+          "max_output_tokens": 16384,
+          "max_tokens": 4096,
+          "max_tools": 24,
+          "max_turns": 12,
+          "request_timeout": 180.0,
+          "task_timeout": 300.0,
+          "tool_timeout": 20.0
+        },
+        "sampling": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "reasoning_effort": "low",
+          "repetition_penalty": 1.0,
+          "seed": 1234,
+          "temperature": 0.0,
+          "top_k": 1,
+          "top_p": 1.0
+        },
+        "implementation_sha256": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+        "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+        "tasks": {
+          "admission": "e9bc3f5124dcf36615892279848b6adf0098c7235f0622d8ffb55b1bdfa2b7b5",
+          "batch-plan": "b8956efce72eaf5de2d6483a01b2e87de74717c312c259144534e92dc1260cfe",
+          "cache-audit": "3297b0cb6f9fdb0dc09f85b25c69dcfa74e41c27a6c778602dbc7734025e0a80",
+          "prefix-arena": "f7d1bda3937d643d1ac76ec712d3e88772072c84774fca9263531c050aec65d5",
+          "retry-debug": "eaed0212ddb4076de57300809f7ab3cf3c3a40de02521b7303e87b31645acc54",
+          "spec-journal": "baba1f80c2b3a4423a187de857b6d4b26f712568f29e2dcc54668510de015248",
+          "stream-usage": "2f39c935d1a43e39abce3ada1492830842dcc3f72d491e35e83af25dd0074599",
+          "trace-rollup": "67af1a249ddf316b17618a4c76d69c2b369ad4b97fa4959a9d23331b98c13880"
+        }
+      },
+      "pairs": [
+        {
+          "labels": [
+            "a0",
+            "b0"
+          ],
+          "same_policy": true,
+          "complete": false,
+          "same_trajectories": 0,
+          "same_final_artifacts": 2
+        },
+        {
+          "labels": [
+            "a1",
+            "b1"
+          ],
+          "same_policy": true,
+          "complete": false,
+          "same_trajectories": 0,
+          "same_final_artifacts": 2
+        },
+        {
+          "labels": [
+            "a0",
+            "a1"
+          ],
+          "same_policy": true,
+          "complete": false,
+          "same_trajectories": 7,
+          "same_final_artifacts": 8
+        },
+        {
+          "labels": [
+            "b0",
+            "b1"
+          ],
+          "same_policy": true,
+          "complete": false,
+          "same_trajectories": 8,
+          "same_final_artifacts": 8
+        }
+      ],
+      "runs": {
+        "a0": {
+          "identity": {
+            "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "63a51825583562627c6f7f58af5cbdd13b2cd8da8e3016e9d00d59df870d77df",
+          "tasks": {
+            "stream-usage": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 12.629821339040063,
+              "turns": 4,
+              "engine_generated": 932,
+              "decode_ms": 5033.599999999999,
+              "wall_s": 12.630492563010193
+            },
+            "admission": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 20.259581372025423,
+              "turns": 5,
+              "engine_generated": 1610,
+              "decode_ms": 10224.3,
+              "wall_s": 20.260242183925584
+            },
+            "cache-audit": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 21.07116886100266,
+              "turns": 10,
+              "engine_generated": 1187,
+              "decode_ms": 8273.2,
+              "wall_s": 21.071605670964345
+            },
+            "retry-debug": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 19.831986524979584,
+              "turns": 6,
+              "engine_generated": 1628,
+              "decode_ms": 9235.4,
+              "wall_s": 19.832684519002214
+            },
+            "prefix-arena": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 4,
+              "engine_generated": 9974,
+              "decode_ms": 64244.700000000004,
+              "wall_s": 74.67192601901479,
+              "audit": {
+                "ok": false,
+                "tests_run": 51,
+                "failed_count": 48,
+                "sha256": "4f14cc1d629552950b69634ab549ec393e86781e6e4682c7760343d42d4117e7",
+                "public_errors": 3,
+                "held_out_errors": 45
+              }
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 3,
+              "engine_generated": 4198,
+              "decode_ms": 30167.899999999998,
+              "wall_s": 36.01194004295394,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 98,
+                "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+                "public_errors": 4,
+                "held_out_errors": 94
+              }
+            },
+            "batch-plan": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 3,
+              "engine_generated": 7254,
+              "decode_ms": 56291.700000000004,
+              "wall_s": 62.55422489508055,
+              "audit": {
+                "ok": false,
+                "tests_run": 47,
+                "failed_count": 47,
+                "sha256": "f02ccd74be961841db58a1433b40f62a89c8b807dbc4fc63f3cf0ef37707c9de",
+                "public_errors": 3,
+                "held_out_errors": 44
+              }
+            },
+            "trace-rollup": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 5,
+              "engine_generated": 10532,
+              "decode_ms": 67769.09999999999,
+              "wall_s": 82.55931671103463,
+              "audit": {
+                "ok": false,
+                "tests_run": 69,
+                "failed_count": 42,
+                "sha256": "6b965c661bccc3b9faf3a58640f92b6a05d225c0745b638345c4046efac6e403",
+                "public_errors": 2,
+                "held_out_errors": 40
+              }
+            }
+          }
+        },
+        "b0": {
+          "identity": {
+            "config_sha256": "3fa669d505faf70b8ce6dfcb02ac1f6a49100ca48f299deea2d960eeecc5845b",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "32235cddcf51869236222abb9bb1a0c4452e627e2661756b38f4918b4920db59",
+          "tasks": {
+            "stream-usage": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 16.49933267594315,
+              "turns": 5,
+              "engine_generated": 1161,
+              "decode_ms": 6586.0,
+              "wall_s": 16.499976090039127
+            },
+            "admission": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 10.790741170058027,
+              "turns": 4,
+              "engine_generated": 873,
+              "decode_ms": 4145.8,
+              "wall_s": 10.79130584304221
+            },
+            "cache-audit": {
+              "status": "failure",
+              "reason": "turn_budget",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 12515,
+              "decode_ms": 57749.8,
+              "wall_s": 80.60676319606137,
+              "audit": {
+                "ok": false,
+                "tests_run": 7,
+                "sha256": "c8ca9711ae00528942adaabacde4da68ddc2337534fb716f4825adee038fc3ef"
+              }
+            },
+            "retry-debug": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 37.02165116905235,
+              "turns": 10,
+              "engine_generated": 3613,
+              "decode_ms": 20612.0,
+              "wall_s": 37.02225201705005
+            },
+            "prefix-arena": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 5,
+              "engine_generated": 10482,
+              "decode_ms": 68251.3,
+              "wall_s": 85.22616816696245,
+              "audit": {
+                "ok": false,
+                "tests_run": 51,
+                "failed_count": 48,
+                "sha256": "4f14cc1d629552950b69634ab549ec393e86781e6e4682c7760343d42d4117e7",
+                "public_errors": 3,
+                "held_out_errors": 45
+              }
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 4,
+              "engine_generated": 7350,
+              "decode_ms": 48448.9,
+              "wall_s": 58.345036618062295,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 98,
+                "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+                "public_errors": 4,
+                "held_out_errors": 94
+              }
+            },
+            "batch-plan": {
+              "status": "failure",
+              "reason": "BoundaryError",
+              "ttcr_s": null,
+              "turns": 8,
+              "engine_generated": 8679,
+              "decode_ms": 54920.6,
+              "wall_s": 71.35301787802018,
+              "audit": {
+                "reason": "not_rechecked_boundary_workspace_not_reconstructable",
+                "sha256": "9d8d65933904c28a0dfbcfc38d631c83da517cc7cb232a78981f44ebabe44910"
+              }
+            },
+            "trace-rollup": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 11,
+              "engine_generated": 16338,
+              "decode_ms": 109318.5,
+              "wall_s": 137.1221239749575,
+              "audit": {
+                "ok": false,
+                "tests_run": 69,
+                "failed_count": 4,
+                "sha256": "b45763eeeb0830d61ea34abb4051e539f8225237adfb4dd538093e0f5796734d",
+                "public_errors": 0,
+                "held_out_errors": 4
+              }
+            }
+          }
+        },
+        "b1": {
+          "identity": {
+            "config_sha256": "3fa669d505faf70b8ce6dfcb02ac1f6a49100ca48f299deea2d960eeecc5845b",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "2c4006caba1e676a66a11e9e5e765666535d6221b3f6e98a095c3adaa9af5aff",
+          "tasks": {
+            "stream-usage": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 16.150608172058128,
+              "turns": 5,
+              "engine_generated": 1161,
+              "decode_ms": 6685.1,
+              "wall_s": 16.151601774035953
+            },
+            "admission": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 10.803219118970446,
+              "turns": 4,
+              "engine_generated": 873,
+              "decode_ms": 4145.7,
+              "wall_s": 10.803866212023422
+            },
+            "cache-audit": {
+              "status": "failure",
+              "reason": "turn_budget",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 12515,
+              "decode_ms": 57871.200000000004,
+              "wall_s": 80.98410203703679,
+              "audit": {
+                "ok": false,
+                "tests_run": 7,
+                "sha256": "c8ca9711ae00528942adaabacde4da68ddc2337534fb716f4825adee038fc3ef"
+              }
+            },
+            "retry-debug": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 36.840440268977545,
+              "turns": 10,
+              "engine_generated": 3613,
+              "decode_ms": 20633.9,
+              "wall_s": 36.84109494299628
+            },
+            "prefix-arena": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 5,
+              "engine_generated": 10482,
+              "decode_ms": 68119.1,
+              "wall_s": 85.08108598703984,
+              "audit": {
+                "ok": false,
+                "tests_run": 51,
+                "failed_count": 48,
+                "sha256": "4f14cc1d629552950b69634ab549ec393e86781e6e4682c7760343d42d4117e7",
+                "public_errors": 3,
+                "held_out_errors": 45
+              }
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 4,
+              "engine_generated": 7350,
+              "decode_ms": 48492.700000000004,
+              "wall_s": 58.431136618950404,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 98,
+                "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+                "public_errors": 4,
+                "held_out_errors": 94
+              }
+            },
+            "batch-plan": {
+              "status": "failure",
+              "reason": "BoundaryError",
+              "ttcr_s": null,
+              "turns": 8,
+              "engine_generated": 8679,
+              "decode_ms": 55165.3,
+              "wall_s": 71.36362892598845,
+              "audit": {
+                "reason": "not_rechecked_boundary_workspace_not_reconstructable",
+                "sha256": "9d8d65933904c28a0dfbcfc38d631c83da517cc7cb232a78981f44ebabe44910"
+              }
+            },
+            "trace-rollup": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 11,
+              "engine_generated": 16338,
+              "decode_ms": 109271.9,
+              "wall_s": 137.02263707690872,
+              "audit": {
+                "ok": false,
+                "tests_run": 69,
+                "failed_count": 4,
+                "sha256": "b45763eeeb0830d61ea34abb4051e539f8225237adfb4dd538093e0f5796734d",
+                "public_errors": 0,
+                "held_out_errors": 4
+              }
+            }
+          }
+        },
+        "a1": {
+          "identity": {
+            "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "d5185961116b7365e91c95c1ca79fdf5d399df934de47c0b2fd8c565bda3b89b",
+          "tasks": {
+            "stream-usage": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 12.518626063945703,
+              "turns": 4,
+              "engine_generated": 932,
+              "decode_ms": 5045.099999999999,
+              "wall_s": 12.519615426892415
+            },
+            "admission": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 18.376559180091135,
+              "turns": 5,
+              "engine_generated": 1610,
+              "decode_ms": 8521.1,
+              "wall_s": 18.3772208270384
+            },
+            "cache-audit": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 20.037317431066185,
+              "turns": 10,
+              "engine_generated": 1187,
+              "decode_ms": 7615.8,
+              "wall_s": 20.03820801305119
+            },
+            "retry-debug": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 19.161479225964285,
+              "turns": 6,
+              "engine_generated": 1628,
+              "decode_ms": 8590.199999999999,
+              "wall_s": 19.162141637993045
+            },
+            "prefix-arena": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 4,
+              "engine_generated": 9974,
+              "decode_ms": 60975.3,
+              "wall_s": 71.32226954004727,
+              "audit": {
+                "ok": false,
+                "tests_run": 51,
+                "failed_count": 48,
+                "sha256": "4f14cc1d629552950b69634ab549ec393e86781e6e4682c7760343d42d4117e7",
+                "public_errors": 3,
+                "held_out_errors": 45
+              }
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 3,
+              "engine_generated": 4198,
+              "decode_ms": 29034.8,
+              "wall_s": 34.823479081038386,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 98,
+                "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+                "public_errors": 4,
+                "held_out_errors": 94
+              }
+            },
+            "batch-plan": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 3,
+              "engine_generated": 7254,
+              "decode_ms": 54032.0,
+              "wall_s": 60.33044584398158,
+              "audit": {
+                "ok": false,
+                "tests_run": 47,
+                "failed_count": 47,
+                "sha256": "f02ccd74be961841db58a1433b40f62a89c8b807dbc4fc63f3cf0ef37707c9de",
+                "public_errors": 3,
+                "held_out_errors": 44
+              }
+            },
+            "trace-rollup": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 4,
+              "engine_generated": 7358,
+              "decode_ms": 46626.2,
+              "wall_s": 59.956870488938875,
+              "audit": {
+                "ok": false,
+                "tests_run": 69,
+                "failed_count": 42,
+                "sha256": "6b965c661bccc3b9faf3a58640f92b6a05d225c0745b638345c4046efac6e403",
+                "public_errors": 2,
+                "held_out_errors": 40
+              }
+            }
+          }
+        }
+      },
+      "common_successes": {
+        "a": {
+          "pairs": 6,
+          "ttcr_s": 102.7780537060462,
+          "engine_generated": 8340,
+          "decode_ms": 46649.7,
+          "decode_tps": 178.7792847542428
+        },
+        "b": {
+          "pairs": 6,
+          "ttcr_s": 128.10599257505964,
+          "engine_generated": 11294,
+          "decode_ms": 62808.5,
+          "decode_tps": 179.81642612066838
+        }
+      },
+      "a": {
+        "successes": 8,
+        "generated": 71456,
+        "decode_ms": 471680.4,
+        "pooled_tps": 151.49240884293687,
+        "ttcr_s": null
+      },
+      "b": {
+        "successes": 6,
+        "generated": 122022,
+        "decode_ms": 740417.8,
+        "pooled_tps": 164.8015485311131,
+        "ttcr_s": null
+      }
+    },
+    "wide": {
+      "order": "b0 a0",
+      "controls": {
+        "limits": {
+          "max_output_tokens": 16384,
+          "max_tokens": 8192,
+          "max_tools": 24,
+          "max_turns": 12,
+          "request_timeout": 180.0,
+          "task_timeout": 300.0,
+          "tool_timeout": 20.0
+        },
+        "sampling": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "reasoning_effort": "low",
+          "repetition_penalty": 1.0,
+          "seed": 1234,
+          "temperature": 0.0,
+          "top_k": 1,
+          "top_p": 1.0
+        },
+        "implementation_sha256": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+        "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+        "tasks": {
+          "batch-plan": "b8956efce72eaf5de2d6483a01b2e87de74717c312c259144534e92dc1260cfe",
+          "prefix-arena": "f7d1bda3937d643d1ac76ec712d3e88772072c84774fca9263531c050aec65d5",
+          "spec-journal": "baba1f80c2b3a4423a187de857b6d4b26f712568f29e2dcc54668510de015248",
+          "trace-rollup": "67af1a249ddf316b17618a4c76d69c2b369ad4b97fa4959a9d23331b98c13880"
+        }
+      },
+      "pairs": [
+        {
+          "labels": [
+            "a0",
+            "b0"
+          ],
+          "same_policy": true,
+          "complete": false,
+          "same_trajectories": 0,
+          "same_final_artifacts": 1
+        }
+      ],
+      "runs": {
+        "b0": {
+          "identity": {
+            "config_sha256": "3fa669d505faf70b8ce6dfcb02ac1f6a49100ca48f299deea2d960eeecc5845b",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "9a4aff326da1a205760db4c62abbc829b55d67740c326bd6c3c7b4b7d905ccbe",
+          "tasks": {
+            "prefix-arena": {
+              "status": "failure",
+              "reason": "BoundaryError",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 15400,
+              "decode_ms": 97727.09999999999,
+              "wall_s": 122.83748473692685,
+              "audit": {
+                "reason": "protected task files changed",
+                "sha256": "625d093a0dda4cf56632b2c23d9d957697becb69dfc07e2b1e09517ff58deb84"
+              }
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 4,
+              "engine_generated": 14520,
+              "decode_ms": 94051.5,
+              "wall_s": 108.46628542302642,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 98,
+                "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+                "public_errors": 4,
+                "held_out_errors": 94
+              }
+            },
+            "batch-plan": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 3,
+              "engine_generated": 14421,
+              "decode_ms": 107866.0,
+              "wall_s": 115.42776346497703,
+              "audit": {
+                "ok": false,
+                "tests_run": 47,
+                "failed_count": 47,
+                "sha256": "f02ccd74be961841db58a1433b40f62a89c8b807dbc4fc63f3cf0ef37707c9de",
+                "public_errors": 3,
+                "held_out_errors": 44
+              }
+            },
+            "trace-rollup": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 7,
+              "engine_generated": 16342,
+              "decode_ms": 105061.79999999999,
+              "wall_s": 135.26288180111442,
+              "audit": {
+                "ok": false,
+                "tests_run": 69,
+                "failed_count": 42,
+                "sha256": "6b965c661bccc3b9faf3a58640f92b6a05d225c0745b638345c4046efac6e403",
+                "public_errors": 2,
+                "held_out_errors": 40
+              }
+            }
+          }
+        },
+        "a0": {
+          "identity": {
+            "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "332096ee90ea217a23b107e0f75322e24e9dddc72186f3a738cfe2d17b0dc874",
+          "tasks": {
+            "prefix-arena": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 119.1572322580032,
+              "turns": 7,
+              "engine_generated": 14254,
+              "decode_ms": 99256.3,
+              "wall_s": 119.1579320380697
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 3,
+              "engine_generated": 8294,
+              "decode_ms": 56405.0,
+              "wall_s": 62.22330350999255,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 98,
+                "sha256": "aa72d52d5d3747553997e0fd8378e5982febf24ab2b7a18cb756e34aadab722a",
+                "public_errors": 4,
+                "held_out_errors": 94
+              }
+            },
+            "batch-plan": {
+              "status": "failure",
+              "reason": "BoundaryError",
+              "ttcr_s": null,
+              "turns": 5,
+              "engine_generated": 8457,
+              "decode_ms": 60473.2,
+              "wall_s": 74.49047577602323,
+              "audit": {
+                "reason": "protected task files changed",
+                "sha256": "25857543be1cd9c453a7dcb0b513d6bcf6f2323dc1f7311b2e09195b20419fcb"
+              }
+            },
+            "trace-rollup": {
+              "status": "success",
+              "reason": null,
+              "ttcr_s": 102.00227911002003,
+              "turns": 9,
+              "engine_generated": 13829,
+              "decode_ms": 83582.2,
+              "wall_s": 102.00352329201996
+            }
+          }
+        }
+      },
+      "common_successes": {
+        "a": {
+          "pairs": 0,
+          "ttcr_s": null,
+          "engine_generated": 0,
+          "decode_ms": 0,
+          "decode_tps": null
+        },
+        "b": {
+          "pairs": 0,
+          "ttcr_s": null,
+          "engine_generated": 0,
+          "decode_ms": 0,
+          "decode_tps": null
+        }
+      },
+      "a": {
+        "successes": 2,
+        "generated": 44834,
+        "decode_ms": 299716.7,
+        "pooled_tps": 149.58792753290024,
+        "ttcr_s": null
+      },
+      "b": {
+        "successes": 0,
+        "generated": 60683,
+        "decode_ms": 404706.39999999997,
+        "pooled_tps": 149.9432675144253,
+        "ttcr_s": null
+      }
+    },
+    "plain": {
+      "order": "a0 b0",
+      "controls": {
+        "limits": {
+          "max_output_tokens": 16384,
+          "max_tokens": 4096,
+          "max_tools": 24,
+          "max_turns": 12,
+          "request_timeout": 180.0,
+          "task_timeout": 300.0,
+          "tool_timeout": 20.0
+        },
+        "sampling": {
+          "frequency_penalty": 0.0,
+          "min_p": 0.0,
+          "presence_penalty": 0.0,
+          "reasoning_effort": "none",
+          "repetition_penalty": 1.0,
+          "seed": 1234,
+          "temperature": 0.0,
+          "top_k": 1,
+          "top_p": 1.0
+        },
+        "implementation_sha256": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+        "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+        "tasks": {
+          "batch-plan": "b8956efce72eaf5de2d6483a01b2e87de74717c312c259144534e92dc1260cfe",
+          "prefix-arena": "f7d1bda3937d643d1ac76ec712d3e88772072c84774fca9263531c050aec65d5",
+          "spec-journal": "baba1f80c2b3a4423a187de857b6d4b26f712568f29e2dcc54668510de015248",
+          "trace-rollup": "67af1a249ddf316b17618a4c76d69c2b369ad4b97fa4959a9d23331b98c13880"
+        }
+      },
+      "pairs": [
+        {
+          "labels": [
+            "a0",
+            "b0"
+          ],
+          "same_policy": true,
+          "complete": false,
+          "same_trajectories": 0,
+          "same_final_artifacts": 0
+        }
+      ],
+      "runs": {
+        "a0": {
+          "identity": {
+            "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "f0d681e76dbd971c8eb45cbd6881cc59a0683fa2d09f99d3766374699ac01b5f",
+          "tasks": {
+            "prefix-arena": {
+              "status": "failure",
+              "reason": "turn_budget",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 802,
+              "decode_ms": 6204.0,
+              "wall_s": 27.118892699945718,
+              "audit": {
+                "ok": false,
+                "tests_run": 51,
+                "failed_count": 48,
+                "sha256": "4f14cc1d629552950b69634ab549ec393e86781e6e4682c7760343d42d4117e7",
+                "public_errors": 3,
+                "held_out_errors": 45
+              }
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 11,
+              "engine_generated": 16384,
+              "decode_ms": 77147.4,
+              "wall_s": 103.24194174807053,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 45,
+                "sha256": "e08d7642617f00f490fd12c11ef90aaef88ca3067fccf92606cb639c56196804",
+                "public_errors": 3,
+                "held_out_errors": 42
+              }
+            },
+            "batch-plan": {
+              "status": "timeout",
+              "reason": "TimeoutError",
+              "ttcr_s": null,
+              "turns": 7,
+              "engine_generated": 2474,
+              "decode_ms": 11843.0,
+              "wall_s": 42.620985017041676,
+              "audit": {
+                "reason": "timeout on isolated oracle",
+                "sha256": "a3cf93f9f18f6fc5f3a880e53febdcb17ea1ced6abeef2df44b433b7b5254c25"
+              }
+            },
+            "trace-rollup": {
+              "status": "failure",
+              "reason": "turn_budget",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 4856,
+              "decode_ms": 28744.4,
+              "wall_s": 50.72063267894555,
+              "audit": {
+                "ok": false,
+                "tests_run": 69,
+                "failed_count": 26,
+                "sha256": "d23d1b4da841b94aec93794811c0477f5618880e19af7ab204764366b550e054",
+                "public_errors": 2,
+                "held_out_errors": 24
+              }
+            }
+          }
+        },
+        "b0": {
+          "identity": {
+            "config_sha256": "3fa669d505faf70b8ce6dfcb02ac1f6a49100ca48f299deea2d960eeecc5845b",
+            "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+            "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+          },
+          "run_sha256": "5d35f25fd8e50c35930c44f6267b59a8dc9d1362d9e6777ded0c281f006108e0",
+          "tasks": {
+            "prefix-arena": {
+              "status": "failure",
+              "reason": "turn_budget",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 6944,
+              "decode_ms": 34393.9,
+              "wall_s": 53.6472689070506,
+              "audit": {
+                "ok": false,
+                "tests_run": 51,
+                "failed_count": 22,
+                "sha256": "f703a26a0df23a1377e1da91848037ab185aa811b682bc6e817d916085c3675d",
+                "public_errors": 1,
+                "held_out_errors": 21
+              }
+            },
+            "spec-journal": {
+              "status": "failure",
+              "reason": "completion_token_limit",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 16384,
+              "decode_ms": 76906.8,
+              "wall_s": 107.049289412098,
+              "audit": {
+                "ok": false,
+                "tests_run": 102,
+                "failed_count": 51,
+                "sha256": "db61c256f0e097dad01d56368a4bc683ddf625c241284a6c0dba2c24e1d8b5f3",
+                "public_errors": 4,
+                "held_out_errors": 47
+              }
+            },
+            "batch-plan": {
+              "status": "timeout",
+              "reason": "TimeoutError",
+              "ttcr_s": null,
+              "turns": 10,
+              "engine_generated": 1844,
+              "decode_ms": 10230.8,
+              "wall_s": 46.648833260987885,
+              "audit": {
+                "reason": "timeout on isolated oracle",
+                "sha256": "e6c038732e633b9c77cfb8a28e2b02daf942caf694bd59d650c74cea5665510a"
+              }
+            },
+            "trace-rollup": {
+              "status": "failure",
+              "reason": "turn_budget",
+              "ttcr_s": null,
+              "turns": 12,
+              "engine_generated": 2275,
+              "decode_ms": 12482.4,
+              "wall_s": 34.58550738194026,
+              "audit": {
+                "ok": false,
+                "tests_run": 69,
+                "failed_count": 23,
+                "sha256": "44d3d037c6569fb4a652ee4581ce3ed86045c46219f17c73796095459c39b5b6",
+                "public_errors": 2,
+                "held_out_errors": 21
+              }
+            }
+          }
+        }
+      },
+      "common_successes": {
+        "a": {
+          "pairs": 0,
+          "ttcr_s": null,
+          "engine_generated": 0,
+          "decode_ms": 0,
+          "decode_tps": null
+        },
+        "b": {
+          "pairs": 0,
+          "ttcr_s": null,
+          "engine_generated": 0,
+          "decode_ms": 0,
+          "decode_tps": null
+        }
+      },
+      "a": {
+        "successes": 0,
+        "generated": 24516,
+        "decode_ms": 123938.79999999999,
+        "pooled_tps": 197.80730489564206,
+        "ttcr_s": null
+      },
+      "b": {
+        "successes": 0,
+        "generated": 27447,
+        "decode_ms": 134013.9,
+        "pooled_tps": 204.80711329197942,
+        "ttcr_s": null
+      }
+    }
+  },
+  "trunk_sha256": "6de969e35ca78079256815cef10c6f49f63f6b1807551bd0f40ee4f004956abf",
+  "installed_after_test": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "2ec517b338248e2536f8cf0a91c732e6bf032a6a19bde3491b1672760b395b22",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+    "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ]
+  },
+  "selection": "Keep A. Count live successes first, then TTCR for paired successes. Hard = full eight-task suite. Wide and plain = advanced tasks only. Four boundary violations cannot be reconstructed from permitted files; no retrospective credit."
+}

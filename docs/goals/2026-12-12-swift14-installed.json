@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "qualified": 2,
+  "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+  "qualification_sha256": "9df6e4e7b78edbfd36c4a14379e6fb61848944958161719379be8e1e0f4c73e9",
+  "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+  "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+  "elf_sha256": "c8b3f13738e9b247679b904f2cc7191c824b0452e54e39ff66eff0102022ade4",
+  "config_sha256": "1fade7447c665df4cf7b6ed4b794b20048e8880074d9b2c28e13f29e896334d1",
+  "turns": [
+    {
+      "read": 43510,
+      "reused": 0,
+      "input_lcp": 0,
+      "previous_turn_checkpoint": -1,
+      "appended_tool_result": false,
+      "qualifying_long_continuation": false
+    },
+    {
+      "read": 614,
+      "reused": 43506,
+      "input_lcp": 43510,
+      "previous_turn_checkpoint": 43506,
+      "appended_tool_result": true,
+      "qualifying_long_continuation": true
+    },
+    {
+      "read": 610,
+      "reused": 44116,
+      "input_lcp": 44120,
+      "previous_turn_checkpoint": 44116,
+      "appended_tool_result": true,
+      "qualifying_long_continuation": true
+    }
+  ]
+}

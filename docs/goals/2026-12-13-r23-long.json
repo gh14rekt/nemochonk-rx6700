@@ -1,0 +1,402 @@
+{
+  "scope": "amude 4x MI50. R23 unchanged target, cache6/16384. One change: STRATA_GFX906_SCORES_LONG=1. Controls 64/200 K clean A before B; capacity and AgentOps retained R23 controls, not interleaved.",
+  "source": "17ef87b913254b3512f107ce7c7e1a654d4aceaf",
+  "elf": "1e7bc8ce9bde788d7d107fcf1da9ea9f2855fdb06e585d7730f1ea7d0e8fd43f",
+  "old_json": "bb13576144a682bfdb4a765531cc0b3126ff62560f6b646524171c8c7444e1fd",
+  "new_json": "017a54cb1e1ab77f61b2300a32c28efa9784889c841c76783a88c134be2602b1",
+  "compose": "9a67f888e01c234dd0fbc08f446ac67032677ff5d423772cb88f4847c7aafb1e",
+  "installed": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "35cf8c2e0b0dbd4a94c865ba151c4f766ad3cde6ab1b3be6e32ebe03ce211222",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "1e7bc8ce9bde788d7d107fcf1da9ea9f2855fdb06e585d7730f1ea7d0e8fd43f",
+    "config_sha256": "017a54cb1e1ab77f61b2300a32c28efa9784889c841c76783a88c134be2602b1",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ]
+  },
+  "admission": "49a5c12e235c9a3c4342cf7f80643e38a508d8e05ea835c6db3becd7a859ba19",
+  "gates_sha256": "06b41a6ff7818c6a64bf6445f5d315bb2f861971c88630ca32e72ee3f7f2bacf",
+  "vs_R23": {
+    "capacity-output/first": {
+      "exact_output_and_prefix": 2,
+      "cancel_common_prefix": 0,
+      "full_state": 0
+    },
+    "capacity-output/fresh-replay": {
+      "exact_output_and_prefix": 2,
+      "cancel_common_prefix": 0,
+      "full_state": 0
+    },
+    "state-output/dflash": {
+      "exact_output_and_prefix": 11,
+      "cancel_common_prefix": 2,
+      "full_state": 11
+    },
+    "state-output/forced-reject": {
+      "exact_output_and_prefix": 2,
+      "cancel_common_prefix": 0,
+      "full_state": 2
+    },
+    "state-output/fresh-replay": {
+      "exact_output_and_prefix": 11,
+      "cancel_common_prefix": 2,
+      "full_state": 11
+    },
+    "state-output/t1": {
+      "exact_output_and_prefix": 11,
+      "cancel_common_prefix": 2,
+      "full_state": 11
+    }
+  },
+  "profile_source": "dc678ab74db93e9776738270ed51ff8c59edb392",
+  "profile_note": "Diagnostic only. Elapsed and owner-idle span visits. Summed event times across owners overlap. PLE gather overlaps visits. Input: fixture prefix with final 8192 retained from 349000; raw 65536 stopped at one token, excluded before A/B.",
+  "native": {
+    "64": {
+      "n": 65536,
+      "input_sha256": "ffc955ac56ae7046d06233f620072f02cf3500c087a7fb23a9a478ae9bae7827",
+      "output_hashes": [
+        "0bd52eeba58ed75a06556d11c624122ca8c3846da2213a106700aae59625504b",
+        "eed2bdb218583c5896e3f66258b892896fb27e18908d34817c6fe30299c0d4c1"
+      ],
+      "reuse": 65551,
+      "pp_ms": {
+        "base": [
+          24176.1,
+          0.2
+        ],
+        "long": [
+          24232.5,
+          0.3
+        ],
+        "observer_base": [
+          24190.9,
+          0.3
+        ]
+      },
+      "profile": {
+        "wall_ms": 24013.292,
+        "idle_ms": 14632.257,
+        "ple_gather_ms": 4894.956,
+        "sum_ms": {
+          "ple_wait": 758.619,
+          "part": 26.905,
+          "setup": 48.356,
+          "hc": 14127.974,
+          "gdn": 11347.879,
+          "qsa": 4843.256,
+          "index": 5.581,
+          "select": 2846.67,
+          "attn": 7362.337,
+          "router": 3939.566,
+          "host": 2742.76,
+          "gather": 265.325,
+          "gu": 8913.505,
+          "down": 5179.923,
+          "combine": 1145.977,
+          "ple": 702.577,
+          "conv": 402.755,
+          "rec": 3472.506,
+          "out": 3778.09,
+          "h2d": 4749.951,
+          "d2h": 4577.586,
+          "ple_upload": 79.095,
+          "wall": 81420.911,
+          "count": 256,
+          "publish": 0.622
+        }
+      },
+      "idle_by_owner_ms": [
+        3034.03,
+        3581.318,
+        4328.545,
+        3688.364
+      ]
+    },
+    "200": {
+      "n": 200000,
+      "input_sha256": "1d8f9091d23df5dc1dc57a278c9929a6033d90c4661c1ee18a0c261a2f4cb940",
+      "output_hashes": [
+        "165760381d68f30f06d56ed83c41f1953c382b12d54d074b0dd0b65fa464dacb",
+        "ef9558094795765b08ba3f05b71d6b1bfbaad07c2ca882096b625318cadb820e"
+      ],
+      "reuse": 200015,
+      "pp_ms": {
+        "base": [
+          87026.4,
+          1.2
+        ],
+        "long": [
+          76718.4,
+          1.0
+        ],
+        "observer_base": [
+          87076.4,
+          1.0
+        ]
+      },
+      "profile": {
+        "wall_ms": 86911.954,
+        "idle_ms": 62150.58,
+        "ple_gather_ms": 15200.039,
+        "sum_ms": {
+          "ple_wait": 1774.868,
+          "part": 46.992,
+          "setup": 158.719,
+          "hc": 41222.009,
+          "gdn": 34438.576,
+          "qsa": 14821.822,
+          "index": 16.205,
+          "select": 48780.726,
+          "attn": 22417.215,
+          "router": 12030.887,
+          "host": 7942.671,
+          "gather": 791.923,
+          "gu": 27245.842,
+          "down": 15828.215,
+          "combine": 3035.665,
+          "ple": 2144.511,
+          "conv": 1230.162,
+          "rec": 10599.774,
+          "out": 11529.763,
+          "h2d": 14414.381,
+          "d2h": 13961.334,
+          "ple_upload": 240.762,
+          "wall": 285497.236,
+          "count": 784,
+          "publish": 30.42
+        }
+      },
+      "idle_by_owner_ms": [
+        16351.965,
+        12860.137,
+        19365.66,
+        13572.818
+      ]
+    },
+    "state_200": {
+      "A": "27e02a79893d766794f5ff4a300c5019cdb1c13ec40fd29186bb60fb509e99d5",
+      "B": "532b975d30d7dba686a3283213332e9b9e476698a497e15c4bd4406faeb2a1e9"
+    },
+    "state_note": "Both 200000 fresh and own continuation: committed owner fingerprints + full 30 GDN and 10 QSA physical layer witnesses match.",
+    "base_349000": [
+      [
+        {
+          "generated": 16,
+          "pp_ms": 171994.3,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 447.6
+        },
+        {
+          "generated": 16,
+          "pp_ms": 1.7,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 248.4
+        }
+      ],
+      [
+        {
+          "generated": 16,
+          "pp_ms": 171890.8,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 440.4
+        },
+        {
+          "generated": 16,
+          "pp_ms": 1.7,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 255.1
+        }
+      ]
+    ],
+    "long_349000": [
+      [
+        {
+          "generated": 16,
+          "pp_ms": 138328.3,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 455.9
+        },
+        {
+          "generated": 16,
+          "pp_ms": 1.8,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 254.2
+        }
+      ],
+      [
+        {
+          "generated": 16,
+          "pp_ms": 138260.1,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 444.4
+        },
+        {
+          "generated": 16,
+          "pp_ms": 1.6,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 255.3
+        }
+      ]
+    ]
+  },
+  "live": {
+    "basic": {
+      "solved_only": {
+        "a": {
+          "successes": 8,
+          "generated": 10714,
+          "decode_ms": 42068.2,
+          "ttcr_s": 122.71620709798299,
+          "prefill_ms": 33071.4,
+          "tps": 254.6816835519466
+        },
+        "b": {
+          "successes": 8,
+          "generated": 10714,
+          "decode_ms": 42024.9,
+          "ttcr_s": 123.6293026759522,
+          "prefill_ms": 32994.7,
+          "tps": 254.94409266887013
+        }
+      },
+      "pairs": [
+        {
+          "equal_trajectory": 4,
+          "equal_artifact": 4
+        },
+        {
+          "equal_trajectory": 4,
+          "equal_artifact": 4
+        }
+      ],
+      "runs": {
+        "a0": {
+          "sha256": "5d1f20ab229108bdfde191066c9fc5eee713395fd62ba668eea050e22211526d",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        },
+        "b0": {
+          "sha256": "4aab38e00ead2bae85b1a8b98d8920e0d96cbaf24b2f22a35ee2aefe317c8982",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        },
+        "b1": {
+          "sha256": "1a7feb1ae08bd437963fad88929390036fe6e930c8affe339737a0903d8cbb98",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        },
+        "a1": {
+          "sha256": "38b321f830090ee0f1af31cf780af263fd35d02a16071eb51b0742a9c5778caa",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        }
+      }
+    },
+    "wide": {
+      "solved_only": {
+        "a": {
+          "successes": 2,
+          "generated": 28034,
+          "decode_ms": 139785.7,
+          "ttcr_s": 177.9890009140363,
+          "prefill_ms": 21259.1,
+          "tps": 200.54984165046923
+        },
+        "b": {
+          "successes": 2,
+          "generated": 28072,
+          "decode_ms": 139979.8,
+          "ttcr_s": 182.23117586993612,
+          "prefill_ms": 24912.7,
+          "tps": 200.54322123620696
+        }
+      },
+      "pairs": [
+        {
+          "equal_trajectory": 3,
+          "equal_artifact": 4
+        }
+      ],
+      "runs": {
+        "b0": {
+          "sha256": "1912a46769a06ff646a44737b9b416c0de41bc370f7068479d6ba2a9c5a5d787",
+          "outcomes": {
+            "prefix-arena": "success",
+            "spec-journal": "failure",
+            "batch-plan": "failure",
+            "trace-rollup": "success"
+          }
+        },
+        "a0": {
+          "sha256": "46a0ccdc4e8b3967f8743fecb1379c07f8cd6b534ab6a275b5a71e921a8da22b",
+          "outcomes": {
+            "prefix-arena": "success",
+            "spec-journal": "failure",
+            "batch-plan": "failure",
+            "trace-rollup": "success"
+          }
+        }
+      }
+    },
+    "notes": "A rc23-b0,b1 / rc23-wide-b0; B long23-b0,b1 / long23-wide-b0. Advanced 8192 low: failed tasks excluded. Trace-rollup different trajectory. No new dispatch on AgentOps (max prompt 18884)."
+  }
+}

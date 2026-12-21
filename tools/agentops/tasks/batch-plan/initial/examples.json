@@ -1,0 +1,15 @@
+[
+  {"request":{"memory":8,"width":2,"setup":2,"jobs":[]},
+   "expected":{"reward":0,"finish":0,"batches":[]}},
+  {"request":{"memory":8,"width":2,"setup":2,"jobs":[
+    {"id":"c","adapter":"chat","memory":6,"ticks":2,"deadline":7,"reward":8,"needs":["a"]},
+    {"id":"b","adapter":"chat","memory":5,"ticks":2,"deadline":5,"reward":3,"needs":[]},
+    {"id":"a","adapter":"chat","memory":3,"ticks":3,"deadline":5,"reward":2,"needs":[]},
+    {"id":"d","adapter":"code","memory":8,"ticks":1,"deadline":4,"reward":12,"needs":[]}]},
+   "expected":{"reward":13,"finish":7,"batches":[["a","b"],["c"]]}},
+  {"request":{"memory":5,"width":2,"setup":1,"jobs":[
+    {"id":"z","adapter":"x","memory":2,"ticks":2,"deadline":5,"reward":1,"needs":[]},
+    {"id":"a","adapter":"x","memory":2,"ticks":2,"deadline":5,"reward":1,"needs":[]},
+    {"id":"b","adapter":"x","memory":2,"ticks":2,"deadline":5,"reward":1,"needs":[]}]},
+   "expected":{"reward":3,"finish":5,"batches":[["a"],["b","z"]]}}
+]

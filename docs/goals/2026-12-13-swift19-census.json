@@ -1,0 +1,378 @@
+{
+  "scope": "amude:~/strata-rd/swift19-census. Swift R12 teacher vs Dymoo FFNQ4 B8/K16 on all reachable generated positions. Replay application, usage, output and native-anchor identities enforced. Costs modeled from clean ffn18-b0/ffn18-wide-b0 matched successful turns only. No initial/context overhead in model. Unit ms. No training on evaluation data.",
+  "sha256": {
+    "compare_mixed.py": "2fdcdde379a0327439e13033d663000bd9b90c5939ecd9f0091f95d586b8c276",
+    "observer.patch": "5772240510185e0cebce7bd6bc4a185a0a4cc341eda941d6099861dbca662aee",
+    "base.price": "33c0613825c85e75e69585a23815f22175b751fe7e20a0c231a7607e078afebf",
+    "wide.price": "d17fb56fce7e4fecf9212aeeb26e15a286709c069103d9b6ca5ea89eb07c8a87",
+    "../swift19-copy/eval.py": "7d433444caa12abb5b96acf5ec606b5c9c74bc8b23a565a80e252d1586569f49"
+  },
+  "base": {
+    "turns": 25,
+    "native_segments": 25,
+    "anchors": 5332,
+    "calibration_turns": 25,
+    "anchor_stats": {
+      "d16_longer": 1075,
+      "orig_B8_progress": 27773,
+      "d16_B8_progress": 30557,
+      "margin_B8_progress": 30186,
+      "veto_B8_progress": 30564,
+      "whole_B8_progress": 30216,
+      "oracle_window_B8_progress": 31244,
+      "oracle_step_B8_progress": 31349,
+      "tie": 3952,
+      "orig_longer": 305
+    },
+    "offered_depth": [
+      {
+        "offered": 1141,
+        "reached": 1141,
+        "reject": 139,
+        "window_rescue": 12,
+        "step_rescue": 12,
+        "margin_rescue": 8,
+        "margin_broke": 14
+      },
+      {
+        "offered": 992,
+        "reached": 920,
+        "reject": 96,
+        "window_rescue": 14,
+        "step_rescue": 14,
+        "margin_rescue": 5,
+        "margin_broke": 6
+      },
+      {
+        "offered": 984,
+        "reached": 820,
+        "reject": 105,
+        "window_rescue": 13,
+        "step_rescue": 14,
+        "margin_rescue": 8,
+        "margin_broke": 14
+      },
+      {
+        "offered": 651,
+        "reached": 585,
+        "reject": 42,
+        "window_rescue": 5,
+        "step_rescue": 6,
+        "margin_rescue": 1,
+        "margin_broke": 4
+      },
+      {
+        "offered": 639,
+        "reached": 533,
+        "reject": 54,
+        "window_rescue": 3,
+        "step_rescue": 4,
+        "margin_rescue": 2,
+        "margin_broke": 2
+      },
+      {
+        "offered": 392,
+        "reached": 359,
+        "reject": 32,
+        "window_rescue": 0,
+        "step_rescue": 0,
+        "margin_rescue": 0
+      },
+      {
+        "offered": 390,
+        "reached": 325,
+        "reject": 24,
+        "window_rescue": 2,
+        "step_rescue": 3,
+        "margin_rescue": 0,
+        "margin_broke": 3
+      }
+    ],
+    "prices": {
+      "causal_d16": {
+        "asks": 1133,
+        "ms": 24196.21,
+        "extra_ms_per_ask_at_break_even": 0.0
+      },
+      "ideal_d16": {
+        "asks": 1043,
+        "ms": 21718.4,
+        "extra_ms_per_ask_at_break_even": 0.0
+      },
+      "ideal+1_d16": {
+        "asks": 1043,
+        "ms": 22761.4,
+        "extra_ms_per_ask_at_break_even": -1.0
+      },
+      "causal_margin": {
+        "asks": 1129,
+        "ms": 24686.34,
+        "extra_ms_per_ask_at_break_even": -0.4341
+      },
+      "ideal_margin": {
+        "asks": 1059,
+        "ms": 21949.88,
+        "extra_ms_per_ask_at_break_even": -0.2186
+      },
+      "ideal+1_margin": {
+        "asks": 1059,
+        "ms": 23008.88,
+        "extra_ms_per_ask_at_break_even": -1.2186
+      },
+      "ideal_oracle_step": {
+        "asks": 1005,
+        "ms": 21223.19,
+        "extra_ms_per_ask_at_break_even": 0.4927
+      },
+      "ideal+1_oracle_step": {
+        "asks": 1005,
+        "ms": 22228.19,
+        "extra_ms_per_ask_at_break_even": -0.5073
+      },
+      "ideal_oracle_window": {
+        "asks": 1010,
+        "ms": 21287.83,
+        "extra_ms_per_ask_at_break_even": 0.4263
+      },
+      "ideal+1_oracle_window": {
+        "asks": 1010,
+        "ms": 22297.83,
+        "extra_ms_per_ask_at_break_even": -0.5737
+      },
+      "causal_orig": {
+        "asks": 1311,
+        "ms": 26856.8,
+        "extra_ms_per_ask_at_break_even": -2.0294
+      },
+      "ideal_orig": {
+        "asks": 1200,
+        "ms": 23725.74,
+        "extra_ms_per_ask_at_break_even": -1.6728
+      },
+      "ideal+1_orig": {
+        "asks": 1200,
+        "ms": 24925.74,
+        "extra_ms_per_ask_at_break_even": -2.6728
+      },
+      "causal_veto": {
+        "asks": 1131,
+        "ms": 24210.59,
+        "extra_ms_per_ask_at_break_even": -0.0127
+      },
+      "ideal_veto": {
+        "asks": 1042,
+        "ms": 21703.18,
+        "extra_ms_per_ask_at_break_even": 0.0146
+      },
+      "ideal+1_veto": {
+        "asks": 1042,
+        "ms": 22745.18,
+        "extra_ms_per_ask_at_break_even": -0.9854
+      },
+      "causal_whole": {
+        "asks": 1157,
+        "ms": 24702.53,
+        "extra_ms_per_ask_at_break_even": -0.4376
+      },
+      "ideal_whole": {
+        "asks": 1055,
+        "ms": 21888.96,
+        "extra_ms_per_ask_at_break_even": -0.1617
+      },
+      "ideal+1_whole": {
+        "asks": 1055,
+        "ms": 22943.96,
+        "extra_ms_per_ask_at_break_even": -1.1617
+      }
+    }
+  },
+  "wide": {
+    "turns": 16,
+    "native_segments": 18,
+    "anchors": 28065,
+    "calibration_turns": 15,
+    "anchor_stats": {
+      "tie": 22880,
+      "orig_B8_progress": 119041,
+      "d16_B8_progress": 123719,
+      "margin_B8_progress": 122575,
+      "veto_B8_progress": 123574,
+      "whole_B8_progress": 122605,
+      "oracle_window_B8_progress": 127347,
+      "oracle_step_B8_progress": 127723,
+      "orig_longer": 1745,
+      "d16_longer": 3440
+    },
+    "offered_depth": [
+      {
+        "offered": 8387,
+        "reached": 8387,
+        "reject": 1900,
+        "window_rescue": 150,
+        "step_rescue": 150,
+        "margin_rescue": 85,
+        "margin_broke": 116
+      },
+      {
+        "offered": 6872,
+        "reached": 5800,
+        "reject": 1261,
+        "window_rescue": 97,
+        "step_rescue": 99,
+        "margin_rescue": 44,
+        "margin_broke": 60
+      },
+      {
+        "offered": 6866,
+        "reached": 4537,
+        "reject": 1115,
+        "window_rescue": 75,
+        "step_rescue": 77,
+        "margin_rescue": 42,
+        "margin_broke": 79
+      },
+      {
+        "offered": 2572,
+        "reached": 2151,
+        "reject": 210,
+        "window_rescue": 7,
+        "step_rescue": 8,
+        "margin_rescue": 2,
+        "margin_broke": 12
+      },
+      {
+        "offered": 2564,
+        "reached": 1933,
+        "reject": 328,
+        "window_rescue": 34,
+        "step_rescue": 37,
+        "margin_rescue": 23,
+        "margin_broke": 23
+      },
+      {
+        "offered": 1133,
+        "reached": 963,
+        "margin_broke": 2,
+        "reject": 66,
+        "window_rescue": 2,
+        "step_rescue": 3,
+        "margin_rescue": 0
+      },
+      {
+        "offered": 1133,
+        "reached": 897,
+        "reject": 110,
+        "window_rescue": 9,
+        "step_rescue": 10,
+        "margin_rescue": 7,
+        "margin_broke": 12
+      }
+    ],
+    "prices": {
+      "causal_d16": {
+        "asks": 8354,
+        "ms": 162853.71,
+        "extra_ms_per_ask_at_break_even": 0.0
+      },
+      "ideal_d16": {
+        "asks": 7525,
+        "ms": 140141.9,
+        "extra_ms_per_ask_at_break_even": 0.0
+      },
+      "ideal+1_d16": {
+        "asks": 7525,
+        "ms": 147666.9,
+        "extra_ms_per_ask_at_break_even": -1.0
+      },
+      "causal_margin": {
+        "asks": 8261,
+        "ms": 165276.98,
+        "extra_ms_per_ask_at_break_even": -0.2933
+      },
+      "ideal_margin": {
+        "asks": 7657,
+        "ms": 141722.54,
+        "extra_ms_per_ask_at_break_even": -0.2064
+      },
+      "ideal+1_margin": {
+        "asks": 7657,
+        "ms": 149379.54,
+        "extra_ms_per_ask_at_break_even": -1.2064
+      },
+      "ideal_oracle_step": {
+        "asks": 7218,
+        "ms": 136179.24,
+        "extra_ms_per_ask_at_break_even": 0.549
+      },
+      "ideal+1_oracle_step": {
+        "asks": 7218,
+        "ms": 143397.24,
+        "extra_ms_per_ask_at_break_even": -0.451
+      },
+      "ideal_oracle_window": {
+        "asks": 7254,
+        "ms": 136632.46,
+        "extra_ms_per_ask_at_break_even": 0.4838
+      },
+      "ideal+1_oracle_window": {
+        "asks": 7254,
+        "ms": 143886.46,
+        "extra_ms_per_ask_at_break_even": -0.5162
+      },
+      "causal_orig": {
+        "asks": 8638,
+        "ms": 167418.46,
+        "extra_ms_per_ask_at_break_even": -0.5284
+      },
+      "ideal_orig": {
+        "asks": 7905,
+        "ms": 144935.39,
+        "extra_ms_per_ask_at_break_even": -0.6064
+      },
+      "ideal+1_orig": {
+        "asks": 7905,
+        "ms": 152840.39,
+        "extra_ms_per_ask_at_break_even": -1.6064
+      },
+      "causal_veto": {
+        "asks": 8351,
+        "ms": 163053.86,
+        "extra_ms_per_ask_at_break_even": -0.024
+      },
+      "ideal_veto": {
+        "asks": 7534,
+        "ms": 140248.87,
+        "extra_ms_per_ask_at_break_even": -0.0142
+      },
+      "ideal+1_veto": {
+        "asks": 7534,
+        "ms": 147782.87,
+        "extra_ms_per_ask_at_break_even": -1.0142
+      },
+      "causal_whole": {
+        "asks": 8367,
+        "ms": 163736.54,
+        "extra_ms_per_ask_at_break_even": -0.1055
+      },
+      "ideal_whole": {
+        "asks": 7610,
+        "ms": 141175.41,
+        "extra_ms_per_ask_at_break_even": -0.1358
+      },
+      "ideal+1_whole": {
+        "asks": 7610,
+        "ms": 148785.41,
+        "extra_ms_per_ask_at_break_even": -1.1358
+      }
+    }
+  },
+  "suffix_corrections": {
+    "scope": "Generated history only; modify weak steps (<1), longest 4..32 committed suffix; latest vote or at least two unanimous observations. Fixed causal margin widths, zero lookup cost.",
+    "basic_latest_ms": 24257.25,
+    "basic_agree_ms": 24218.1,
+    "advanced_latest_ms": 163621.27,
+    "advanced_agree_ms": 162857.21,
+    "advanced_latest_improved": 55,
+    "advanced_latest_worsened": 127
+  }
+}

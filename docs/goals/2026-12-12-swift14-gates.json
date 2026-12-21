@@ -1,0 +1,250 @@
+{
+  "pins": {
+    "pp-screen-r1/slice14-b0/run/private/replay.json": "537b330c37944d379c4161136482f73999bf21c7b49192efa491abaf9f4b5fb8",
+    "pp-screen-r1/slice14-replay/run/run.json": "9eebe0dc86555902d6a26802e778023d2190ee60fab9de05319f6c614fd0c3b3",
+    "pp-screen-r1/slice14-b0/run/run.json": "e2e6e019fcdc16fdad3f71a3012f8b8f1911dd01ae534f268eda5a71cbebfd66",
+    "swift14-slicerelease/qual/slice14/state-output/summary.private.json": "aeb002a24849bef1a289342ee4569518743f57def6fd5af001eccbc5fc275d55",
+    "swift14-slicerelease/qual/slice14/capacity-output/summary.private.json": "f67ea6605cc5669dda530cc403ec66816e9f1d236b628fb37db965c97634fa91",
+    "swift14-slicefixed/fixed01/service-delta.json": "6edbc606bc164a915ba1e510dd0e67115ed93dfd15ecfe07ecc8010675479429"
+  },
+  "identity": {
+    "config_sha256": "1fade7447c665df4cf7b6ed4b794b20048e8880074d9b2c28e13f29e896334d1",
+    "elf_sha256": "c8b3f13738e9b247679b904f2cc7191c824b0452e54e39ff66eff0102022ade4",
+    "source_commit": "1a8041f3d91c0be668ae8b76d3b5e348e38b252a"
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "e5dcb84eb8ce4ef582eabb81078c696d1d13374dc39cb38bdde1537b51e7be63",
+    "committed_result_finish_usage_prefix_generated_exact": 25,
+    "all_counters_exact": 19,
+    "varying_fields": {
+      "draft_accepted": 4,
+      "draft_offered": 4
+    }
+  },
+  "state": {
+    "status": "WARM_OWN_TARGET_STATE_AND_ROLLBACK_PASS",
+    "requests": {
+      "t1": 13,
+      "dflash": 13,
+      "fresh-replay": 13,
+      "forced-reject": 2
+    },
+    "full_GDN_comparisons": {
+      "t1": 2,
+      "dflash": 13,
+      "fresh-replay": 24,
+      "forced-reject": 2
+    },
+    "forced_rejections": {
+      "cold_rejected_windows": 42,
+      "drafter_ask_arithmetic_tested": false,
+      "payload_sha256": "46beeb2ea63de84b07ab9746da237251bc4167b48f498a68fbca858cd9d65376",
+      "warm_rejected_windows": 1
+    }
+  },
+  "capacity": {
+    "status": "WARM_FILLED_CAPACITY_OWN_REPLAY_PASS",
+    "arms": [
+      {
+        "arm": "first",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144308.5,
+            "tg_ms": 462.7
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.6,
+            "tg_ms": 324.9
+          }
+        ]
+      },
+      {
+        "arm": "fresh-replay",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144330.2,
+            "tg_ms": 464.1
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.8,
+            "tg_ms": 328.5
+          }
+        ]
+      }
+    ]
+  },
+  "observer": {
+    "arms": {
+      "0-clean": {
+        "delta": {
+          "T2_verify_commit_ms": -0.0387894736842096,
+          "T4_verify_commit_ms": -0.3247071823204415,
+          "T6_verify_commit_ms": -0.21333333333333115,
+          "T8_verify_commit_ms": -0.3789999999999978,
+          "tps": 2.1756955309695343
+        },
+        "r13": {
+          "T2_verify_commit_ms": 13.958473684210524,
+          "T4_verify_commit_ms": 16.762629834254145,
+          "T6_verify_commit_ms": 21.57351851851852,
+          "T8_verify_commit_ms": 23.95,
+          "tps": 173.16078013488314
+        },
+        "slice14": {
+          "T2_verify_commit_ms": 13.919684210526315,
+          "T4_verify_commit_ms": 16.437922651933704,
+          "T6_verify_commit_ms": 21.360185185185188,
+          "T8_verify_commit_ms": 23.571,
+          "tps": 175.33647566585267
+        }
+      },
+      "1-phase": {
+        "delta": {
+          "T2_verify_commit_ms": -0.5803684210526256,
+          "T4_verify_commit_ms": -0.527000000000001,
+          "T6_verify_commit_ms": -0.6443703703703711,
+          "T8_verify_commit_ms": -0.7020000000000017,
+          "tps": 3.647114318337543
+        },
+        "r13": {
+          "T2_verify_commit_ms": 16.669421052631577,
+          "T4_verify_commit_ms": 19.143259668508286,
+          "T6_verify_commit_ms": 26.20062962962963,
+          "T8_verify_commit_ms": 27.678,
+          "tps": 152.8900553375342
+        },
+        "slice14": {
+          "T2_verify_commit_ms": 16.08905263157895,
+          "T4_verify_commit_ms": 18.616259668508285,
+          "T6_verify_commit_ms": 25.55625925925926,
+          "T8_verify_commit_ms": 26.976,
+          "tps": 156.53716965587174
+        }
+      },
+      "2-clean": {
+        "delta": {
+          "T2_verify_commit_ms": -0.1432105263157908,
+          "T4_verify_commit_ms": -0.30727071823204355,
+          "T6_verify_commit_ms": -0.18155555555555125,
+          "T8_verify_commit_ms": -0.40500000000000114,
+          "tps": 2.3357023358374818
+        },
+        "r13": {
+          "T2_verify_commit_ms": 14.146052631578947,
+          "T4_verify_commit_ms": 16.741116022099447,
+          "T6_verify_commit_ms": 22.190777777777775,
+          "T8_verify_commit_ms": 23.934,
+          "tps": 172.5414588485128
+        },
+        "slice14": {
+          "T2_verify_commit_ms": 14.002842105263156,
+          "T4_verify_commit_ms": 16.433845303867404,
+          "T6_verify_commit_ms": 22.009222222222224,
+          "T8_verify_commit_ms": 23.529,
+          "tps": 174.87716118435029
+        }
+      }
+    },
+    "config": "1fade7447c665df4cf7b6ed4b794b20048e8880074d9b2c28e13f29e896334d1",
+    "elf": "168ee224f4de1ab3ce82c4940b39929a6b41f4733726bf4fc1eb79c6b6f05164",
+    "source": "1a8041f3d91c0be668ae8b76d3b5e348e38b252a",
+    "scope": "Historical R13 fixed01 vs slice14 on its exact clean schedule. 1235 warm tokens. Marked sums include observer overhead; subsets overlap, not wall time. Bounds are clock bounds, not confidence intervals.",
+    "observer_base": "4a5303ee4072bc51ea18fcade721ca469670f8f8",
+    "observer_ref": "ccbe0455",
+    "T4_sum_ms": {
+      "combine": [
+        0.7089,
+        0.718
+      ],
+      "gdn_recurrence_subset": [
+        1.4053,
+        1.3919
+      ],
+      "hc_attn": [
+        3.5251,
+        3.4931
+      ],
+      "hc_ffn": [
+        3.485,
+        3.4659
+      ],
+      "mixer_including_state": [
+        10.4686,
+        10.2312
+      ],
+      "qsa_attention_subset": [
+        1.0258,
+        1.0152
+      ],
+      "routed_down": [
+        2.588,
+        2.5492
+      ],
+      "routed_gu": [
+        4.5957,
+        4.0009
+      ],
+      "router_and_resident_plan": [
+        1.9137,
+        1.8914
+      ],
+      "shared_join": [
+        0.4829,
+        0.4802
+      ]
+    },
+    "T4_owner_group_ms": [
+      [
+        0,
+        3.7714
+      ],
+      [
+        0,
+        3.7605
+      ],
+      [
+        1,
+        3.6369
+      ],
+      [
+        1,
+        3.6176
+      ],
+      [
+        2,
+        3.5529
+      ],
+      [
+        2,
+        3.5814
+      ],
+      [
+        3,
+        3.8295
+      ],
+      [
+        3,
+        3.8054
+      ]
+    ]
+  }
+}

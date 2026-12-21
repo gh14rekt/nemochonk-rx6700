@@ -1,0 +1,2546 @@
+{
+  "campaign": "2026-12-11 architectural frontier",
+  "recorded_at": "2026-12-11T22:20:53.725561+03:00",
+  "scope": "component and full40-own-state research; no new AgentOps/model-speed/release qualification",
+  "production_unchanged": {
+    "source": "e12e899feb9d40353267c149f2876946aa184e56",
+    "elf_sha256": "ae46a9d6372bee221386f938dc46f307a98de05d9615572ee2b55b408291d0b2",
+    "config_sha256": "126a3c6ef576835c3968434f589e2ce8fd6747b7966cb38f3979432fb410b761",
+    "post_window_authenticated_smoke": true
+  },
+  "evidence_root": "strata-rd/architectural-frontier-20261211/evidence on amude",
+  "transport_control": {
+    "source": "1de58944acbb17ac1ee013e0f0caf1d976c2b58c",
+    "elf_sha256": "2a62e2f2476c994c1dfbc5703cea6c43ee7eb5bd6f69dc0072a43f7a491d4457",
+    "scope": "80 phases, actual T2/T3/T8 payload widths, no model compute; initial cancel and local ready/timeout each iteration retained",
+    "runs": {
+      "transport-r2-control-bracket.jsonl": [
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3384.155989,
+          "body_p95_us": 3472.795963,
+          "host_p50_us": 3500.67,
+          "host_p95_us": 3582.349
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 2834.237099,
+          "body_p95_us": 2875.678062,
+          "host_p50_us": 2949.895,
+          "host_p95_us": 3012.272
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3697.11709,
+          "body_p95_us": 3742.07592,
+          "host_p50_us": 3826.777,
+          "host_p95_us": 3856.321
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3183.356047,
+          "body_p95_us": 3424.158096,
+          "host_p50_us": 3310.126,
+          "host_p95_us": 3550.12
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4487.836838,
+          "body_p95_us": 5129.436016,
+          "host_p50_us": 4609.811,
+          "host_p95_us": 5256.39
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3599.837065,
+          "body_p95_us": 3619.997025,
+          "host_p50_us": 3714.84,
+          "host_p95_us": 3745.047
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4715.036869,
+          "body_p95_us": 4818.716049,
+          "host_p50_us": 4830.39,
+          "host_p95_us": 4938.033
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3756.957054,
+          "body_p95_us": 3792.957067,
+          "host_p50_us": 3880.822,
+          "host_p95_us": 3899.535
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10806.712151,
+          "body_p95_us": 10911.351204,
+          "host_p50_us": 10923.538,
+          "host_p95_us": 11125.303
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7456.474781,
+          "body_p95_us": 7494.554996,
+          "host_p50_us": 7582.595,
+          "host_p95_us": 7618.97
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10259.032249,
+          "body_p95_us": 10420.151711,
+          "host_p50_us": 10380.691,
+          "host_p95_us": 10541.976
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 6306.715012,
+          "body_p95_us": 6357.275009,
+          "host_p50_us": 6431.9,
+          "host_p95_us": 6489.04
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201349.481
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10614.0
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-push",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201615.115
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10574.226
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-pull",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201374.452
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10578.455
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-reduce-scatter",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "closure",
+          "status": "PASS_TRANSPORT_FRONTIER",
+          "model_compute": false,
+          "AgentOps_qualified": false
+        }
+      ],
+      "transport-r3-s1a.jsonl": [
+        {
+          "kind": "control_policy",
+          "error_poll_stride": 1,
+          "local_ready_each_iteration": true,
+          "timeout_each_iteration": true,
+          "initial_cancel_each_phase": true
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3363.837957,
+          "body_p95_us": 3478.55711,
+          "host_p50_us": 3461.6,
+          "host_p95_us": 3581.179
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 2792.798996,
+          "body_p95_us": 2822.557926,
+          "host_p50_us": 2899.852,
+          "host_p95_us": 2928.747
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3672.956944,
+          "body_p95_us": 3707.037926,
+          "host_p50_us": 3775.602,
+          "host_p95_us": 3804.89
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3258.718014,
+          "body_p95_us": 3272.957087,
+          "host_p50_us": 3355.621,
+          "host_p95_us": 3386.941
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4601.91679,
+          "body_p95_us": 5157.115936,
+          "host_p50_us": 4703.347,
+          "host_p95_us": 5270.683
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3578.077078,
+          "body_p95_us": 3625.118017,
+          "host_p50_us": 3691.201,
+          "host_p95_us": 3737.11
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4642.396927,
+          "body_p95_us": 4835.676193,
+          "host_p50_us": 4753.202,
+          "host_p95_us": 4948.629
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3783.036947,
+          "body_p95_us": 3810.076952,
+          "host_p50_us": 3893.798,
+          "host_p95_us": 3921.217
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 11421.431541,
+          "body_p95_us": 13183.348656,
+          "host_p50_us": 11541.051,
+          "host_p95_us": 13310.203
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7449.114799,
+          "body_p95_us": 7474.555016,
+          "host_p50_us": 7562.0,
+          "host_p95_us": 7590.541
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10126.07193,
+          "body_p95_us": 10372.793198,
+          "host_p50_us": 10241.528,
+          "host_p95_us": 10492.164
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 6219.035149,
+          "body_p95_us": 6363.35516,
+          "host_p50_us": 6333.861,
+          "host_p95_us": 6477.64
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201312.159
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10578.055
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-push",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201541.966
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10519.744
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-pull",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201336.606
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10529.878
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-reduce-scatter",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "closure",
+          "status": "PASS_TRANSPORT_FRONTIER",
+          "model_compute": false,
+          "AgentOps_qualified": false
+        }
+      ],
+      "transport-r3-s16.jsonl": [
+        {
+          "kind": "control_policy",
+          "error_poll_stride": 16,
+          "local_ready_each_iteration": true,
+          "timeout_each_iteration": true,
+          "initial_cancel_each_phase": true
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3118.07704,
+          "body_p95_us": 3194.396019,
+          "host_p50_us": 3260.937,
+          "host_p95_us": 3312.575
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 2789.916992,
+          "body_p95_us": 2814.0769,
+          "host_p50_us": 2907.788,
+          "host_p95_us": 2938.724
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3616.636038,
+          "body_p95_us": 3647.036076,
+          "host_p50_us": 3716.918,
+          "host_p95_us": 3768.536
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3178.236008,
+          "body_p95_us": 3215.837002,
+          "host_p50_us": 3285.86,
+          "host_p95_us": 3332.854
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4685.115814,
+          "body_p95_us": 4934.075832,
+          "host_p50_us": 4791.02,
+          "host_p95_us": 5040.164
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3559.196949,
+          "body_p95_us": 3605.916977,
+          "host_p50_us": 3668.625,
+          "host_p95_us": 3721.386
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4755.675793,
+          "body_p95_us": 4839.675903,
+          "host_p50_us": 4860.623,
+          "host_p95_us": 4957.563
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3597.91708,
+          "body_p95_us": 3682.396889,
+          "host_p50_us": 3708.736,
+          "host_p95_us": 3800.724
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 11420.310974,
+          "body_p95_us": 11538.711548,
+          "host_p50_us": 11558.34,
+          "host_p95_us": 11659.23
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7393.593788,
+          "body_p95_us": 7441.594124,
+          "host_p50_us": 7511.102,
+          "host_p95_us": 7557.284
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10359.992027,
+          "body_p95_us": 10468.951225,
+          "host_p50_us": 10476.794,
+          "host_p95_us": 10579.684
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 6012.314796,
+          "body_p95_us": 6056.796074,
+          "host_p50_us": 6127.706,
+          "host_p95_us": 6174.345
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201334.178
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10685.162
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-push",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201651.709
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10558.469
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-pull",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201317.264
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10604.089
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-reduce-scatter",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "closure",
+          "status": "PASS_TRANSPORT_FRONTIER",
+          "model_compute": false,
+          "AgentOps_qualified": false
+        }
+      ],
+      "transport-r3-s64.jsonl": [
+        {
+          "kind": "control_policy",
+          "error_poll_stride": 64,
+          "local_ready_each_iteration": true,
+          "timeout_each_iteration": true,
+          "initial_cancel_each_phase": true
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3175.677061,
+          "body_p95_us": 3436.317921,
+          "host_p50_us": 3305.663,
+          "host_p95_us": 3538.261
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 2771.83795,
+          "body_p95_us": 2793.117046,
+          "host_p50_us": 2895.389,
+          "host_p95_us": 2923.081
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3552.476883,
+          "body_p95_us": 3579.195976,
+          "host_p50_us": 3666.73,
+          "host_p95_us": 3703.276
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3269.757032,
+          "body_p95_us": 3288.476944,
+          "host_p50_us": 3383.071,
+          "host_p95_us": 3405.197
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4985.116959,
+          "body_p95_us": 5090.234756,
+          "host_p50_us": 5105.66,
+          "host_p95_us": 5203.356
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3566.237926,
+          "body_p95_us": 3594.717026,
+          "host_p50_us": 3665.787,
+          "host_p95_us": 3699.025
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4758.555889,
+          "body_p95_us": 4817.596912,
+          "host_p50_us": 4864.477,
+          "host_p95_us": 4923.563
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3597.598076,
+          "body_p95_us": 3618.237019,
+          "host_p50_us": 3707.689,
+          "host_p95_us": 3731.375
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 11255.030632,
+          "body_p95_us": 11358.072281,
+          "host_p50_us": 11360.779,
+          "host_p95_us": 11464.857
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7384.154797,
+          "body_p95_us": 7425.115108,
+          "host_p50_us": 7493.468,
+          "host_p95_us": 7534.034
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10318.873405,
+          "body_p95_us": 10406.872749,
+          "host_p50_us": 10446.821,
+          "host_p95_us": 10524.218
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 6024.315834,
+          "body_p95_us": 6044.314861,
+          "host_p50_us": 6134.181,
+          "host_p95_us": 6157.627
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201308.776
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10763.476
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-push",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201572.797
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10697.784
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-pull",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201235.264
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10706.216
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-reduce-scatter",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "closure",
+          "status": "PASS_TRANSPORT_FRONTIER",
+          "model_compute": false,
+          "AgentOps_qualified": false
+        }
+      ],
+      "transport-r3-s1b.jsonl": [
+        {
+          "kind": "control_policy",
+          "error_poll_stride": 1,
+          "local_ready_each_iteration": true,
+          "timeout_each_iteration": true,
+          "initial_cancel_each_phase": true
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3659.996033,
+          "body_p95_us": 3786.875963,
+          "host_p50_us": 3788.596,
+          "host_p95_us": 3889.742
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 2805.277109,
+          "body_p95_us": 2835.196972,
+          "host_p50_us": 2924.222,
+          "host_p95_us": 2952.988
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3524.63603,
+          "body_p95_us": 3574.075937,
+          "host_p50_us": 3623.634,
+          "host_p95_us": 3669.722
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3437.597036,
+          "body_p95_us": 3455.836058,
+          "host_p50_us": 3548.873,
+          "host_p95_us": 3575.608
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4813.755989,
+          "body_p95_us": 4902.555943,
+          "host_p50_us": 4926.525,
+          "host_p95_us": 5020.404
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3638.556957,
+          "body_p95_us": 3671.355963,
+          "host_p50_us": 3753.878,
+          "host_p95_us": 3787.054
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4815.99617,
+          "body_p95_us": 4896.508217,
+          "host_p50_us": 4927.1,
+          "host_p95_us": 5013.239
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3795.19701,
+          "body_p95_us": 3838.742018,
+          "host_p50_us": 3913.094,
+          "host_p95_us": 3956.179
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10828.632355,
+          "body_p95_us": 12337.270737,
+          "host_p50_us": 10960.666,
+          "host_p95_us": 12476.259
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7459.994793,
+          "body_p95_us": 7481.594086,
+          "host_p50_us": 7577.13,
+          "host_p95_us": 7597.771
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10236.951828,
+          "body_p95_us": 10325.752258,
+          "host_p50_us": 10352.457,
+          "host_p95_us": 10458.317
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 6392.954826,
+          "body_p95_us": 6424.954891,
+          "host_p50_us": 6509.033,
+          "host_p95_us": 6542.334
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201354.351
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10651.086
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-push",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201591.61
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10521.758
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-pull",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201304.804
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10537.28
+        },
+        {
+          "kind": "recreate_gate",
+          "mode": "chunk-reduce-scatter",
+          "fresh_arena_payload_exact": true
+        },
+        {
+          "kind": "closure",
+          "status": "PASS_TRANSPORT_FRONTIER",
+          "model_compute": false,
+          "AgentOps_qualified": false
+        }
+      ]
+    },
+    "decision": "Remote control polls do not dominate narrow chunk-push. Scatter gains are modest; no model claim."
+  },
+  "neuron_chain": {
+    "source": "786fbb94ea512c5ee6893c112c66b4c255d105ce",
+    "elf_sha256": "65a6ce37e42ad580bf57e92cb1122b9b47784787a2d77ecaf3d50b8806dfd1a0",
+    "scope": "K1/K16 captured repeated actual layer10 component; each step reuses same actual inputs/routes and does not consume prior output. Own output retained each step, same graph A/B/A.",
+    "clean": {
+      "p1-chain-current-clean.jsonl": [
+        {
+          "kind": "chain_configuration",
+          "revision": "P1-chain-v1",
+          "component_base": "d7b44b14",
+          "transport_base": "74b26a48",
+          "transport": "current",
+          "timing_mode": "clean",
+          "launch_order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "host_clock": "CLOCK_MONOTONIC with CLOCK_REALTIME anchor",
+          "gpu_clock": "per-rank HIP events; cross-device timestamps not aligned",
+          "device_switch_restore_in_enqueue": true,
+          "clock_lock_requested": false,
+          "timed_input": "actual captured A at actual width; identical input/routing repeated K times",
+          "retained_output_store_replaces_original_store": true,
+          "next_step_uses_output": false,
+          "model_speed_claim": false,
+          "scope_excludes": "upstream input replication, shared expert matmul, HC, mixer, KV/session state"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 2,
+          "arm": "modulo_ep4",
+          "variant": "plan64_grid8",
+          "transport": "current",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 120.239999,
+          "K16_gpu_p50_us": 1611.120999,
+          "gpu_step_slope_us": 99.392067,
+          "gpu_intercept_us": 20.847932,
+          "K1_host_p50_us": 198.803,
+          "K16_host_p50_us": 1713.836,
+          "host_step_slope_us": 101.0022,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 2,
+          "arm": "neuron128_tp4",
+          "variant": "plan64",
+          "transport": "current",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 106.799498,
+          "K16_gpu_p50_us": 1514.480054,
+          "gpu_step_slope_us": 93.84537,
+          "gpu_intercept_us": 12.954128,
+          "K1_host_p50_us": 187.4655,
+          "K16_host_p50_us": 1624.094,
+          "host_step_slope_us": 95.775233,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_fixture_pass",
+          "actual_tokens": 2,
+          "cycles": 5
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 3,
+          "arm": "modulo_ep4",
+          "variant": "plan64_grid8",
+          "transport": "current",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 138.559997,
+          "K16_gpu_p50_us": 1906.55899,
+          "gpu_step_slope_us": 117.8666,
+          "gpu_intercept_us": 20.693398,
+          "K1_host_p50_us": 219.9965,
+          "K16_host_p50_us": 2005.8765,
+          "host_step_slope_us": 119.058667,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 3,
+          "arm": "neuron128_tp4",
+          "variant": "plan64",
+          "transport": "current",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 129.040003,
+          "K16_gpu_p50_us": 1865.198493,
+          "gpu_step_slope_us": 115.743899,
+          "gpu_intercept_us": 13.296103,
+          "K1_host_p50_us": 210.2535,
+          "K16_host_p50_us": 1961.597,
+          "host_step_slope_us": 116.756233,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_fixture_pass",
+          "actual_tokens": 3,
+          "cycles": 5
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 8,
+          "arm": "modulo_ep4",
+          "variant": "plan64_grid8",
+          "transport": "current",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 307.280004,
+          "K16_gpu_p50_us": 3919.517517,
+          "gpu_step_slope_us": 240.815834,
+          "gpu_intercept_us": 66.46417,
+          "K1_host_p50_us": 407.6335,
+          "K16_host_p50_us": 4041.256,
+          "host_step_slope_us": 242.2415,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 8,
+          "arm": "neuron128_tp4",
+          "variant": "plan64",
+          "transport": "current",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 306.719989,
+          "K16_gpu_p50_us": 4313.596964,
+          "gpu_step_slope_us": 267.125132,
+          "gpu_intercept_us": 39.594857,
+          "K1_host_p50_us": 406.32,
+          "K16_host_p50_us": 4411.68,
+          "host_step_slope_us": 267.024,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_fixture_pass",
+          "actual_tokens": 8,
+          "cycles": 5
+        },
+        {
+          "kind": "pass",
+          "scope": "actual-weight repeated component chain; no model or AgentOps qualification"
+        }
+      ],
+      "p1-chain-push8-clean.jsonl": [
+        {
+          "kind": "chain_configuration",
+          "revision": "P1-chain-v1",
+          "component_base": "d7b44b14",
+          "transport_base": "74b26a48",
+          "transport": "push8",
+          "timing_mode": "clean",
+          "launch_order": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "host_clock": "CLOCK_MONOTONIC with CLOCK_REALTIME anchor",
+          "gpu_clock": "per-rank HIP events; cross-device timestamps not aligned",
+          "device_switch_restore_in_enqueue": true,
+          "clock_lock_requested": false,
+          "timed_input": "actual captured A at actual width; identical input/routing repeated K times",
+          "retained_output_store_replaces_original_store": true,
+          "next_step_uses_output": false,
+          "model_speed_claim": false,
+          "scope_excludes": "upstream input replication, shared expert matmul, HC, mixer, KV/session state"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 2,
+          "arm": "modulo_ep4",
+          "variant": "plan64_grid8",
+          "transport": "push8",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 112.399999,
+          "K16_gpu_p50_us": 1479.759037,
+          "gpu_step_slope_us": 91.157269,
+          "gpu_intercept_us": 21.24273,
+          "K1_host_p50_us": 191.619,
+          "K16_host_p50_us": 1597.885,
+          "host_step_slope_us": 93.751067,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 2,
+          "arm": "neuron128_tp4",
+          "variant": "plan64",
+          "transport": "push8",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 103.76,
+          "K16_gpu_p50_us": 1361.119032,
+          "gpu_step_slope_us": 83.823935,
+          "gpu_intercept_us": 19.936065,
+          "K1_host_p50_us": 181.8825,
+          "K16_host_p50_us": 1475.594,
+          "host_step_slope_us": 86.247433,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_fixture_pass",
+          "actual_tokens": 2,
+          "cycles": 5
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 3,
+          "arm": "modulo_ep4",
+          "variant": "plan64_grid8",
+          "transport": "push8",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 124.72,
+          "K16_gpu_p50_us": 1798.078537,
+          "gpu_step_slope_us": 111.557236,
+          "gpu_intercept_us": 13.162764,
+          "K1_host_p50_us": 206.6785,
+          "K16_host_p50_us": 1909.4215,
+          "host_step_slope_us": 113.5162,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 3,
+          "arm": "neuron128_tp4",
+          "variant": "plan64",
+          "transport": "push8",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 122.400001,
+          "K16_gpu_p50_us": 1702.158988,
+          "gpu_step_slope_us": 105.317266,
+          "gpu_intercept_us": 17.082735,
+          "K1_host_p50_us": 202.588,
+          "K16_host_p50_us": 1814.4555,
+          "host_step_slope_us": 107.457833,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_fixture_pass",
+          "actual_tokens": 3,
+          "cycles": 5
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 8,
+          "arm": "modulo_ep4",
+          "variant": "plan64_grid8",
+          "transport": "push8",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 240.079999,
+          "K16_gpu_p50_us": 3468.397975,
+          "gpu_step_slope_us": 215.221198,
+          "gpu_intercept_us": 24.858801,
+          "K1_host_p50_us": 341.2065,
+          "K16_host_p50_us": 3579.5745,
+          "host_step_slope_us": 215.8912,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_slope",
+          "actual_tokens": 8,
+          "arm": "neuron128_tp4",
+          "variant": "plan64",
+          "transport": "push8",
+          "instrumented": false,
+          "samples_per_K": 10,
+          "K1_gpu_p50_us": 229.279995,
+          "K16_gpu_p50_us": 3371.996999,
+          "gpu_step_slope_us": 209.514467,
+          "gpu_intercept_us": 19.765528,
+          "K1_host_p50_us": 331.507,
+          "K16_host_p50_us": 3485.955,
+          "host_step_slope_us": 210.296533,
+          "estimate": "two-point component slope (K16-K1)/15; no 40-layer extrapolation"
+        },
+        {
+          "kind": "chain_fixture_pass",
+          "actual_tokens": 8,
+          "cycles": 5
+        },
+        {
+          "kind": "pass",
+          "scope": "actual-weight repeated component chain; no model or AgentOps qualification"
+        }
+      ]
+    },
+    "decision": "Current T8 neuron loss recurs inside graph, not only host launch. Push8 makes neuron modestly faster than best modulo; T3/current difference is not robust across pairs.",
+    "stage_limit": "HIP event clone substantially perturbs slopes and reverses T8 winner. Its arrival pattern corroborates imbalance/contention qualitatively; do not subtract instrumented stage durations from clean.",
+    "sample_clock_limit": "100ms SCLK/MCLK snapshots do not establish the clock of each short kernel/sample."
+  },
+  "hc_norm_once": {
+    "source": "494c3623c30b1a8ffa2c551d1d91eb7f2e4f413f",
+    "elf_sha256": "37cc9f40146573553b4852f79c7b85cfe35d283a75eea49a001c3425a0a51fc7",
+    "scope": "actual T3 layer0 half1, pending injection apply_mask7; original BF16 weights and own FP32 arithmetic; closed HC including norms/down/inject/up/gate/mix",
+    "records": [
+      {
+        "kind": "actual_frame",
+        "layer": 0,
+        "half": 1,
+        "captured_T": 3,
+        "position": 732,
+        "window": 5,
+        "bytes": 281908,
+        "fnv": "0f536129b0505820"
+      },
+      {
+        "kind": "actual_frame",
+        "layer": 0,
+        "half": 1,
+        "captured_T": 3,
+        "position": 1351,
+        "window": 6,
+        "bytes": 281908,
+        "fnv": "ae02e45358b2a3ff"
+      },
+      {
+        "kind": "identity",
+        "selected_hc_variant": 5,
+        "new_math": "bf16-f32-wave64-norm-once-channel-down-split4-transposed-up-v2",
+        "source_weights_bits_unchanged": true,
+        "FP16_or_INT8_conversion": false,
+        "graph_repeats": 32,
+        "full_norm_down_inject_up_gate_materialization": true,
+        "independent_same_input_HC_repeats": true,
+        "model_speed_claim": false
+      },
+      {
+        "kind": "arithmetic_difference",
+        "T": 3,
+        "array": "R_after",
+        "max_abs": 0,
+        "reference_max_abs": 0.601497948,
+        "rms": 0,
+        "old_target_identity_required": false
+      },
+      {
+        "kind": "arithmetic_difference",
+        "T": 3,
+        "array": "lo",
+        "max_abs": 1.90734863e-06,
+        "reference_max_abs": 17.0738945,
+        "rms": 2.02042267e-07,
+        "old_target_identity_required": false
+      },
+      {
+        "kind": "arithmetic_difference",
+        "T": 3,
+        "array": "rs",
+        "max_abs": 0,
+        "reference_max_abs": 293.602051,
+        "rms": 0,
+        "old_target_identity_required": false
+      },
+      {
+        "kind": "arithmetic_difference",
+        "T": 3,
+        "array": "inject",
+        "max_abs": 1.90734863e-06,
+        "reference_max_abs": 28.6032887,
+        "rms": 1.00303744e-06,
+        "old_target_identity_required": false
+      },
+      {
+        "kind": "arithmetic_difference",
+        "T": 3,
+        "array": "mixed",
+        "max_abs": 4.32133675e-07,
+        "reference_max_abs": 1.79391074,
+        "rms": 2.87200246e-08,
+        "old_target_identity_required": false
+      },
+      {
+        "kind": "selected_capture_check",
+        "T": 3,
+        "capture_exact_all_visible_arrays": true,
+        "scope": "actual captured width"
+      },
+      {
+        "kind": "in_place_gate",
+        "T": 3,
+        "half": 1,
+        "apply_mask": 7,
+        "pending_injection_exercised": true,
+        "same_graph_ABA_rebind": true,
+        "eager_graph_exact": true,
+        "all5_visible_arrays_exact": true
+      },
+      {
+        "kind": "cost",
+        "T": 3,
+        "samples_per_arm": 16,
+        "selected_p50_us": 47.229968,
+        "native_p50_us": 60.119968,
+        "selected_p95_us": 47.574967,
+        "native_p95_us": 60.38497,
+        "ratio": 1.272919937,
+        "own_ABA_eager_graph": true,
+        "actual_width": true
+      },
+      {
+        "kind": "closure",
+        "status": "PASS_REAL_HC_WAVE64_SCREEN",
+        "runtime_dispatch_changed": false,
+        "AgentOps_qualified": false
+      }
+    ],
+    "decision": "T3 +27.29% latency; no promotion. T2/T8 were not run for this F32 version after the matched negative.",
+    "trace_scope": "Isolated kernel-only v5 trace completed; instrumented times are not clean speed evidence."
+  },
+  "hc_v2_retention": {
+    "measured_elf_sha256": "fc686992cb1433b7c76189dbfc88cc6ebb1d791331919cf30ba1abeadb3317ba",
+    "post_measurement_modified_elf_sha256": "f0e90c4d76e8d5f3496a3bd31e856a7a356b8f46c1f80f177fc1cab190954899",
+    "status": "llvm-objcopy dump without separate output modified only experimental ELF after measurement; original byte copy unavailable. Original source, result hashes and reported original ELF hash retained. Modified ELF explicitly renamed forensic and must not be presented as measured binary.",
+    "isa_correction": "Actual v2 down3 kernel descriptor next_free_vgpr85 (allocation88), despite metadata vgpr_count31. Use actual loaded code descriptor when assessing occupancy."
+  },
+  "full40_original": {
+    "source": "91d50730f90cfedab93b6ed9fd3c7005b7a969fb",
+    "phase_reader_source": "8c43a9f1412671284a617ed1eae59ab21525e126",
+    "elf_sha256": {
+      "state": "398b7e05427559ffebea845ecc4885a480240e6bd3ecaf065dbc3e0794d9cf51",
+      "cost": "65d7ad386838dc018b8588103bde201844c27cbddcffc1976c9d2a6bbb20debc",
+      "native_adapter": "9df594e97394fcc28759e4cd8c083b09f195839dd03fb970499b1da353e1fac6"
+    },
+    "scope": "all40 original expert banks, Rows2Commit64, GDN4/QSA2, old four-node transport; context arena350000, bulk512, diagnostic prefix32",
+    "state_records": [
+      {
+        "kind": "memory",
+        "rank": 0,
+        "weights": 6204585984,
+        "canonical": 16760832,
+        "pending": 432737280,
+        "workspace": 265863168,
+        "transport_limit": 35918336,
+        "known_total": 6955865600,
+        "reserve": 805306368
+      },
+      {
+        "kind": "memory",
+        "rank": 1,
+        "weights": 6375665664,
+        "canonical": 2316296192,
+        "pending": 3908736000,
+        "workspace": 265863168,
+        "transport_limit": 35918336,
+        "known_total": 12902479360,
+        "reserve": 805306368
+      },
+      {
+        "kind": "memory",
+        "rank": 2,
+        "weights": 6375665664,
+        "canonical": 2316296192,
+        "pending": 3908736000,
+        "workspace": 265863168,
+        "transport_limit": 35918336,
+        "known_total": 12902479360,
+        "reserve": 805306368
+      },
+      {
+        "kind": "memory",
+        "rank": 3,
+        "weights": 6753351680,
+        "canonical": 16760832,
+        "pending": 432737280,
+        "workspace": 294794240,
+        "transport_limit": 35918336,
+        "known_total": 7533562368,
+        "reserve": 805306368
+      },
+      {
+        "kind": "identity",
+        "math": "qwen4-head-ep4-gdn4-r2-commit64-qsa2-original-experts-dense-head-v1",
+        "expert_bank": "original",
+        "gdn": "rows2-commit64"
+      },
+      {
+        "kind": "complete",
+        "prefix_cases": 18,
+        "own_original_head_logits": true,
+        "canonical_gdn_qsa_ple": true,
+        "aba_keep0": true,
+        "inflight_cancel_preserves_prefix": true,
+        "rank2_layer35_verdict_commits_none": true,
+        "bulk_reset_replay": true,
+        "quality_qualified": false,
+        "capacity_filled": false,
+        "production_dispatch": false
+      }
+    ],
+    "cost": {
+      "source": "91d50730f90cfedab93b6ed9fd3c7005b7a969fb",
+      "raw_sha256": "256f53ac16860ef335863a3faf75430f36387407cf0330f62a894c2f2e4391c5",
+      "prefix": 32,
+      "actual_filled_350k": false,
+      "median": "upper_middle",
+      "rows": [
+        {
+          "T": 1,
+          "profile": "phase8-31-rows2",
+          "body_gpu_us": 17338.39798,
+          "verifier_host_us": 17648.555,
+          "complete_host_us": 18178.762,
+          "commit_host_tail_us": 540.6790000000001,
+          "verifier_nonbody_tail_us": 318.35396200000105
+        },
+        {
+          "T": 1,
+          "profile": "original-rows2",
+          "body_gpu_us": 16865.760803,
+          "verifier_host_us": 17186.338,
+          "complete_host_us": 17718.426,
+          "commit_host_tail_us": 536.1620000000003,
+          "verifier_nonbody_tail_us": 308.71969199999876
+        },
+        {
+          "T": 2,
+          "profile": "phase8-31-rows2",
+          "body_gpu_us": 20873.277664,
+          "verifier_host_us": 21212.176,
+          "complete_host_us": 21817.536,
+          "commit_host_tail_us": 603.1749999999993,
+          "verifier_nonbody_tail_us": 338.13429200000246
+        },
+        {
+          "T": 2,
+          "profile": "original-rows2",
+          "body_gpu_us": 20796.800613,
+          "verifier_host_us": 21131.094,
+          "complete_host_us": 21742.01,
+          "commit_host_tail_us": 602.275999999998,
+          "verifier_nonbody_tail_us": 328.45129799999995
+        },
+        {
+          "T": 3,
+          "profile": "phase8-31-rows2",
+          "body_gpu_us": 24785.27832,
+          "verifier_host_us": 25181.645,
+          "complete_host_us": 25864.825,
+          "commit_host_tail_us": 683.0689999999995,
+          "verifier_nonbody_tail_us": 396.3666799999992
+        },
+        {
+          "T": 3,
+          "profile": "original-rows2",
+          "body_gpu_us": 24910.238266,
+          "verifier_host_us": 25310.352,
+          "complete_host_us": 25976.599,
+          "commit_host_tail_us": 677.2819999999992,
+          "verifier_nonbody_tail_us": 415.5489979999984
+        },
+        {
+          "T": 8,
+          "profile": "phase8-31-rows2",
+          "body_gpu_us": 46419.677734,
+          "verifier_host_us": 47117.38,
+          "complete_host_us": 48221.064,
+          "commit_host_tail_us": 1103.684000000001,
+          "verifier_nonbody_tail_us": 702.3732660000023
+        },
+        {
+          "T": 8,
+          "profile": "original-rows2",
+          "body_gpu_us": 49071.834564,
+          "verifier_host_us": 49769.922,
+          "complete_host_us": 50863.0,
+          "commit_host_tail_us": 1109.1059999999998,
+          "verifier_nonbody_tail_us": 714.1489549999969
+        }
+      ]
+    },
+    "phase_observation": {
+      "instrumented": true,
+      "scopes": {
+        "partition": "per-owner exclusive elapsed intervals",
+        "exchange": "includes predecessor/peer waiting; not isolated wire time",
+        "expert_seams": "nested diagnostics, never added to expert total"
+      },
+      "widths": {
+        "2": {
+          "windows": 4,
+          "positions": [
+            32
+          ],
+          "owners": {
+            "0": {
+              "hc": [
+                5.043417151832679,
+                5.043417466431835
+              ],
+              "gdn_compute": [
+                2.293629609181334,
+                2.293629752253762
+              ],
+              "mixer_exchange": [
+                4.411860012972804,
+                4.4118602881765785
+              ],
+              "router": [
+                1.1521547803990013,
+                1.1521548522683136
+              ],
+              "shared": [
+                1.3465938995324391,
+                1.3465939835305087
+              ],
+              "experts": [
+                4.001781870747746,
+                4.001782120371595
+              ],
+              "routed_exchange": [
+                2.032230793395072,
+                2.0322309201619198
+              ],
+              "combine": [
+                0.29555866103208656,
+                0.29555867946849634
+              ],
+              "qsa_compute": [
+                0.026999877682590122,
+                0.026999879366793208
+              ],
+              "head": [
+                0.0,
+                0.0
+              ],
+              "other": [
+                1.9700310751781425,
+                1.9700311980650849
+              ],
+              "body": [
+                22.574257731953896,
+                22.574259140094888
+              ]
+            },
+            "1": {
+              "hc": [
+                4.98765970010191,
+                4.987660004785924
+              ],
+              "gdn_compute": [
+                2.294630660796572,
+                2.2946308009699843
+              ],
+              "mixer_exchange": [
+                1.8107526301921002,
+                1.810752740806579
+              ],
+              "router": [
+                1.154595300768627,
+                1.1545953713000487
+              ],
+              "shared": [
+                1.3494345077682453,
+                1.3494345902019207
+              ],
+              "experts": [
+                3.997023732014752,
+                3.997023976183221
+              ],
+              "routed_exchange": [
+                1.9955518780546,
+                1.995551999958016
+              ],
+              "combine": [
+                0.28983882034884706,
+                0.2898388380543965
+              ],
+              "qsa_compute": [
+                2.644229237921734,
+                2.644229399451274
+              ],
+              "head": [
+                0.0,
+                0.0
+              ],
+              "other": [
+                2.007111831005306,
+                2.0071119536148916
+              ],
+              "body": [
+                22.530828298972693,
+                22.530829675326256
+              ]
+            },
+            "2": {
+              "hc": [
+                5.024459953565538,
+                5.024460251877922
+              ],
+              "gdn_compute": [
+                2.279710904480151,
+                2.2797110398312137
+              ],
+              "mixer_exchange": [
+                1.7660729537769133,
+                1.7660730586322484
+              ],
+              "router": [
+                1.1560353876858709,
+                1.1560354563220379
+              ],
+              "shared": [
+                1.3357146708070409,
+                1.3357147501111315
+              ],
+              "experts": [
+                4.037463891451809,
+                4.037464131164234
+              ],
+              "routed_exchange": [
+                1.9783921066725432,
+                1.9783922241336975
+              ],
+              "combine": [
+                0.2831188704211133,
+                0.28311888723045514
+              ],
+              "qsa_compute": [
+                2.636989479021177,
+                2.6369896355845936
+              ],
+              "head": [
+                0.0,
+                0.0
+              ],
+              "other": [
+                1.9983120271966621,
+                1.9983121458405027
+              ],
+              "body": [
+                22.49627024507882,
+                22.496271580728035
+              ]
+            },
+            "3": {
+              "hc": [
+                5.00526034786444,
+                5.0052606458018
+              ],
+              "gdn_compute": [
+                2.284511030332623,
+                2.284511166317794
+              ],
+              "mixer_exchange": [
+                4.335822976273966,
+                4.3358232343631675
+              ],
+              "router": [
+                1.112715631148651,
+                1.1127156973828796
+              ],
+              "shared": [
+                1.3309547742770946,
+                1.3309548535019746
+              ],
+              "experts": [
+                4.148943710017352,
+                4.148943956982594
+              ],
+              "routed_exchange": [
+                1.9384323891399373,
+                1.93843250452483
+              ],
+              "combine": [
+                0.281918893102872,
+                0.2819189098840511
+              ],
+              "qsa_compute": [
+                0.026839894618619055,
+                0.026839896216259693
+              ],
+              "head": [
+                0.7798369381290567,
+                0.7798369845487317
+              ],
+              "other": [
+                1.9773922361720313,
+                1.9773923538760028
+              ],
+              "body": [
+                23.22262882107664,
+                23.222630203400087
+              ]
+            }
+          },
+          "global_envelope_ms": [
+            23.351776028299188,
+            23.355884510552436
+          ]
+        },
+        "3": {
+          "windows": 4,
+          "positions": [
+            32
+          ],
+          "owners": {
+            "0": {
+              "hc": [
+                5.755413926277278,
+                5.7554142852894925
+              ],
+              "gdn_compute": [
+                2.5097886299172107,
+                2.509788786473244
+              ],
+              "mixer_exchange": [
+                5.129816760416967,
+                5.129817080405573
+              ],
+              "router": [
+                1.2285544342860342,
+                1.2285545109210172
+              ],
+              "shared": [
+                1.5667929019660076,
+                1.5667929996996888
+              ],
+              "experts": [
+                5.107296862438748,
+                5.107297181022604
+              ],
+              "routed_exchange": [
+                2.5191085876950527,
+                2.5191087448324483
+              ],
+              "combine": [
+                0.3006386380182924,
+                0.30063865677158186
+              ],
+              "qsa_compute": [
+                0.026039882031653586,
+                0.026039883655973893
+              ],
+              "head": [
+                0.0,
+                0.0
+              ],
+              "other": [
+                2.4538688832501574,
+                2.4538690363180193
+              ],
+              "body": [
+                26.597319506297403,
+                26.597321165389644
+              ]
+            },
+            "1": {
+              "hc": [
+                5.7352166575266414,
+                5.735217007877093
+              ],
+              "gdn_compute": [
+                2.506109800071255,
+                2.5061099531634143
+              ],
+              "mixer_exchange": [
+                2.3422304670641854,
+                2.3422306101453545
+              ],
+              "router": [
+                1.2425149429335132,
+                1.2425150188357323
+              ],
+              "shared": [
+                1.6001934871730095,
+                1.600193584924942
+              ],
+              "experts": [
+                5.060739402665717,
+                5.060739711813992
+              ],
+              "routed_exchange": [
+                2.4480300364573266,
+                2.4480301860015343
+              ],
+              "combine": [
+                0.2986787843699753,
+                0.2986788026155366
+              ],
+              "qsa_compute": [
+                2.830148481225825,
+                2.83014865411272
+              ],
+              "head": [
+                0.0,
+                0.0
+              ],
+              "other": [
+                2.50178981765369,
+                2.501789970481952
+              ],
+              "body": [
+                26.565651877141136,
+                26.56565349997227
+              ]
+            },
+            "2": {
+              "hc": [
+                5.729577140310859,
+                5.729577480487482
+              ],
+              "gdn_compute": [
+                2.5133899721546555,
+                2.5133901213797185
+              ],
+              "mixer_exchange": [
+                2.2938708479852474,
+                2.2938709841770146
+              ],
+              "router": [
+                1.2318750851029985,
+                1.2318751582419223
+              ],
+              "shared": [
+                1.5739137204478615,
+                1.5739138138943132
+              ],
+              "experts": [
+                5.081339726628384,
+                5.081340028317835
+              ],
+              "routed_exchange": [
+                2.496510039501687,
+                2.4965101877245544
+              ],
+              "combine": [
+                0.30643877738007186,
+                0.3064387955739639
+              ],
+              "qsa_compute": [
+                2.810668786080865,
+                2.8106689529559747
+              ],
+              "head": [
+                0.0,
+                0.0
+              ],
+              "other": [
+                2.4950700452469317,
+                2.4950701933843034
+              ],
+              "body": [
+                26.53265414083956,
+                26.532655716137082
+              ]
+            },
+            "3": {
+              "hc": [
+                5.737137474297932,
+                5.737137815800166
+              ],
+              "gdn_compute": [
+                2.5034701706341442,
+                2.5034703196528247
+              ],
+              "mixer_exchange": [
+                5.05758014244142,
+                5.057580443493109
+              ],
+              "router": [
+                1.2267951832385193,
+                1.2267952562633155
+              ],
+              "shared": [
+                1.5545138965177232,
+                1.554513989049926
+              ],
+              "experts": [
+                5.1486597848357505,
+                5.1486600913089395
+              ],
+              "routed_exchange": [
+                2.4725502920347515,
+                2.472550439212931
+              ],
+              "combine": [
+                0.2900388612214706,
+                0.29003887848598964
+              ],
+              "qsa_compute": [
+                0.026359896503233914,
+                0.02635989807230274
+              ],
+              "head": [
+                0.9497562709753962,
+                0.9497563275094935
+              ],
+              "other": [
+                2.46743031213731,
+                2.4674304590107234
+              ],
+              "body": [
+                27.434292284837653,
+                27.43429391785972
+              ]
+            }
+          },
+          "global_envelope_ms": [
+            27.5539182156851,
+            27.55802653282256
+          ]
+        }
+      }
+    },
+    "routing_observation": "Actual T3 local unique groups mean4.58..4.73 per owner, maximum10, two zero groups; plan counts[0] remains64.",
+    "hc_dispatch_omission": "R1 load sets fused_gr_set_fast(1) but does not call fused_gr_check per GPU, leaving g_variant0 plain HC. PP4 and selected component call check. Separate fixed-HC and fixed-transport ablations are required. g_variant is process-sticky, so plain/checked controls require fresh processes.",
+    "limits": [
+      "own logits/state proof is not AgentOps quality",
+      "350K allocation is not actual350K continuation",
+      "original banks remove replacement quality debt but T3 body24.910ms still does not approach verifier budget10.956ms",
+      "phase exchange intervals include waits; QSA inactive wait must not be added again",
+      "host complete-minus-verifier tail is not isolated GPU commit interval"
+    ],
+    "decision": "Original T3 body +0.50% vs Phase, T8 +5.71%; no speed promotion. Test missing HC initialization separately, then push8. QSA4 ideal linear-work budget about1.4ms (not a strict hardware bound); not primary gap."
+  },
+  "raw_files": {
+    "transport-r2-control-bracket.jsonl": {
+      "sha256": "bcedd42e5e77ecbd166dda2acda3ca5419fc50191781317850f8150ed3bfd3ec",
+      "bytes": 27435
+    },
+    "transport-r3-s1a.jsonl": {
+      "sha256": "b5dbdd6b4df44357694173442c9198a78a59cf9d2f597852baa037a95dd05c6b",
+      "bytes": 27580
+    },
+    "transport-r3-s16.jsonl": {
+      "sha256": "b9f21c7b18f991e3df56b81d13b3e6fe8371fd3b0401af85ad2e428c3a368910",
+      "bytes": 27581
+    },
+    "transport-r3-s64.jsonl": {
+      "sha256": "0e285a365aaa9bf2410e730a955340d0e75dcdde2a9fc6263a2bb89a3bee3c01",
+      "bytes": 27581
+    },
+    "transport-r3-s1b.jsonl": {
+      "sha256": "9c4b705b7031f5d5bc301c94cd82332d46a9dff563b4f17d1a85ac59ae4e8dc6",
+      "bytes": 27580
+    },
+    "p1-chain-current-clean.jsonl": {
+      "sha256": "831a2ae71e83523e80861b8c919fabdd3ccc5e17d7f26fa85d59cad0e0c06869",
+      "bytes": 159535
+    },
+    "p1-chain-push8-clean.jsonl": {
+      "sha256": "7c720f3d3782fcc45a8877beac4e535f53c10d67bcf7082c62abcb9c385fc45d",
+      "bytes": 144693
+    },
+    "p1-chain-current-stages.jsonl": {
+      "sha256": "c5b83fa4af8aef1d601c658ddad455e5cff610f183c38b66eded68970fa31fe5",
+      "bytes": 478000
+    },
+    "p1-chain-push8-stages.jsonl": {
+      "sha256": "388f687d01f950d7cb30485c5d3734e1adbe775bc3c58d47340ae5f32384cbf9",
+      "bytes": 373876
+    },
+    "hc-w64-v5-t3-half1.jsonl": {
+      "sha256": "b18906c232c8b940869c04274695e3635679d8505c3cb5ad7fdd265d7ee661ba",
+      "bytes": 4957
+    },
+    "hc-w64-v5-t3-trace.jsonl": {
+      "sha256": "83b28ce982a6e0ce93536d3211c5b249130173416e3e1c55f4edbd5232ff14cb",
+      "bytes": 3345
+    },
+    "hc-w64-v5-t3-trace/amude/4053198_kernel_trace.csv": {
+      "sha256": "3525e2d5f065b300248fc096a198d8c74dbbb8384bc077788a73198e79b5046c",
+      "bytes": 198203
+    },
+    "head-full40-original-r1-cost-independent-summary.json": {
+      "sha256": "400f119eaeca59b387e02f084c223efc4ac72fa0c46258fd604c99e0863f8f4e",
+      "bytes": 2404
+    },
+    "head-full40-original-r1-phase-independent-summary.json": {
+      "sha256": "f1ceee5e18fab53004afa6e10e57b1f7fd9ce543d3d92f5105e4e7f047d670f1",
+      "bytes": 298890
+    },
+    "head-full40-original-r1-state.jsonl": {
+      "sha256": "77d8d9c444974d72e3a9a278c246cb2a23e817890d6b422a498cec336adc9008",
+      "bytes": 3711
+    },
+    "head-full40-original-r1-cost.jsonl": {
+      "sha256": "256f53ac16860ef335863a3faf75430f36387407cf0330f62a894c2f2e4391c5",
+      "bytes": 13193
+    },
+    "head-full40-original-r1-phase.jsonl": {
+      "sha256": "926e06563976ceff65883cc41536b9e73250bb0a477ffa2aec64d437833c6676",
+      "bytes": 2592
+    },
+    "head-full40-original-r1-phase.stderr": {
+      "sha256": "e0d3972607da8dbef21cf55e00ef3847e0c59d32d810128d795357c2d18f5923",
+      "bytes": 2389878
+    },
+    "transport-r4-2048-c8-s1.jsonl": {
+      "sha256": "e9d6c8948b6dc17e60f959a6f82eb0cca2515c72be984a234c1cfcfd0d92a460",
+      "bytes": 42422
+    },
+    "transport-r2-control-bracket-execution.json": {
+      "sha256": "7f823ac828f4de3a6bab4cef7bdbc33f3d1b28b713c0d2fd53f2021f40f8cf18",
+      "bytes": 241
+    },
+    "transport-r2-control-bracket-clocks.jsonl": {
+      "sha256": "f014d9c1ead9ee47ec0d588f52650edd9aeac2a6adc5495d2a399614f51eaef1",
+      "bytes": 37258
+    },
+    "transport-r3-s1a-execution.json": {
+      "sha256": "8bd4871147324948f60d129b4d8e77f9b037d747704f3a1121fdd9714ba4bedd",
+      "bytes": 250
+    },
+    "transport-r3-s1a-clocks.jsonl": {
+      "sha256": "734db2d74f852652dfd72efb762502a1c2aedfc51f9a57238c46bb6c6c239aaf",
+      "bytes": 37088
+    },
+    "transport-r3-s16-execution.json": {
+      "sha256": "83832ec4cc4c15a381cc6b62c36e3a03fb40dcfe13401615896e490d322bfb7c",
+      "bytes": 251
+    },
+    "transport-r3-s16-clocks.jsonl": {
+      "sha256": "30e9026838e8f987a985d89132e6ec3c32c621f914cb42f8861af7b0155229d4",
+      "bytes": 37096
+    },
+    "transport-r3-s64-execution.json": {
+      "sha256": "2b1db8a59ece1074e6acb577b999e044082a68839a9db68e1cf4a5aabd2bb9b0",
+      "bytes": 251
+    },
+    "transport-r3-s64-clocks.jsonl": {
+      "sha256": "ec6f972a97df8d0f6f1cef85434eba6c53a03e740e72a45767c7cb6aad6405bf",
+      "bytes": 37145
+    },
+    "transport-r3-s1b-execution.json": {
+      "sha256": "8bd4871147324948f60d129b4d8e77f9b037d747704f3a1121fdd9714ba4bedd",
+      "bytes": 250
+    },
+    "transport-r3-s1b-clocks.jsonl": {
+      "sha256": "98e078b7fa67ecb0f6b5ea1af04b65c6e8f352ce7a603cfd97e7045a813cb404",
+      "bytes": 37115
+    },
+    "transport-r4-2048-c8-s1-execution.json": {
+      "sha256": "9d1c6e035c07d4b7082c18964d14b28c59d3cda092110efccc85d213a213c2db",
+      "bytes": 517
+    },
+    "transport-r4-2048-c8-s1-clocks.jsonl": {
+      "sha256": "2e5969fdefdbb940b14e594b1add0611f1fe52d79a865e8e50b66b13c817c19a",
+      "bytes": 47680
+    },
+    "p1-chain-current-clean-execution.json": {
+      "sha256": "203d31460677bc05378bd7db21caec404fcf03023def181ed76081ebdaccd4f2",
+      "bytes": 800
+    },
+    "p1-chain-current-clean-clocks.jsonl": {
+      "sha256": "1f2462872e519966d86a97970110456929d72da8d351f5d56d6af063e2b38913",
+      "bytes": 156768
+    },
+    "p1-chain-push8-clean-execution.json": {
+      "sha256": "945961216279a1d146d30c85cc7ffd3a6d68cfc7b7794305ec54adef71469551",
+      "bytes": 798
+    },
+    "p1-chain-push8-clean-clocks.jsonl": {
+      "sha256": "7c82eafd5321a06d6c5198b9222ff3c40532ec414564a951b0e977ff40fb4842",
+      "bytes": 157728
+    },
+    "p1-chain-current-stages-execution.json": {
+      "sha256": "fed4f42bb81c1e052b2f846d8434bad9c79b44348265c9aad9b683c5fae4257a",
+      "bytes": 801
+    },
+    "p1-chain-current-stages-clocks.jsonl": {
+      "sha256": "f46b4aed8d6285220fddb3cde73b970d0e0d434b5c9e41dc04261305af769b99",
+      "bytes": 162474
+    },
+    "p1-chain-push8-stages-execution.json": {
+      "sha256": "afcc311b465dca0b7efb3242086771e140a3f8f5b6a3e908b1e7faa83191c471",
+      "bytes": 799
+    },
+    "p1-chain-push8-stages-clocks.jsonl": {
+      "sha256": "99d293f99b79aebad3abcfb27a89d92d047773b5d75ef14524bb2852e0a8feac",
+      "bytes": 161564
+    },
+    "hc-w64-v5-t3-half1-execution.json": {
+      "sha256": "ed6f4c4b144275badac56d0a5c2e7d0cfe0def3b6f6eb1a0cb0173b2111e278a",
+      "bytes": 678
+    },
+    "hc-w64-v5-t3-half1-clocks.jsonl": {
+      "sha256": "2acb71e3f9292d49e964508e1f88aab76b9ec2567e0368f6fc7cef5333287b9f",
+      "bytes": 5718
+    },
+    "head-full40-original-r1-state-execution.json": {
+      "sha256": "ed9c69d09a8c3aa48c8224468f8871ea3affedc04c2bd0000e203a3284cd380d",
+      "bytes": 768
+    },
+    "head-full40-original-r1-state-clocks.jsonl": {
+      "sha256": "6c24504fb9141e538dd7d590574b7377bc0aa245455028a3318694c229753011",
+      "bytes": 792646
+    },
+    "head-full40-original-r1-cost-execution.json": {
+      "sha256": "31ede3a9a03ca5cf7e8f2f8430b2cacd86ecd84cd466151716fddd55e2e82170",
+      "bytes": 777
+    },
+    "head-full40-original-r1-cost-clocks.jsonl": {
+      "sha256": "d87aeb34b4cb021ae29cab3b0560eb0bde0e51b8d69d787802d38699afe34598",
+      "bytes": 3341065
+    },
+    "head-full40-original-r1-phase-execution.json": {
+      "sha256": "cf7930abb4195974d927d74f281a6d957bca22787c255e1906e06ca9b263f773",
+      "bytes": 770
+    },
+    "head-full40-original-r1-phase-clocks.jsonl": {
+      "sha256": "673617c03259456b1f70294b73e78b187eae992a7607996caa6342258c1e085d",
+      "bytes": 626005
+    },
+    "hc-w64-v5-t3-trace-execution.json": {
+      "sha256": "4d871da92dc6d4e819a3798c9117d45e9cc3a5d6f31635f18607f46834d2f37b",
+      "bytes": 803
+    },
+    "post-hc-v5-trace-recovery.txt": {
+      "sha256": "23cce256922b5203c92d0dfeffd02338e8477c07b19d298604629f05937d1078",
+      "bytes": 159
+    },
+    "post-transport-r4-recovery.txt": {
+      "sha256": "23cce256922b5203c92d0dfeffd02338e8477c07b19d298604629f05937d1078",
+      "bytes": 159
+    }
+  },
+  "transport_destination_order": {
+    "source": "f99e85712db06e73b4389bb916698d6be54a6f73",
+    "elf_sha256": "8fe378fb2fbd2e7aa570fe33faa06335d9dff8ccdbfc3c226777ee8075497940",
+    "scope": "within-ELF symmetric scheduling comparison; unchanged math/protocol/payload,80phases,8chunks,errorpoll1",
+    "records": [
+      {
+        "kind": "cost",
+        "mode": "current-four-node",
+        "T": 2,
+        "samples": 16,
+        "body_p50_us": 3130.076885,
+        "body_p95_us": 3173.438072,
+        "host_p50_us": 3228.209,
+        "host_p95_us": 3354.333
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push",
+        "T": 2,
+        "samples": 16,
+        "body_p50_us": 2817.596912,
+        "body_p95_us": 2861.116886,
+        "host_p50_us": 2924.407,
+        "host_p95_us": 2980.808
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-pull",
+        "T": 2,
+        "samples": 16,
+        "body_p50_us": 3602.236986,
+        "body_p95_us": 3678.397894,
+        "host_p50_us": 3710.505,
+        "host_p95_us": 3792.132
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-reduce-scatter",
+        "T": 2,
+        "samples": 16,
+        "body_p50_us": 3313.436985,
+        "body_p95_us": 3344.316959,
+        "host_p50_us": 3419.624,
+        "host_p95_us": 3447.44
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push-cyclic-rank",
+        "T": 2,
+        "samples": 16,
+        "body_p50_us": 2855.516911,
+        "body_p95_us": 2883.198023,
+        "host_p50_us": 2966.112,
+        "host_p95_us": 2996.918
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push-cyclic-rank-chunk",
+        "T": 2,
+        "samples": 16,
+        "body_p50_us": 2837.596893,
+        "body_p95_us": 2865.118027,
+        "host_p50_us": 2943.569,
+        "host_p95_us": 2983.381
+      },
+      {
+        "kind": "cost",
+        "mode": "current-four-node",
+        "T": 3,
+        "samples": 16,
+        "body_p50_us": 4311.835766,
+        "body_p95_us": 4698.555946,
+        "host_p50_us": 4430.023,
+        "host_p95_us": 4807.428
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push",
+        "T": 3,
+        "samples": 16,
+        "body_p50_us": 3613.756895,
+        "body_p95_us": 3662.717104,
+        "host_p50_us": 3727.254,
+        "host_p95_us": 3773.907
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-pull",
+        "T": 3,
+        "samples": 16,
+        "body_p50_us": 4856.155872,
+        "body_p95_us": 4932.156086,
+        "host_p50_us": 4970.45,
+        "host_p95_us": 5042.615
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-reduce-scatter",
+        "T": 3,
+        "samples": 16,
+        "body_p50_us": 3882.556915,
+        "body_p95_us": 3909.116983,
+        "host_p50_us": 3999.508,
+        "host_p95_us": 4017.834
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push-cyclic-rank",
+        "T": 3,
+        "samples": 16,
+        "body_p50_us": 3654.55699,
+        "body_p95_us": 3680.795908,
+        "host_p50_us": 3766.228,
+        "host_p95_us": 3796.908
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push-cyclic-rank-chunk",
+        "T": 3,
+        "samples": 16,
+        "body_p50_us": 3642.716885,
+        "body_p95_us": 3662.236929,
+        "host_p50_us": 3751.691,
+        "host_p95_us": 3780.102
+      },
+      {
+        "kind": "cost",
+        "mode": "current-four-node",
+        "T": 8,
+        "samples": 16,
+        "body_p50_us": 10803.030968,
+        "body_p95_us": 12186.228752,
+        "host_p50_us": 10932.859,
+        "host_p95_us": 12303.732
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push",
+        "T": 8,
+        "samples": 16,
+        "body_p50_us": 7449.753761,
+        "body_p95_us": 7483.193874,
+        "host_p50_us": 7567.962,
+        "host_p95_us": 7599.214
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-pull",
+        "T": 8,
+        "samples": 16,
+        "body_p50_us": 10304.503441,
+        "body_p95_us": 10451.992035,
+        "host_p50_us": 10423.48,
+        "host_p95_us": 10559.447
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-reduce-scatter",
+        "T": 8,
+        "samples": 16,
+        "body_p50_us": 6359.674931,
+        "body_p95_us": 6400.9552,
+        "host_p50_us": 6477.222,
+        "host_p95_us": 6524.872
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push-cyclic-rank",
+        "T": 8,
+        "samples": 16,
+        "body_p50_us": 7548.95401,
+        "body_p95_us": 7586.713791,
+        "host_p50_us": 7665.132,
+        "host_p95_us": 7707.585
+      },
+      {
+        "kind": "cost",
+        "mode": "chunk-push-cyclic-rank-chunk",
+        "T": 8,
+        "samples": 16,
+        "body_p50_us": 7507.193089,
+        "body_p95_us": 7529.753208,
+        "host_p50_us": 7621.123,
+        "host_p95_us": 7662.547
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-push",
+        "rank": 3,
+        "phase": 20,
+        "cancel": false,
+        "common_drain_before_free": true,
+        "complete_host_us": 201341.281
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-push",
+        "rank": 3,
+        "phase": 20,
+        "cancel": true,
+        "common_drain_before_free": true,
+        "complete_host_us": 10653.733
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-pull",
+        "rank": 3,
+        "phase": 20,
+        "cancel": false,
+        "common_drain_before_free": true,
+        "complete_host_us": 201618.699
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-pull",
+        "rank": 3,
+        "phase": 20,
+        "cancel": true,
+        "common_drain_before_free": true,
+        "complete_host_us": 10586.513
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-reduce-scatter",
+        "rank": 3,
+        "phase": 20,
+        "cancel": false,
+        "common_drain_before_free": true,
+        "complete_host_us": 201327.338
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-reduce-scatter",
+        "rank": 3,
+        "phase": 20,
+        "cancel": true,
+        "common_drain_before_free": true,
+        "complete_host_us": 10545.034
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-push-cyclic-rank",
+        "rank": 3,
+        "phase": 20,
+        "cancel": false,
+        "common_drain_before_free": true,
+        "complete_host_us": 201393.052
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-push-cyclic-rank",
+        "rank": 3,
+        "phase": 20,
+        "cancel": true,
+        "common_drain_before_free": true,
+        "complete_host_us": 10555.351
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-push-cyclic-rank-chunk",
+        "rank": 3,
+        "phase": 20,
+        "cancel": false,
+        "common_drain_before_free": true,
+        "complete_host_us": 201340.779
+      },
+      {
+        "kind": "fault_gate",
+        "mode": "chunk-push-cyclic-rank-chunk",
+        "rank": 3,
+        "phase": 20,
+        "cancel": true,
+        "common_drain_before_free": true,
+        "complete_host_us": 10573.038
+      },
+      {
+        "kind": "closure",
+        "status": "PASS_TRANSPORT_FRONTIER",
+        "model_compute": false,
+        "AgentOps_qualified": false
+      }
+    ],
+    "decision": "Cyclic-rank and cyclic-rank-chunk both lose about0.8..1.3percent against linear push atT3/T8; no transplant or extra K16 test. This source-order experiment does not prove absence of PCIe contention."
+  }
+}

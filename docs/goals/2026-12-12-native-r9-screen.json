@@ -1,0 +1,900 @@
+{
+  "date": "2026-12-12 UTC+3",
+  "scope": "4x gfx906. Diagnostic only: e12 stream-usage, 1556 warm generated, live asks; not task TTCR. No private prompts or outputs.",
+  "census": {
+    "generated": 1556,
+    "clean_ms": 9956.699999999999,
+    "clean_tps": 156.27667801580847,
+    "target_ms": {
+      "1": 13.219,
+      "2": 15.188822222222221,
+      "3": 18.438,
+      "4": 18.220661538461535,
+      "5": 22.696,
+      "6": 22.084795454545453,
+      "7": 26.670990521327013,
+      "8": 26.06558974358974
+    },
+    "samples": {
+      "1": 1,
+      "2": 45,
+      "3": 4,
+      "4": 260,
+      "5": 3,
+      "6": 44,
+      "7": 422,
+      "8": 78
+    },
+    "supplemental": [
+      "7"
+    ],
+    "missing_widths": [],
+    "ask_ms": 2.595862068965517,
+    "residual_ms": 246.72500000000036,
+    "strategies": {
+      "1": {
+        "ms": 24807.205793103363,
+        "tps": 62.723710722494296,
+        "counts": [
+          1553,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap_to_200_ms": 17027.205793103363
+      },
+      "2": {
+        "ms": 15381.491331800711,
+        "tps": 101.1605420069394,
+        "counts": [
+          0,
+          851,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap_to_200_ms": 7601.491331800711
+      },
+      "3": {
+        "ms": 13329.787206896499,
+        "tps": 116.7310457285443,
+        "counts": [
+          0,
+          0,
+          622,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap_to_200_ms": 5549.787206896499
+      },
+      "4": {
+        "ms": 11133.766846684424,
+        "tps": 139.75503721486393,
+        "counts": [
+          0,
+          0,
+          0,
+          523,
+          0,
+          0,
+          0,
+          0
+        ],
+        "gap_to_200_ms": 3353.7668466844243
+      },
+      "5": {
+        "ms": 12083.316448275791,
+        "tps": 128.7725937378749,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          468,
+          0,
+          0,
+          0
+        ],
+        "gap_to_200_ms": 4303.316448275791
+      },
+      "6": {
+        "ms": 11204.936940438964,
+        "tps": 138.86735893928577,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          444,
+          0,
+          0
+        ],
+        "gap_to_200_ms": 3424.9369404389636
+      },
+      "7": {
+        "ms": 12597.336793103423,
+        "tps": 123.51817098768468,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          422,
+          0
+        ],
+        "gap_to_200_ms": 4817.336793103423
+      },
+      "8": {
+        "ms": 11854.612984084875,
+        "tps": 131.25692100526354,
+        "counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          405
+        ],
+        "gap_to_200_ms": 4074.6129840848753
+      },
+      "actual": {
+        "ms": 9960.564133916128,
+        "tps": 156.21605152882418,
+        "counts": [
+          1,
+          45,
+          4,
+          259,
+          3,
+          45,
+          0,
+          78
+        ],
+        "gap_to_200_ms": 2180.5641339161284
+      },
+      "dp": {
+        "ms": 8649.531279350536,
+        "tps": 179.89414105186458,
+        "counts": [
+          87,
+          72,
+          1,
+          91,
+          0,
+          60,
+          0,
+          82
+        ],
+        "gap_to_200_ms": 869.5312793505364
+      }
+    },
+    "scope": "Actual all-position B8 census e1881d16; targets by width from clean R8, T7 from fixed. T1 price one sample. DP uses future labels, constant host residual. Not an engine throughput measurement.",
+    "hindsight_sensitivity": {
+      "unary": 174.165,
+      "top2": 201.528,
+      "top3": 207.527,
+      "top16": 233.03,
+      "perfect1": 193.258,
+      "first-two": 206.63,
+      "repair1": 217.801,
+      "earlyexit": 185.189
+    }
+  },
+  "raw_sha256_by_path_under_strata_rd": {
+    "pp9-census/census01/joined.private.json": "04cc8b25d0a09b9ee8c8f7605ee23883dee3996dea0e7c638709b6e7cbdd8cc9",
+    "pp9-share/share-parity/00-check/matched.private.json": "6aa8c5a378385a76218ed7c927d8ea5295ba54831cdcef0b7f6c0a6d21927dd5",
+    "pp9-share/share-abba/00-base/matched.private.json": "29b17ff27b6870825f1baf596b6d1917b4b68533932356702af351aa124c0042",
+    "pp9-share/share-abba/01-share/matched.private.json": "2da7a138db9ae581f16fb619b6672ebe9ab19c03f3f09f42a94a86c0984afda4",
+    "pp9-share/share-abba/02-share/matched.private.json": "4d9c6ab00439e9f229fd156202288a0abfa46b167aaab3fc0474ca319617af2e",
+    "pp9-share/share-abba/03-base/matched.private.json": "7e2dfa16e857c12f7c378ae48ce0feea3128c044101f6fec71776b6b6f9521f1",
+    "pp-screen-r1/groups-r0/00-eight/matched.private.json": "6e9ae9b80d53d5eadb3be394a653936f9cf7d593abd401e77ed0b88a426e5570",
+    "pp-screen-r1/groups-r0/01-group1111/matched.private.json": "22bb634c5ccc97cccbf0b1f8abb1696541b7e36c35fbd554b2da1a3799780bb0",
+    "pp-screen-r1/groups-r0/02-group121/matched.private.json": "b22e28033c81880be5ef8abcdc01f1798c06aec3432b38bc9209185f887145a5",
+    "pp-screen-r1/groups-r0/03-group112/matched.private.json": "8161a704f6ae9dc76e0a3ba9d517ab3ad2c60a5d8b0465f65b132a56ef833147",
+    "pp-screen-r1/groups-r0/04-group211/matched.private.json": "b31f9a2bcc04c3ce47302864f5b6347867375589724ec44bf9271400f713689e",
+    "pp-screen-r1/groups-r0/05-group1221/matched.private.json": "a843d2dfce77269c1d7522fe2fb6224aea50ca18e066a3b055de5afc731a695a",
+    "pp-screen-r1/groups-r2/00-eight/matched.private.json": "f14ec635e6adb4446ea0106a375ddb60a0fb2aeb7ae05719282bff780f087df3",
+    "pp-screen-r1/groups-r2/01-group12221/matched.private.json": "4b3ee1e33ad5b1313efa969f35e06022ab42853aa1a1a7d1a56dbd2db13c1bae",
+    "pp-screen-r1/groups-r2/02-group12221/matched.private.json": "b477f09dd6a62524a7eca72cefbe3f899b18196296939b10123819c16efd305c",
+    "pp-screen-r1/groups-r2/03-eight/matched.private.json": "ea2482f82a9668ffb2250b8c8f05f2bb7b5a449fac8e4f4d144a9c6914ddc664",
+    "pp-screen-r1/shflags-r0/00-eight/matched.private.json": "ff8b227d1a245905863333fe1e1c0be30c1dd5253d845f2d79410de804cbed29",
+    "pp-screen-r1/shflags-r0/01-nofork/matched.private.json": "4e015ecd48edec8fff54fc93731bd67a9dea5352ff09bc680b8d2c626098e722",
+    "pp-screen-r1/shflags-r0/02-nodedup/matched.private.json": "78578f2f69e164e6ebe36435412b2e33a2be295552120752aae3f07a36523cd3",
+    "pp-screen-r1/shflags-r0/03-fork/matched.private.json": "89a584d96286744c97cb928cd3be62e7f2f0fc653246c21ce08a34de191823a8",
+    "pp-screen-r1/shflags-r0/04-nodedup/matched.private.json": "9c302718babdafef27bcd189bcb9f95a52011eebb08a0e89057c28b4d60b88f5",
+    "pp-screen-r1/shflags-r0/05-nofork/matched.private.json": "9036b149d391f625b5a54d23409b06a3d5e4098e5a32b37d61e505da6d04e978",
+    "pp-screen-r1/shflags-r0/06-eight/matched.private.json": "15818d2c033971e9c730d89d8bd315c153da0132619a1ef5f6436a1f7fa0fc02",
+    "pp9-draft/draft-order/00-base/matched.private.json": "5151b5b78d1f208424174902e90bbd26893519d0482bea8da083a56aba4e957b",
+    "pp9-draft/draft-order/01-pair/matched.private.json": "d8425be1287825d3d1a7d3be4b5eea89b5c559bbe96a75cc5232692aea860af5",
+    "pp9-draft/draft-order/02-h512/matched.private.json": "17cfa3edaba64b6311da15ad68d250de4b283cdc6e349fd1d4e48d258f328471",
+    "pp9-draft/draft-order/03-h256/matched.private.json": "bb5d853c8407c94f8edabda821febd6988b25dc5814944e34fda808b279219f9",
+    "pp9-draft/draft-order/04-both/matched.private.json": "19545d7b3af29529b2b9671f9fa3aec65540d021a48021536c5bfe446545f436",
+    "pp9-draft/draft-order/05-both/matched.private.json": "920d7bd76caebb850c8457ad6143da6fa6316ad615c13ee2e02be831c9b33833",
+    "pp9-draft/draft-order/06-h256/matched.private.json": "bfd18aaefbc8d5c34e62aa703aeb123625e9c2a7cc9a802f92af8fb816ee9738",
+    "pp9-draft/draft-order/07-h512/matched.private.json": "24b840c554d985ad1c40833cf6a933c5c8a6b665cdef1cba47d3fa58014327de",
+    "pp9-draft/draft-order/08-pair/matched.private.json": "3fb359bc85259fe9543339e1f12c5ad5ab22b0c5940b5bcb6aa723d17b40f8bc",
+    "pp9-draft/draft-order/09-base/matched.private.json": "1c6d3c7696d02dc3e221805097e97a2ffc4a117c35ebf7025977c0c4ae22e28c",
+    "pp-screen-r1/pairqsa-r0/00-eight/matched.private.json": "ac9f08a8177e4e847d889032aa2a29374e6f6be576c37e6c384134fe1342c876",
+    "pp-screen-r1/pairqsa-r0/01-pairqsa/matched.private.json": "01edf1be06656e60572c988bac2cb1d88147629b55137c5778bc4e90fcf24841",
+    "pp-screen-r1/pairqsa-r0/02-pairqsa/matched.private.json": "b987d2365e86ac19c5a104deb0bb62e3e5a7ca6c084cd056078eedeb45714c89",
+    "pp-screen-r1/pairqsa-r0/03-eight/matched.private.json": "930b6167ae341c387ec2f98941cdc9666158d424b4b27b4b555c54d0084be775",
+    "pp-screen-r1/qsar1-r0/00-eight/matched.private.json": "b2b0b015c621b5a856cc2d86ae8769e86acbd841481c10d69f6e89c0a74be030",
+    "pp-screen-r1/qsar1-r0/01-qsar1/matched.private.json": "4319cf522b8a70289b29dd020e108e00c5b680316c08eb9fd1955cb1d097768c",
+    "pp-screen-r1/qsar1-r0/02-qsar1/matched.private.json": "a455b870011fea67e7ab17c9cb5b849f184d02026bcd62b2331e4a3bd4d94087",
+    "pp-screen-r1/qsar1-r0/03-eight/matched.private.json": "76dcacc80a9bf562556cadf3b87837a550c61f72f246d03d28c37c97874d6c1f",
+    "pp9-qsa-r1/compare.log": "c1e8af13cb70f8e04b0c2548afdcae591d97f937c2355acb29ef4cac9b7addeb"
+  },
+  "share-parity": {
+    "source": "1ca6b910",
+    "elf": "9f98ef47eefc90735ef86553ef2b1e0e9666fa122aff3f24f095a76b5f52fa46",
+    "00-check": [
+      121.0622,
+      [
+        4,
+        72,
+        40,
+        186,
+        11,
+        42,
+        0,
+        81
+      ]
+    ]
+  },
+  "share-abba": {
+    "source": "1ca6b910",
+    "elf": "9f98ef47eefc90735ef86553ef2b1e0e9666fa122aff3f24f095a76b5f52fa46",
+    "00-base": [
+      155.4151,
+      [
+        0,
+        46,
+        4,
+        259,
+        3,
+        44,
+        0,
+        78
+      ]
+    ],
+    "01-share": [
+      134.8354,
+      [
+        4,
+        41,
+        2,
+        260,
+        1,
+        48,
+        0,
+        78
+      ]
+    ],
+    "02-share": [
+      134.7466,
+      [
+        3,
+        43,
+        2,
+        268,
+        1,
+        40,
+        0,
+        79
+      ]
+    ],
+    "03-base": [
+      155.1578,
+      [
+        2,
+        42,
+        4,
+        263,
+        3,
+        43,
+        0,
+        79
+      ]
+    ]
+  },
+  "groups-r0": {
+    "source": "cbf1aef6b195dc37a877d94d814e0f24179edd19",
+    "elf": "89b9e3a66ff81876f24c6a31534c3bda7d43ab11240d02c597a20eba5e2be6db",
+    "00-eight": [
+      155.6763,
+      [
+        2,
+        43,
+        4,
+        261,
+        3,
+        43,
+        0,
+        80
+      ]
+    ],
+    "01-group1111": [
+      152.7542,
+      [
+        4,
+        121,
+        41,
+        0,
+        17,
+        171,
+        0,
+        80
+      ]
+    ],
+    "02-group121": [
+      150.4996,
+      [
+        4,
+        141,
+        63,
+        19,
+        16,
+        118,
+        0,
+        86
+      ]
+    ],
+    "03-group112": [
+      150.4967,
+      [
+        4,
+        154,
+        26,
+        52,
+        14,
+        102,
+        0,
+        95
+      ]
+    ],
+    "04-group211": [
+      150.6176,
+      [
+        4,
+        169,
+        37,
+        27,
+        18,
+        102,
+        0,
+        95
+      ]
+    ],
+    "05-group1221": [
+      155.7682,
+      [
+        2,
+        45,
+        4,
+        275,
+        4,
+        3,
+        0,
+        101
+      ]
+    ]
+  },
+  "groups-r2": {
+    "source": "1f83950cc472aa7f37918ca5b653b4738ba89ef0",
+    "elf": "e4031fe27a88a423208a6a4c237395c0aaf7a8c9ac862548225d129eade75e85",
+    "00-eight": [
+      155.904,
+      [
+        2,
+        42,
+        4,
+        261,
+        3,
+        44,
+        0,
+        79
+      ]
+    ],
+    "01-group12221": [
+      150.5593,
+      [
+        0,
+        47,
+        3,
+        263,
+        0,
+        79,
+        0,
+        54
+      ]
+    ],
+    "02-group12221": [
+      151.3913,
+      [
+        0,
+        45,
+        4,
+        264,
+        0,
+        79,
+        0,
+        53
+      ]
+    ],
+    "03-eight": [
+      155.1857,
+      [
+        1,
+        46,
+        4,
+        258,
+        3,
+        45,
+        0,
+        78
+      ]
+    ]
+  },
+  "shflags-r0": {
+    "source": "f2f0efd7f81638a236089dcf88f32e0eb57aeb3c",
+    "elf": "917211589697895f8066935cff493fad5aa3aa711798063c959ede7a2ebf4862",
+    "00-eight": [
+      155.7667,
+      [
+        1,
+        44,
+        4,
+        265,
+        3,
+        41,
+        0,
+        78
+      ]
+    ],
+    "01-nofork": [
+      147.9692,
+      [
+        2,
+        43,
+        4,
+        259,
+        3,
+        46,
+        0,
+        78
+      ]
+    ],
+    "02-nodedup": [
+      149.3526,
+      [
+        1,
+        43,
+        4,
+        260,
+        3,
+        45,
+        0,
+        78
+      ]
+    ],
+    "03-fork": [
+      155.2848,
+      [
+        2,
+        42,
+        4,
+        265,
+        3,
+        43,
+        0,
+        78
+      ]
+    ],
+    "04-nodedup": [
+      148.9551,
+      [
+        3,
+        41,
+        4,
+        260,
+        3,
+        45,
+        0,
+        79
+      ]
+    ],
+    "05-nofork": [
+      147.6785,
+      [
+        2,
+        43,
+        4,
+        261,
+        3,
+        43,
+        0,
+        80
+      ]
+    ],
+    "06-eight": [
+      155.1099,
+      [
+        1,
+        43,
+        4,
+        266,
+        3,
+        41,
+        0,
+        79
+      ]
+    ]
+  },
+  "draft-order": {
+    "source": "45c4467d",
+    "elf": "97c3e20b4888397f371374bb9f73db54751be17b6b44c5dba428abebb5e604e3",
+    "00-base": [
+      155.5424,
+      [
+        1,
+        45,
+        4,
+        260,
+        3,
+        44,
+        0,
+        79
+      ]
+    ],
+    "01-pair": [
+      155.0681,
+      [
+        0,
+        48,
+        4,
+        252,
+        3,
+        48,
+        0,
+        78
+      ]
+    ],
+    "02-h512": [
+      148.0791,
+      [
+        0,
+        120,
+        4,
+        242,
+        4,
+        34,
+        0,
+        75
+      ]
+    ],
+    "03-h256": [
+      142.8847,
+      [
+        0,
+        135,
+        4,
+        237,
+        4,
+        64,
+        0,
+        57
+      ]
+    ],
+    "04-both": [
+      148.4039,
+      [
+        0,
+        122,
+        4,
+        229,
+        3,
+        50,
+        0,
+        70
+      ]
+    ],
+    "05-both": [
+      148.5271,
+      [
+        0,
+        124,
+        4,
+        227,
+        4,
+        49,
+        0,
+        70
+      ]
+    ],
+    "06-h256": [
+      142.9109,
+      [
+        0,
+        137,
+        4,
+        240,
+        4,
+        60,
+        0,
+        57
+      ]
+    ],
+    "07-h512": [
+      147.4406,
+      [
+        0,
+        113,
+        4,
+        246,
+        3,
+        40,
+        0,
+        73
+      ]
+    ],
+    "08-pair": [
+      156.1261,
+      [
+        0,
+        49,
+        4,
+        251,
+        3,
+        47,
+        0,
+        79
+      ]
+    ],
+    "09-base": [
+      155.1346,
+      [
+        2,
+        45,
+        4,
+        258,
+        3,
+        45,
+        0,
+        79
+      ]
+    ]
+  },
+  "pairqsa-r0": {
+    "source": "9d7ae05ff230915737e70a43614c094099a2642e",
+    "elf": "9ef9f9a20e03564fc29c38e83734b36496a5f28f46f9c4bfd5b36f1e5bc65de4",
+    "00-eight": [
+      154.9569,
+      [
+        1,
+        49,
+        4,
+        257,
+        3,
+        43,
+        0,
+        79
+      ]
+    ],
+    "01-pairqsa": [
+      155.7823,
+      [
+        2,
+        42,
+        4,
+        260,
+        3,
+        45,
+        0,
+        79
+      ]
+    ],
+    "02-pairqsa": [
+      155.2693,
+      [
+        1,
+        46,
+        4,
+        257,
+        3,
+        46,
+        0,
+        78
+      ]
+    ],
+    "03-eight": [
+      155.2755,
+      [
+        1,
+        43,
+        4,
+        265,
+        3,
+        41,
+        0,
+        79
+      ]
+    ]
+  },
+  "qsar1-r0": {
+    "source": "33e0d892a43e0166b0909c92f09d9a1cfd13d673",
+    "elf": "28433c69ef3b7d5d8320dbad8313d4df3c3478eb6ce54916fb467be8316866d6",
+    "00-eight": [
+      155.6981,
+      [
+        0,
+        46,
+        4,
+        259,
+        3,
+        44,
+        0,
+        78
+      ]
+    ],
+    "01-qsar1": [
+      160.1713,
+      [
+        0,
+        46,
+        4,
+        259,
+        3,
+        44,
+        0,
+        78
+      ]
+    ],
+    "02-qsar1": [
+      159.7438,
+      [
+        0,
+        47,
+        4,
+        259,
+        3,
+        44,
+        0,
+        78
+      ]
+    ],
+    "03-eight": [
+      155.1006,
+      [
+        1,
+        46,
+        4,
+        259,
+        3,
+        44,
+        0,
+        78
+      ]
+    ]
+  },
+  "synthetic_g8_T2_ms_baseline_pair_row": {
+    "all": {
+      "65": [
+        0.0896,
+        0.05136,
+        0.03808
+      ],
+      "1556": [
+        0.09632,
+        0.056479,
+        0.04752
+      ],
+      "1856": [
+        0.09696,
+        0.05792,
+        0.05424
+      ],
+      "1920": [
+        0.09744,
+        0.05776,
+        0.05456
+      ],
+      "1921": [
+        0.10336,
+        0.094399,
+        0.04848
+      ],
+      "1984": [
+        0.10368,
+        0.09552,
+        0.06224
+      ],
+      "2048": [
+        0.10352,
+        0.09488,
+        0.06144
+      ],
+      "2051": [
+        0.10528,
+        0.09616,
+        0.05808
+      ],
+      "8192": [
+        0.1048,
+        0.10032,
+        0.05856
+      ],
+      "350000": [
+        0.10704,
+        0.10032,
+        0.05872
+      ]
+    },
+    "masked": {
+      "65": [
+        0.07232,
+        0.0448,
+        0.03952
+      ],
+      "1556": [
+        0.07776,
+        0.04928,
+        0.04784
+      ],
+      "1856": [
+        0.078079,
+        0.04944,
+        0.04816
+      ],
+      "1920": [
+        0.07872,
+        0.05184,
+        0.04832
+      ],
+      "1921": [
+        0.082561,
+        0.078239,
+        0.04896
+      ],
+      "1984": [
+        0.082719,
+        0.0784,
+        0.05296
+      ],
+      "2048": [
+        0.08208,
+        0.07776,
+        0.05232
+      ],
+      "2051": [
+        0.08464,
+        0.08,
+        0.0544
+      ],
+      "8192": [
+        0.09168,
+        0.08704,
+        0.05824
+      ],
+      "350000": [
+        0.094079,
+        0.08768,
+        0.059039
+      ]
+    }
+  }
+}

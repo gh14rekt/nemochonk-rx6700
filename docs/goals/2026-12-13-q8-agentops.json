@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-13",
+  "scope": "Four Vega20. Private raw records on amude, aggregates only. Historical low and independent xhigh greedy profiles; no cross-profile paired claims.",
+  "root": "~/strata-rd/pp-screen-r1",
+  "runs": [
+    {
+      "label": "q8a-wide-q4",
+      "sha256": "1b3da1ee5bbb8e16bf6dde7707372774c9280e1e799fbfe63a47dfc449b3fe68",
+      "harness": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+      "effort": "low",
+      "turn": 8192,
+      "total": 16384,
+      "windows_all": 13137,
+      "yield_all": 3.41212,
+      "outcomes": {
+        "prefix-arena": "success",
+        "spec-journal": "completion_token_limit",
+        "batch-plan": "BoundaryError",
+        "trace-rollup": "success"
+      },
+      "success": {
+        "n": 2,
+        "generated": 28072,
+        "decode_s": 141.1125,
+        "tps": 198.933,
+        "prefill_s": 25.0466,
+        "fresh": 22133,
+        "reused": 149790,
+        "accepted": 20252,
+        "offered": 41260,
+        "wall_s": 183.9781,
+        "ttcr_s": 183.9766
+      },
+      "failed": {
+        "n": 2,
+        "generated": 16753,
+        "decode_s": 93.1775,
+        "tps": 179.797,
+        "prefill_s": 13.1414,
+        "fresh": 12917,
+        "reused": 26991,
+        "accepted": 11474,
+        "offered": 26859,
+        "wall_s": 113.0901,
+        "ttcr_s": null
+      }
+    },
+    {
+      "label": "q8b-wide-q8",
+      "sha256": "045f1ffeafbbefec3f07e38f6203281994c567dca6478055c0e153e31fc60fda",
+      "harness": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+      "effort": "low",
+      "turn": 8192,
+      "total": 16384,
+      "windows_all": 19847,
+      "yield_all": 3.29591,
+      "outcomes": {
+        "prefix-arena": "completion_token_limit",
+        "spec-journal": "completion_token_limit",
+        "batch-plan": "completion_token_limit",
+        "trace-rollup": "completion_token_limit"
+      },
+      "success": null,
+      "failed": {
+        "n": 4,
+        "generated": 65414,
+        "decode_s": 374.48,
+        "tps": 174.68,
+        "prefill_s": 61.7417,
+        "fresh": 62570,
+        "reused": 200265,
+        "accepted": 45621,
+        "offered": 98065,
+        "wall_s": 459.0975,
+        "ttcr_s": null
+      }
+    },
+    {
+      "label": "q8-budget-q8",
+      "sha256": "7ac5cba8c37fca19c0be9658ac0ce8f63feea3c566332be60039d08027d3c711",
+      "harness": "a090938d3626ef94fba11aed6f852af88327b748c026b5503a486412ca7edb68",
+      "effort": "low",
+      "turn": 8192,
+      "total": 98304,
+      "windows_all": 24768,
+      "yield_all": 3.37052,
+      "outcomes": {
+        "prefix-arena": "completion_token_limit",
+        "spec-journal": "completion_token_limit",
+        "batch-plan": "BoundaryError",
+        "trace-rollup": "turn_budget"
+      },
+      "success": null,
+      "failed": {
+        "n": 4,
+        "generated": 83481,
+        "decode_s": 467.6373,
+        "tps": 178.517,
+        "prefill_s": 61.0445,
+        "fresh": 59403,
+        "reused": 326104,
+        "accepted": 58759,
+        "offered": 127865,
+        "wall_s": 558.0958,
+        "ttcr_s": null
+      }
+    },
+    {
+      "label": "q8r1-live-q8",
+      "sha256": "0557956c457efd1ffb118c866b0ca79b556c2e1768ba87b01232e306d07b7460",
+      "harness": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "effort": "low",
+      "turn": 4096,
+      "total": 16384,
+      "windows_all": 1435,
+      "yield_all": 4.58397,
+      "outcomes": {
+        "stream-usage": "success",
+        "admission": "success",
+        "cache-audit": "success",
+        "retry-debug": "success"
+      },
+      "success": {
+        "n": 4,
+        "generated": 6578,
+        "decode_s": 28.2681,
+        "tps": 232.7,
+        "prefill_s": 17.7094,
+        "fresh": 8840,
+        "reused": 56424,
+        "accepted": 5190,
+        "offered": 7956,
+        "wall_s": 71.0942,
+        "ttcr_s": 71.0913
+      },
+      "failed": null
+    },
+    {
+      "label": "q8r1-live-q4",
+      "sha256": "123119043261932df8898475ffd8deea506bcea271db0196752b1845e4571379",
+      "harness": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "effort": "low",
+      "turn": 4096,
+      "total": 16384,
+      "windows_all": 1108,
+      "yield_all": 4.83484,
+      "outcomes": {
+        "stream-usage": "success",
+        "admission": "success",
+        "cache-audit": "success",
+        "retry-debug": "success"
+      },
+      "success": {
+        "n": 4,
+        "generated": 5357,
+        "decode_s": 21.6888,
+        "tps": 246.994,
+        "prefill_s": 17.3796,
+        "fresh": 8948,
+        "reused": 46172,
+        "accepted": 4294,
+        "offered": 6315,
+        "wall_s": 63.9583,
+        "ttcr_s": 63.9553
+      },
+      "failed": null
+    },
+    {
+      "label": "q8r1-live-q4b",
+      "sha256": "5ca5bf93c2043067ee19966c13ffeeb6e1f7ea2703d33613c36fd68e25b04004",
+      "harness": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "effort": "low",
+      "turn": 4096,
+      "total": 16384,
+      "windows_all": 1110,
+      "yield_all": 4.82613,
+      "outcomes": {
+        "stream-usage": "success",
+        "admission": "success",
+        "cache-audit": "success",
+        "retry-debug": "success"
+      },
+      "success": {
+        "n": 4,
+        "generated": 5357,
+        "decode_s": 21.1852,
+        "tps": 252.865,
+        "prefill_s": 16.6098,
+        "fresh": 8948,
+        "reused": 46172,
+        "accepted": 4292,
+        "offered": 6331,
+        "wall_s": 62.1114,
+        "ttcr_s": 62.1081
+      },
+      "failed": null
+    },
+    {
+      "label": "q8r1-live-q8b",
+      "sha256": "51e5df1ebbeb7b4639ba7aad9bec18c169eb348bd4f4241cb467906ed5346ba7",
+      "harness": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "effort": "low",
+      "turn": 4096,
+      "total": 16384,
+      "windows_all": 1438,
+      "yield_all": 4.57441,
+      "outcomes": {
+        "stream-usage": "success",
+        "admission": "success",
+        "cache-audit": "success",
+        "retry-debug": "success"
+      },
+      "success": {
+        "n": 4,
+        "generated": 6578,
+        "decode_s": 28.3578,
+        "tps": 231.964,
+        "prefill_s": 17.6478,
+        "fresh": 8840,
+        "reused": 56424,
+        "accepted": 5187,
+        "offered": 7895,
+        "wall_s": 71.7542,
+        "ttcr_s": 71.7507
+      },
+      "failed": null
+    },
+    {
+      "label": "q8-xh-q4",
+      "sha256": "c82061dc2445564e54600d9d771d896b5851b26d020651c8bc6a931fc27a7fd2",
+      "harness": "a090938d3626ef94fba11aed6f852af88327b748c026b5503a486412ca7edb68",
+      "effort": "xhigh",
+      "turn": 32768,
+      "total": 98304,
+      "windows_all": 43389,
+      "yield_all": 3.29325,
+      "outcomes": {
+        "prefix-arena": "success",
+        "spec-journal": "turn_budget",
+        "batch-plan": "BoundaryError",
+        "trace-rollup": "BoundaryError"
+      },
+      "success": {
+        "n": 1,
+        "generated": 21742,
+        "decode_s": 113.0054,
+        "tps": 192.398,
+        "prefill_s": 4.9556,
+        "fresh": 4185,
+        "reused": 49197,
+        "accepted": 15416,
+        "offered": 33353,
+        "wall_s": 123.9379,
+        "ttcr_s": 123.9372
+      },
+      "failed": {
+        "n": 3,
+        "generated": 121149,
+        "decode_s": 668.0319,
+        "tps": 181.352,
+        "prefill_s": 46.0982,
+        "fresh": 54284,
+        "reused": 597442,
+        "accepted": 84136,
+        "offered": 192854,
+        "wall_s": 747.4611,
+        "ttcr_s": null
+      }
+    },
+    {
+      "label": "q8-xh-q8",
+      "sha256": "043e9e3b5f505cf3dc2009a6b9fced63661e911ee35f5d12c806733945cf0fb6",
+      "harness": "a090938d3626ef94fba11aed6f852af88327b748c026b5503a486412ca7edb68",
+      "effort": "xhigh",
+      "turn": 32768,
+      "total": 98304,
+      "windows_all": 36987,
+      "yield_all": 3.35034,
+      "outcomes": {
+        "prefix-arena": "BoundaryError",
+        "spec-journal": "turn_budget",
+        "batch-plan": "BoundaryError",
+        "trace-rollup": "success"
+      },
+      "success": {
+        "n": 1,
+        "generated": 16772,
+        "decode_s": 86.7763,
+        "tps": 193.279,
+        "prefill_s": 13.0516,
+        "fresh": 18096,
+        "reused": 113342,
+        "accepted": 12211,
+        "offered": 24896,
+        "wall_s": 109.6986,
+        "ttcr_s": 109.6978
+      },
+      "failed": {
+        "n": 3,
+        "generated": 107147,
+        "decode_s": 613.2286,
+        "tps": 174.726,
+        "prefill_s": 38.8741,
+        "fresh": 56947,
+        "reused": 487471,
+        "accepted": 74777,
+        "offered": 168233,
+        "wall_s": 683.3085,
+        "ttcr_s": null
+      }
+    },
+    {
+      "label": "q8-xb-q4",
+      "sha256": "e4c39662faf62a86c2e4ad85df86ef07796eade15aaf6cef110f026cf32e018c",
+      "harness": "a090938d3626ef94fba11aed6f852af88327b748c026b5503a486412ca7edb68",
+      "effort": "xhigh",
+      "turn": 32768,
+      "total": 98304,
+      "windows_all": 11812,
+      "yield_all": 3.74856,
+      "outcomes": {
+        "stream-usage": "success",
+        "admission": "turn_budget",
+        "cache-audit": "success",
+        "retry-debug": "BoundaryError"
+      },
+      "success": {
+        "n": 2,
+        "generated": 19635,
+        "decode_s": 101.82,
+        "tps": 192.84,
+        "prefill_s": 12.59,
+        "fresh": 7096,
+        "reused": 100477,
+        "accepted": 13933,
+        "offered": 30415,
+        "wall_s": 131.2684,
+        "ttcr_s": 131.2665
+      },
+      "failed": {
+        "n": 2,
+        "generated": 24643,
+        "decode_s": 110.3947,
+        "tps": 223.226,
+        "prefill_s": 13.8273,
+        "fresh": 7200,
+        "reused": 170059,
+        "accepted": 18599,
+        "offered": 33617,
+        "wall_s": 148.5742,
+        "ttcr_s": null
+      }
+    },
+    {
+      "label": "q8-xb-q8",
+      "sha256": "4bfd8da966449d0639c6376d0c90323632fd5b8b8aaad2577d686b7eb308e69c",
+      "harness": "a090938d3626ef94fba11aed6f852af88327b748c026b5503a486412ca7edb68",
+      "effort": "xhigh",
+      "turn": 32768,
+      "total": 98304,
+      "windows_all": 6988,
+      "yield_all": 4.01875,
+      "outcomes": {
+        "stream-usage": "success",
+        "admission": "turn_budget",
+        "cache-audit": "success",
+        "retry-debug": "BoundaryError"
+      },
+      "success": {
+        "n": 2,
+        "generated": 11503,
+        "decode_s": 60.2424,
+        "tps": 190.945,
+        "prefill_s": 11.5095,
+        "fresh": 5836,
+        "reused": 66337,
+        "accepted": 8328,
+        "offered": 15801,
+        "wall_s": 88.7366,
+        "ttcr_s": 88.7352
+      },
+      "failed": {
+        "n": 2,
+        "generated": 16580,
+        "decode_s": 73.28,
+        "tps": 226.255,
+        "prefill_s": 15.5485,
+        "fresh": 14692,
+        "reused": 82742,
+        "accepted": 12825,
+        "offered": 21726,
+        "wall_s": 107.6029,
+        "ttcr_s": null
+      }
+    }
+  ],
+  "engram": "IQ4_NL 419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+  "trunks": {
+    "q4": "6de969e35ca78079256815cef10c6f49f63f6b1807551bd0f40ee4f004956abf",
+    "q8": "fdce12f77b1d8813f0e9200c6f3811f2cf2fb3b46a5fe87164c4b9666aa0dd05"
+  },
+  "config_sha256": {
+    "q4": "91b917ac9ee43fd8e8122f2854a215826f4f29491476e41bee803271ad1f3697",
+    "q8": "d7255c8b0574c29629664c8a5079de40ff6e45b293e04735b3e5b7abd4e882e9"
+  },
+  "engine_sha256": {
+    "q8a-wide-q4 and q8b-wide-q8 (4e3d99fd)": "e91c45955d6ad48ea86703bda0ba81afe8d60572ab5327fba29dd7daae22c45b",
+    "other runs (119983c3)": "d09a89336eaed046c2ef063a92d55e43130475ad412aee38ca66a7c74b6b8273"
+  },
+  "common": "temperature 0, seed 1234; 12 turns / 24 tools. Numbers for successes and failures are separate. No rerating from post-hoc workspaces. TTCR sums only for exact successes.",
+  "proof": "~/models-nvme/q8qual1/qual/q8r1/gates24.json sha256 abc344eb628327a28fec8a4182824b15e3448a07081fef5dae49edd397e5ecf2"
+}

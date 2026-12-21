@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "kind": "agentops-public-cpu-test-receipt",
+  "date": "2026-12-09",
+  "source_commit": "f889e1282abfe76dfb66ba54ced071d6d701413a",
+  "implementation_sha256": "903bb4e994e28b8fb0be800367d4036104f7c5f15f7332a7caa941b42e5dc9fd",
+  "image_sha256": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "status": "PASS",
+  "unit_and_integration_tests": {
+    "total": 29,
+    "host": 21,
+    "real_container_groups": 8,
+    "passed": 29,
+    "wall_s": 20.325,
+    "command": "AGENTOPS_TEST_IMAGE=python:3.12-slim python3 -m unittest discover -s tools/agentops -p test_agentops.py -v"
+  },
+  "oracle_qualification": {
+    "initial_variants_rejected": 4,
+    "references_passed": 4,
+    "total_reference_checks": 132
+  },
+  "added_regressions": [
+    "HTTP 400 retains the exact request written before POST and safe structured error evidence",
+    "credential echoes are redacted; unbounded, raw, HTML and unrelated error content is omitted",
+    "refused requests retain null TTCR and incomplete counters"
+  ],
+  "default_reasoning_effort": "low",
+  "prior_receipt": "CPU_QUALIFICATION.json",
+  "live_model_qualification": "NOT_RUN",
+  "evidence_scope": "CPU and mock-provider evidence. The earlier medium template admission refusal was not a model baseline. Actual selected-template admission and live task qualification remain separate operator gates."
+}

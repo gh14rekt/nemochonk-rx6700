@@ -1,0 +1,186 @@
+{
+  "shortlist_sha256": "1eb2c4ee1e6b656c1420b38ea79bc4f8f3a01292db2b84ce5cddbdd8862a80dc",
+  "scope": "ec1d107b R17 + Furnace mixed draft, full/compact/compact/full. First row of each arm excluded from timing, included in parity. Independent multilingual fresh cases; separate native warm. No training on evaluation.",
+  "fresh01": {
+    "arms": [
+      {
+        "variant": "full",
+        "generated": 2688,
+        "windows": 787,
+        "tg_ms": 15093.9,
+        "asks_ms": 1438.71,
+        "noninitial_verify_commit_emit_ms": 13330.261,
+        "context_ms": 229.60999999999999,
+        "pp_ms": 2843.2,
+        "requests_sha256": "a5ee35bdd62dd5228975632e1a353a05d0588e776a70997b4d30f35cc7b0971b",
+        "outside": [
+          62,
+          64,
+          76,
+          0,
+          0,
+          0,
+          11,
+          53
+        ]
+      },
+      {
+        "variant": "compact",
+        "generated": 2688,
+        "windows": 862,
+        "tg_ms": 15687.2,
+        "asks_ms": 1621.11,
+        "noninitial_verify_commit_emit_ms": 13723.712,
+        "context_ms": 245.68,
+        "pp_ms": 2858.9,
+        "requests_sha256": "45a0e3e5ca8079adfe4c7c957f59379b1c750e8ef1760a00989402569b5d1997",
+        "outside": [
+          62,
+          64,
+          76,
+          0,
+          0,
+          0,
+          11,
+          53
+        ]
+      },
+      {
+        "variant": "compact",
+        "generated": 2688,
+        "windows": 858,
+        "tg_ms": 15631.5,
+        "asks_ms": 1612.85,
+        "noninitial_verify_commit_emit_ms": 13680.612000000001,
+        "context_ms": 242.11,
+        "pp_ms": 2843.4,
+        "requests_sha256": "995235c33a7b86e3e9fcb155fc0d53e8cffaea6d57302e3f25cb5df5c31d4d57",
+        "outside": [
+          62,
+          64,
+          76,
+          0,
+          0,
+          0,
+          11,
+          53
+        ]
+      },
+      {
+        "variant": "full",
+        "generated": 2688,
+        "windows": 789,
+        "tg_ms": 14945.2,
+        "asks_ms": 1432.02,
+        "noninitial_verify_commit_emit_ms": 13192.123,
+        "context_ms": 226.22,
+        "pp_ms": 2859.3,
+        "requests_sha256": "b2bb8185bc7ce916bdada57536ee34cb5b55f1193eb6e91fb7c94275bdb87fc3",
+        "outside": [
+          62,
+          64,
+          76,
+          0,
+          0,
+          0,
+          11,
+          53
+        ]
+      }
+    ],
+    "pooled": {
+      "full": {
+        "tps": 178.9667466735022,
+        "windows": 1576
+      },
+      "compact": {
+        "tps": 171.65463445162155,
+        "windows": 1720
+      }
+    },
+    "sha256": "ba8c254b5135b620b0490c6ef70482e0842561d1dda6b12183b42ffa9cac3fd6"
+  },
+  "warm01": {
+    "arms": [
+      {
+        "variant": "full",
+        "generated": 1235,
+        "windows": 331,
+        "tg_ms": 6700.200000000001,
+        "asks_ms": 656.3199999999999,
+        "noninitial_verify_commit_emit_ms": 5853.959000000001,
+        "context_ms": 148.67,
+        "pp_ms": 3216.5,
+        "requests_sha256": "f1558aa3bc2dd269c64174498cf26eac5da2bf7fbe1f5132bc46020b2b50817e",
+        "outside": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "variant": "compact",
+        "generated": 1235,
+        "windows": 327,
+        "tg_ms": 6609.5,
+        "asks_ms": 614.48,
+        "noninitial_verify_commit_emit_ms": 5804.994,
+        "context_ms": 148.01,
+        "pp_ms": 3206.2,
+        "requests_sha256": "54cff2fdece009f37fe9a202cb81c7d1b86f0a048b2fc8424f4574cd90057cea",
+        "outside": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "variant": "compact",
+        "generated": 1235,
+        "windows": 327,
+        "tg_ms": 6603.099999999999,
+        "asks_ms": 612.72,
+        "noninitial_verify_commit_emit_ms": 5801.663,
+        "context_ms": 147.57,
+        "pp_ms": 3211.2,
+        "requests_sha256": "b0bb7fce44c17ebaf876307d9ea669ae39f0c65b587463cbc8e560f9f51bd92a",
+        "outside": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "variant": "full",
+        "generated": 1235,
+        "windows": 329,
+        "tg_ms": 6708.5,
+        "asks_ms": 651.3299999999999,
+        "noninitial_verify_commit_emit_ms": 5861.927000000001,
+        "context_ms": 152.09,
+        "pp_ms": 3207.0,
+        "requests_sha256": "8aa7767ff90af3de7c592e2d29897afc903bae8320b2a286f643d6d758afc024",
+        "outside": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "pooled": {
+      "full": {
+        "tps": 184.20875998418936,
+        "windows": 660
+      },
+      "compact": {
+        "tps": 186.94276675294796,
+        "windows": 654
+      }
+    },
+    "sha256": "4072a884cba90691c7d0efe9a549c753d378cbf29f4c907fac5b9a32c9071856"
+  }
+}

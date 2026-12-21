@@ -1,0 +1,329 @@
+{
+  "scope": "R23 DOT2 + resident CPU Vision, Swift/Dymoo on four gfx906, single-stream. Rates are generated / native decode wall. TTCR sums only for solved tasks. No qualification labels used for training.",
+  "source": "dfc1142278ab04740be92798d739377ba80a331f",
+  "build": {
+    "equivalent_runtime_source": "0ec1161092ff2fbfc43daf7a443e7735f25cfbea",
+    "ls_tree_CMakeLists_include_src_sha256": "fc7ffc032d2ee4efc56cccc19292349b5f96407cde77f2ddea65f2918151e427",
+    "elf_sha256": "1b5546d0662a5dfafdb0575d8a3f430ceffd3ef076502b685f155fcf792cf277",
+    "config_sha256": "d5aefa3788c4d7113a776716e5d897bc4525cfaca54b24c1bd00cefe97cf8fa5",
+    "switches": [
+      "STRATA_Q4_SAMPLE_TP4=1",
+      "STRATA_SWIFT_TOPK_LONG=1"
+    ],
+    "frontend": "unchanged mounted R23; no budget or wrap changes"
+  },
+  "installed_before_lab": {
+    "elf_sha256": "e16cb44364085dd5b13649dc67eebf56a613d70ce80546764db0323cd52f24c9",
+    "joined_requests": 126,
+    "bad_joins": 0,
+    "generated": 168669,
+    "windows": 61820,
+    "sampled_requests": 108,
+    "sampled_generated": 168592,
+    "sampled_tps": 126.406,
+    "sampled_yield": 2.729,
+    "sampled_first_rejection_pct": 34.58,
+    "greedy_requests": 18,
+    "greedy_generated": 77,
+    "swift_early_active_requests": 0,
+    "outputs_ge_128": {
+      "sampled": 90,
+      "greedy": 0,
+      "tokens": 166966,
+      "tps": 126.42,
+      "reuse_pct": 95.4
+    },
+    "context_buckets": [
+      "<16384",
+      ">=131072"
+    ],
+    "t4_ms": [
+      15.17,
+      18.99
+    ],
+    "t8_ms": [
+      19.36,
+      24.58
+    ],
+    "ask_ms_approx": 2.37,
+    "residual_ms": 0.334,
+    "of_which_context_ms": 0.307,
+    "limit": "Observational joins, not per-request sampling parameter logs or an online p10 estimate."
+  },
+  "advanced_control": {
+    "clean": {
+      "success": 2,
+      "tasks": 4,
+      "generated_solved": 27924,
+      "tps_solved": 199.84,
+      "ttcr_solved_s": 178.129,
+      "failed_wall_s": 113.328
+    },
+    "observed_solved": {
+      "windows": 7848,
+      "generated": 28072,
+      "tps": 200.502,
+      "blocks": 209,
+      "p10": 145.155
+    },
+    "observed_failed": {
+      "windows": 5300,
+      "generated": 16753,
+      "tps": 180.315,
+      "blocks": 124,
+      "p10": 136.999
+    },
+    "cohorts": [
+      "slowest 20 complete solved blocks",
+      "remaining 189"
+    ],
+    "yield": [
+      2.38,
+      3.747
+    ],
+    "first_reject_pct": [
+      35.69,
+      21.12
+    ],
+    "t6_verify_ms": [
+      15.47,
+      15.32
+    ],
+    "p10_definition": "Nearest rank on contiguous nonoverlapping blocks ending at a window boundary after >=128 emitted tokens within one native GEN. No short tails or crossings between legs. Reconcile emitted, accepted, offered and wall per HTTP turn, including wraps. Marked and clean runs separate."
+  },
+  "model_diagnostics": {
+    "sample_tp4": {
+      "cases": 17,
+      "arms": 6,
+      "audited_windows_by_width": {
+        "2": 228,
+        "4": 250,
+        "6": 693,
+        "8": 94
+      },
+      "forced_width": 6,
+      "all_output_ids_equal": true
+    },
+    "synthetic_sample_abba": {
+      "requests_per_arm": 12,
+      "tokens_per_arm": 3072,
+      "temperature": 1,
+      "k": 20,
+      "p": 0.95,
+      "tps": [
+        209.69,
+        221.366,
+        221.914,
+        209.551
+      ],
+      "pooled_off_on": [
+        209.621,
+        221.639
+      ],
+      "id_differences": 0
+    },
+    "long_only_200k": {
+      "sampled_generated": 512,
+      "reuse": 200015,
+      "read": 1,
+      "tps": [
+        92.621,
+        99.793
+      ],
+      "windows": [
+        244,
+        243
+      ],
+      "id_differences": 0
+    },
+    "both_observed_130k": {
+      "sampled_generated": 1664,
+      "reuse": 130015,
+      "read": 1,
+      "tps": [
+        110.864,
+        120.665
+      ],
+      "windows": [
+        724,
+        721
+      ],
+      "blocks_per_arm": 12,
+      "p10": [
+        84.598,
+        91.855
+      ],
+      "id_differences": 0
+    },
+    "limits": "Lab controls, not replay of production traffic. The 130K p10 is one seeded continuation; not a confidence interval. Short greedy requests use neither new path."
+  },
+  "checks": {
+    "long_graph_rows_and_active_parity": "3/3",
+    "rank20_21_ties": "160 scores and IDs, 8 draws incl signed zero",
+    "injected_nan_diagnostic": "T4 speculative row 3, nonfinite termination, successful next request",
+    "persistent_mixed": "6/6 IDs, prefix, owner and full GDN/QSA witnesses: short greedy, 71680 sample, live greedy, bias after restore at 16384, long sample restored at 16384, live greedy. Sample windows 38/37; fallback on bias.",
+    "receipt": "amude:~/strata-rd/ttcr24-checked/qual/core24/gates24.json",
+    "receipt_sha256": "baf75512a31276880af206f42194f3914fd05e734b8fc05e4e7e63854eb94251",
+    "full_state_vs_reference": 35,
+    "stop_common_prefixes": 6,
+    "forced_reject": true,
+    "vision": "Cyclic candidate, fresh replay and forced reject retain --vision. Independent non-cyclic text T1 cannot accept --vision; disabled only on that reference. No new installed-image claim.",
+    "fill349000_ms": [
+      126636.6,
+      126480.2
+    ],
+    "reuse": [
+      349015,
+      349015
+    ],
+    "read": [
+      1,
+      1
+    ],
+    "replay": {
+      "status": "MISMATCH",
+      "requests": 25,
+      "application": 25,
+      "finish": 25,
+      "usage": 25,
+      "generated": 25,
+      "output_tokens": 25,
+      "prefix": 25,
+      "counters": 18,
+      "offered": 18,
+      "accepted": 23
+    }
+  },
+  "rejected": {
+    "train": "Independent Swift/Dymoo on-policy synthetic 80 train / 16 calibration / 32 disjoint heldout, greedy and temperature 0.6. 7771 matched train+calibration asks. Rank 32 frozen before evaluation.",
+    "anchor_model_only": {
+      "arms": [
+        "native",
+        "CE",
+        "price",
+        "risk"
+      ],
+      "progress": [
+        9975,
+        9953,
+        10027,
+        10104
+      ],
+      "modeled_p10": [
+        172.1,
+        175.6,
+        170.0,
+        179.4
+      ]
+    },
+    "real_heldout": {
+      "arms": [
+        "native",
+        "price",
+        "risk"
+      ],
+      "generated": 10007,
+      "tps": [
+        211.93,
+        213.34,
+        214.83
+      ],
+      "identical_requests": 32
+    },
+    "real_advanced_risk": {
+      "successes": [
+        2,
+        2
+      ],
+      "tps_solved": [
+        199.546,
+        197.004
+      ],
+      "ttcr_solved_s": [
+        182.573,
+        185.007
+      ],
+      "failed_wall_s": [
+        112.365,
+        113.813
+      ]
+    },
+    "bridge_model_only": {
+      "arms": [
+        "native",
+        "draft",
+        "shuffled",
+        "bridge"
+      ],
+      "progress": [
+        5039,
+        5040,
+        5057,
+        5059
+      ],
+      "modeled_p10": [
+        177.52,
+        181.68,
+        180.29,
+        180.29
+      ],
+      "reason": "No attribution beyond shuffled features at zero added cost"
+    },
+    "reasoning_wrap": "Natural stop plus extra checkpoint 0/4. Natural stop alone 2/4, solved TTCR 174.787 s but failed wall 138.989 s; batch-plan 5 to 12 turns. No benchmark or budget change.",
+    "sampled_compact_abba": {
+      "code_tps": [
+        222.064,
+        223.352
+      ],
+      "multilingual_tps": [
+        134.228,
+        133.615
+      ],
+      "tokens_per_arm": 3072,
+      "id_differences": 0
+    }
+  },
+  "private_roots": [
+    "amude:~/strata-rd/ttcr24",
+    "amude:~/strata-rd/pp-screen-r1/tt24-*",
+    "amude:~/models-nvme/ttcr24-*-lab"
+  ],
+  "decision": "Archive only, do not promote. Short greedy did not enter the optimized paths. Clean advanced TTCR and observed solved p10 did not improve. Keep R23 DOT2 + CPU Vision.",
+  "candidate": {
+    "basic": {
+      "solved": 8,
+      "tasks": 8,
+      "generated": 10714,
+      "decode_ms": 42263.9,
+      "pooled_tps": 253.502,
+      "ttcr_s": 124.274
+    },
+    "advanced": {
+      "solved": 2,
+      "tasks": 4,
+      "generated_solved": 28043,
+      "tps_solved": 199.564,
+      "ttcr_solved_s": 182.68,
+      "failed_wall_s": 112.308,
+      "failed_tps": 181.086,
+      "same_artifacts": 4,
+      "same_trajectories": 3,
+      "prefill_s_solved": 24.945,
+      "baseline_prefill_s_solved": 21.132,
+      "limit": "trace-rollup changed by 119 generated tokens and +3.72s prefill. prefix-arena identical 97.555 vs 97.573 s. Neither dispatch active; do not infer a 4.55s kernel regression."
+    },
+    "observed_solved": {
+      "generated": 27923,
+      "windows": 7803,
+      "tps": 199.895,
+      "blocks": 208,
+      "p10": 144.157,
+      "first_rejected": 1775,
+      "first_tested": 7781
+    }
+  },
+  "not_run": [
+    "ttcr25 early sampling and long scores",
+    "wave2 advanced pair, drain observer, separate long synthetic training"
+  ]
+}

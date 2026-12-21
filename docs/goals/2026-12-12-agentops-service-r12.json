@@ -1,0 +1,653 @@
+{
+  "scope": "amude 4x Vega20. Real direct 8/8 per arm, native DFlash2 diagnostics paired in HTTP order, aggregate only. Noninitial timing excludes first window, includes any capture and commit/emit. Rounded native means, not profiler subtractions. Tested prefix conditional on prior successes AND offered depth. Accepted includes any final EOS truncation; use emitted/window not 1+accepted/window.",
+  "sha256": {
+    "r11-ref0/run/run.json": "a5d1a03820befcf9575ad2489cc79888d3c76e5e1a32be80d989209085616121",
+    "r11-ref0/server.log": "f37cb6392743ab0d6786dd3f359443c14f2adbb7cbe5791068cf485eca14b18e",
+    "r11-ref0/run/private/replay.json": "be1d410caa703527d93a2e592c6f9fa1d1dc5465d22668c7aca1fb687a14c838",
+    "r11-ref1/run/run.json": "db0fb8110f0c8a15791d1d397ed74d4d9e0c48bf99997c8145e0feece8af4587",
+    "r11-ref1/server.log": "05186e7e280d0c2facdaccb5cfb358f2e5b81ece27987ee1399c39127ef97e5e",
+    "r11-ref1/run/private/replay.json": "24648cd161302736b151306a9bb216a592954f534a340c8c9eae47c7104587ae",
+    "r12-live0/run/run.json": "318c600814f46c8b68f41ae3d5508db9898f1733adc896612b9aab919a5e2795",
+    "r12-live0/server.log": "1d8d8a391f6d90f6111f36548ba6a692a75691687a2ca5151333212156507f0d",
+    "r12-live0/run/private/replay.json": "ce4b56b822399e8700dba91a5ad73fadd33832aaaf38d18cf6495e47581908fc",
+    "r12-live1/run/run.json": "7e3dbcdd981b04c6174a0a4ec6aab8148e0acac3d84e93a3cacc6f781a594712",
+    "r12-live1/server.log": "83c405a6dab003459b381a3e434290c83ac004fd80240f877e4bf3d4fb60e455",
+    "r12-live1/run/private/replay.json": "5b9f0e2ff7ec3fd3ccdea3801ffe2e02cafc8d72f82e6a54fdeb7537f17547c4"
+  },
+  "arms": {
+    "R11": {
+      "all": {
+        "generated": 21026,
+        "windows": 6057,
+        "asks": 6001,
+        "ask_ms": 15598.69,
+        "decode_ms": 132206.8,
+        "prefill_ms": 36363.9,
+        "accepted": 15040,
+        "offered": 22196,
+        "turns": 56,
+        "generated_per_window": 3.4714,
+        "gap_to_5ms_ms": 27076.8,
+        "depth_ok_tested": [
+          [
+            4609,
+            5998
+          ],
+          [
+            3384,
+            4304
+          ],
+          [
+            2576,
+            3384
+          ],
+          [
+            1519,
+            1653
+          ],
+          [
+            1307,
+            1511
+          ],
+          [
+            882,
+            919
+          ],
+          [
+            763,
+            882
+          ]
+        ],
+        "width_counts": [
+          3,
+          887,
+          8,
+          3147,
+          8,
+          908,
+          0,
+          1040
+        ],
+        "width_mean_ms": [
+          13.697,
+          13.9584,
+          18.404,
+          17.3958,
+          30.9714,
+          21.086,
+          null,
+          24.9388
+        ]
+      },
+      "stream-usage": {
+        "generated": 3214,
+        "windows": 913,
+        "asks": 905,
+        "ask_ms": 2410.86,
+        "decode_ms": 20366.9,
+        "prefill_ms": 7503.6,
+        "accepted": 2307,
+        "offered": 3342,
+        "turns": 8,
+        "generated_per_window": 3.5203,
+        "gap_to_5ms_ms": 4296.9,
+        "depth_ok_tested": [
+          [
+            709,
+            902
+          ],
+          [
+            534,
+            684
+          ],
+          [
+            388,
+            534
+          ],
+          [
+            207,
+            220
+          ],
+          [
+            193,
+            199
+          ],
+          [
+            150,
+            154
+          ],
+          [
+            126,
+            150
+          ]
+        ],
+        "width_counts": [
+          3,
+          86,
+          8,
+          555,
+          8,
+          86,
+          0,
+          159
+        ],
+        "width_mean_ms": [
+          13.697,
+          14.7432,
+          18.404,
+          17.4965,
+          30.9714,
+          21.9325,
+          null,
+          25.4461
+        ]
+      },
+      "admission": {
+        "generated": 3712,
+        "windows": 967,
+        "asks": 953,
+        "ask_ms": 2463.05,
+        "decode_ms": 21691.0,
+        "prefill_ms": 8990.5,
+        "accepted": 2761,
+        "offered": 3879,
+        "turns": 14,
+        "generated_per_window": 3.8387,
+        "gap_to_5ms_ms": 3131.0,
+        "depth_ok_tested": [
+          [
+            788,
+            953
+          ],
+          [
+            611,
+            751
+          ],
+          [
+            483,
+            611
+          ],
+          [
+            301,
+            334
+          ],
+          [
+            252,
+            301
+          ],
+          [
+            173,
+            179
+          ],
+          [
+            153,
+            173
+          ]
+        ],
+        "width_counts": [
+          0,
+          84,
+          0,
+          483,
+          0,
+          178,
+          0,
+          208
+        ],
+        "width_mean_ms": [
+          null,
+          13.8399,
+          null,
+          17.3187,
+          null,
+          20.9593,
+          null,
+          24.7604
+        ]
+      },
+      "cache-audit": {
+        "generated": 5020,
+        "windows": 1744,
+        "asks": 1722,
+        "ask_ms": 4441.36,
+        "decode_ms": 36381.8,
+        "prefill_ms": 11095.5,
+        "accepted": 3311,
+        "offered": 5502,
+        "turns": 22,
+        "generated_per_window": 2.8784,
+        "gap_to_5ms_ms": 11281.8,
+        "depth_ok_tested": [
+          [
+            1232,
+            1722
+          ],
+          [
+            814,
+            1113
+          ],
+          [
+            561,
+            814
+          ],
+          [
+            257,
+            283
+          ],
+          [
+            214,
+            257
+          ],
+          [
+            125,
+            131
+          ],
+          [
+            108,
+            125
+          ]
+        ],
+        "width_counts": [
+          0,
+          349,
+          0,
+          1008,
+          0,
+          213,
+          0,
+          152
+        ],
+        "width_mean_ms": [
+          null,
+          13.8719,
+          null,
+          17.3622,
+          null,
+          20.923,
+          null,
+          24.728
+        ]
+      },
+      "retry-debug": {
+        "generated": 9080,
+        "windows": 2433,
+        "asks": 2421,
+        "ask_ms": 6283.42,
+        "decode_ms": 53767.1,
+        "prefill_ms": 8774.3,
+        "accepted": 6661,
+        "offered": 9473,
+        "turns": 12,
+        "generated_per_window": 3.732,
+        "gap_to_5ms_ms": 8367.1,
+        "depth_ok_tested": [
+          [
+            1880,
+            2421
+          ],
+          [
+            1425,
+            1756
+          ],
+          [
+            1144,
+            1425
+          ],
+          [
+            754,
+            816
+          ],
+          [
+            648,
+            754
+          ],
+          [
+            434,
+            455
+          ],
+          [
+            376,
+            434
+          ]
+        ],
+        "width_counts": [
+          0,
+          368,
+          0,
+          1101,
+          0,
+          431,
+          0,
+          521
+        ],
+        "width_mean_ms": [
+          null,
+          13.8841,
+          null,
+          17.4097,
+          null,
+          21.05,
+          null,
+          24.9166
+        ]
+      }
+    },
+    "R12": {
+      "all": {
+        "generated": 21026,
+        "windows": 6064,
+        "asks": 6008,
+        "ask_ms": 15612.25,
+        "decode_ms": 129228.8,
+        "prefill_ms": 36242.8,
+        "accepted": 15034,
+        "offered": 22224,
+        "turns": 56,
+        "generated_per_window": 3.4673,
+        "gap_to_5ms_ms": 24098.8,
+        "depth_ok_tested": [
+          [
+            4615,
+            6006
+          ],
+          [
+            3379,
+            4302
+          ],
+          [
+            2572,
+            3378
+          ],
+          [
+            1517,
+            1651
+          ],
+          [
+            1310,
+            1509
+          ],
+          [
+            881,
+            921
+          ],
+          [
+            760,
+            881
+          ]
+        ],
+        "width_counts": [
+          2,
+          890,
+          8,
+          3151,
+          8,
+          905,
+          0,
+          1044
+        ],
+        "width_mean_ms": [
+          13.672,
+          13.5516,
+          18.367,
+          16.9139,
+          30.4596,
+          20.5122,
+          null,
+          24.2421
+        ]
+      },
+      "stream-usage": {
+        "generated": 3214,
+        "windows": 914,
+        "asks": 906,
+        "ask_ms": 2413.89,
+        "decode_ms": 19856.7,
+        "prefill_ms": 7467.3,
+        "accepted": 2306,
+        "offered": 3346,
+        "turns": 8,
+        "generated_per_window": 3.5164,
+        "gap_to_5ms_ms": 3786.7,
+        "depth_ok_tested": [
+          [
+            710,
+            904
+          ],
+          [
+            534,
+            684
+          ],
+          [
+            388,
+            533
+          ],
+          [
+            206,
+            218
+          ],
+          [
+            192,
+            198
+          ],
+          [
+            150,
+            154
+          ],
+          [
+            126,
+            150
+          ]
+        ],
+        "width_counts": [
+          2,
+          85,
+          8,
+          559,
+          8,
+          86,
+          0,
+          158
+        ],
+        "width_mean_ms": [
+          13.672,
+          14.0624,
+          18.367,
+          16.9966,
+          30.4596,
+          21.2233,
+          null,
+          24.6645
+        ]
+      },
+      "admission": {
+        "generated": 3712,
+        "windows": 968,
+        "asks": 954,
+        "ask_ms": 2465.51,
+        "decode_ms": 21225.9,
+        "prefill_ms": 8963.1,
+        "accepted": 2760,
+        "offered": 3888,
+        "turns": 14,
+        "generated_per_window": 3.8347,
+        "gap_to_5ms_ms": 2665.9,
+        "depth_ok_tested": [
+          [
+            788,
+            954
+          ],
+          [
+            612,
+            752
+          ],
+          [
+            482,
+            612
+          ],
+          [
+            298,
+            331
+          ],
+          [
+            252,
+            298
+          ],
+          [
+            174,
+            180
+          ],
+          [
+            154,
+            174
+          ]
+        ],
+        "width_counts": [
+          0,
+          81,
+          0,
+          490,
+          0,
+          172,
+          0,
+          211
+        ],
+        "width_mean_ms": [
+          null,
+          13.4726,
+          null,
+          16.8452,
+          null,
+          20.3913,
+          null,
+          24.0838
+        ]
+      },
+      "cache-audit": {
+        "generated": 5020,
+        "windows": 1742,
+        "asks": 1720,
+        "ask_ms": 4428.54,
+        "decode_ms": 35546.7,
+        "prefill_ms": 11059.1,
+        "accepted": 3314,
+        "offered": 5522,
+        "turns": 22,
+        "generated_per_window": 2.8817,
+        "gap_to_5ms_ms": 10446.7,
+        "depth_ok_tested": [
+          [
+            1234,
+            1720
+          ],
+          [
+            812,
+            1114
+          ],
+          [
+            560,
+            812
+          ],
+          [
+            258,
+            285
+          ],
+          [
+            216,
+            258
+          ],
+          [
+            126,
+            133
+          ],
+          [
+            108,
+            126
+          ]
+        ],
+        "width_counts": [
+          0,
+          343,
+          0,
+          1008,
+          0,
+          214,
+          0,
+          155
+        ],
+        "width_mean_ms": [
+          null,
+          13.4856,
+          null,
+          16.8835,
+          null,
+          20.3615,
+          null,
+          24.0491
+        ]
+      },
+      "retry-debug": {
+        "generated": 9080,
+        "windows": 2440,
+        "asks": 2428,
+        "ask_ms": 6304.31,
+        "decode_ms": 52599.5,
+        "prefill_ms": 8753.3,
+        "accepted": 6654,
+        "offered": 9468,
+        "turns": 12,
+        "generated_per_window": 3.7213,
+        "gap_to_5ms_ms": 7199.5,
+        "depth_ok_tested": [
+          [
+            1883,
+            2428
+          ],
+          [
+            1421,
+            1752
+          ],
+          [
+            1142,
+            1421
+          ],
+          [
+            755,
+            817
+          ],
+          [
+            650,
+            755
+          ],
+          [
+            431,
+            454
+          ],
+          [
+            372,
+            431
+          ]
+        ],
+        "width_counts": [
+          0,
+          381,
+          0,
+          1094,
+          0,
+          433,
+          0,
+          520
+        ],
+        "width_mean_ms": [
+          null,
+          13.5138,
+          null,
+          16.9305,
+          null,
+          20.4934,
+          null,
+          24.2354
+        ]
+      }
+    }
+  }
+}

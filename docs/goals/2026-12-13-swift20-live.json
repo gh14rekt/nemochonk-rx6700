@@ -1,0 +1,435 @@
+{
+  "scope": "amude four Vega20 PP4 Swift, segmented HIP=2, cache6. Basic live ABBA, advanced live BA, fresh servers. A R19 release B R20 B8 tiles and QSA RoPE plus mid/wide radix and extended Inject. Decode, prefill, TTCR sums only for solved tasks. No suite TTCR for failed suites.",
+  "basic": {
+    "runs": {
+      "a0": {
+        "sha256": "3421844337cd873a1dd3f68d2157f891265c74ddafc19edd6bce16f7fbdcac77",
+        "identity": {
+          "config_sha256": "d4ff69c4deee9bbf4fba1dd935e86fcbe32155e94dbf7902a667328739c9ffe5",
+          "elf_sha256": "95f8cd8d715237cb7814984dbea6c56dda4c1becad95cea805c9c6d83ded2550",
+          "source_commit": "c8505a959f2e27afd1b3887aeaeed2207eb318b3"
+        },
+        "markers": {
+          "GDN_FRONT_DPP gpu=": 8,
+          "STRATA_Q4_GU_SLICE=1 layer=": 24,
+          "expert": 6,
+          "early": 25
+        },
+        "pass_all": true,
+        "suite_ttcr_s": 66.75900600594468,
+        "tasks": {
+          "stream-usage": {
+            "status": "success",
+            "ttcr_s": 12.431205717963167,
+            "engine_generated": 932,
+            "decode_ms": 4444.599999999999,
+            "prefill_ms": 3640.9,
+            "fresh_tokens": 1994,
+            "reused_tokens": 4976,
+            "draft_accepted": 750,
+            "draft_offered": 917
+          },
+          "admission": {
+            "status": "success",
+            "ttcr_s": 17.302598987007514,
+            "engine_generated": 1610,
+            "decode_ms": 7236.8,
+            "prefill_ms": 3806.2999999999997,
+            "fresh_tokens": 2266,
+            "reused_tokens": 8657,
+            "draft_accepted": 1285,
+            "draft_offered": 1547
+          },
+          "cache-audit": {
+            "status": "success",
+            "ttcr_s": 18.78987777896691,
+            "engine_generated": 1187,
+            "decode_ms": 6403.9,
+            "prefill_ms": 4929.0,
+            "fresh_tokens": 2430,
+            "reused_tokens": 19650,
+            "draft_accepted": 896,
+            "draft_offered": 1204
+          },
+          "retry-debug": {
+            "status": "success",
+            "ttcr_s": 18.235323522007093,
+            "engine_generated": 1628,
+            "decode_ms": 7413.099999999999,
+            "prefill_ms": 3601.7999999999997,
+            "fresh_tokens": 2258,
+            "reused_tokens": 12889,
+            "draft_accepted": 1302,
+            "draft_offered": 1591
+          }
+        }
+      },
+      "b0": {
+        "sha256": "163b82be105dd5c55870a81271a404ebc910adc7cc070e4ba779531e6787470c",
+        "identity": {
+          "config_sha256": "208f735668eba1828559c69980c83b4714a24d70d2134eaf7bcbc20c392fe3e6",
+          "elf_sha256": "5a099b224a556e388c4a7bab6b947547392b6518b70244991290c312cbfe6465",
+          "source_commit": "580762ca8cd46e09fb1b1d00a5f28e40e88cd90c"
+        },
+        "markers": {
+          "GDN_FRONT_DPP gpu=": 8,
+          "STRATA_Q4_GU_SLICE=1 layer=": 24,
+          "expert": 6,
+          "early": 25
+        },
+        "pass_all": true,
+        "suite_ttcr_s": 64.62520365091041,
+        "tasks": {
+          "stream-usage": {
+            "status": "success",
+            "ttcr_s": 11.874183345003985,
+            "engine_generated": 932,
+            "decode_ms": 4363.0,
+            "prefill_ms": 3557.0,
+            "fresh_tokens": 1994,
+            "reused_tokens": 4976,
+            "draft_accepted": 750,
+            "draft_offered": 915
+          },
+          "admission": {
+            "status": "success",
+            "ttcr_s": 16.76402701693587,
+            "engine_generated": 1610,
+            "decode_ms": 7094.200000000001,
+            "prefill_ms": 3796.4,
+            "fresh_tokens": 2266,
+            "reused_tokens": 8657,
+            "draft_accepted": 1284,
+            "draft_offered": 1546
+          },
+          "cache-audit": {
+            "status": "success",
+            "ttcr_s": 18.385803382960148,
+            "engine_generated": 1187,
+            "decode_ms": 6286.2,
+            "prefill_ms": 4929.4,
+            "fresh_tokens": 2430,
+            "reused_tokens": 19650,
+            "draft_accepted": 895,
+            "draft_offered": 1205
+          },
+          "retry-debug": {
+            "status": "success",
+            "ttcr_s": 17.601189906010404,
+            "engine_generated": 1628,
+            "decode_ms": 7236.8,
+            "prefill_ms": 3594.7999999999997,
+            "fresh_tokens": 2258,
+            "reused_tokens": 12889,
+            "draft_accepted": 1303,
+            "draft_offered": 1584
+          }
+        }
+      },
+      "b1": {
+        "sha256": "581e808e5a676a20daf248305eb88c1960af6772aa8f56bc9e736d40d538e342",
+        "identity": {
+          "config_sha256": "208f735668eba1828559c69980c83b4714a24d70d2134eaf7bcbc20c392fe3e6",
+          "elf_sha256": "5a099b224a556e388c4a7bab6b947547392b6518b70244991290c312cbfe6465",
+          "source_commit": "580762ca8cd46e09fb1b1d00a5f28e40e88cd90c"
+        },
+        "markers": {
+          "GDN_FRONT_DPP gpu=": 8,
+          "STRATA_Q4_GU_SLICE=1 layer=": 24,
+          "expert": 6,
+          "early": 25
+        },
+        "pass_all": true,
+        "suite_ttcr_s": 65.47223818919156,
+        "tasks": {
+          "stream-usage": {
+            "status": "success",
+            "ttcr_s": 11.92839476710651,
+            "engine_generated": 932,
+            "decode_ms": 4394.1,
+            "prefill_ms": 3567.5,
+            "fresh_tokens": 1994,
+            "reused_tokens": 4976,
+            "draft_accepted": 750,
+            "draft_offered": 917
+          },
+          "admission": {
+            "status": "success",
+            "ttcr_s": 17.007733635022305,
+            "engine_generated": 1610,
+            "decode_ms": 7087.299999999999,
+            "prefill_ms": 3811.4,
+            "fresh_tokens": 2266,
+            "reused_tokens": 8657,
+            "draft_accepted": 1285,
+            "draft_offered": 1547
+          },
+          "cache-audit": {
+            "status": "success",
+            "ttcr_s": 18.6982085990021,
+            "engine_generated": 1187,
+            "decode_ms": 6268.3,
+            "prefill_ms": 4935.4,
+            "fresh_tokens": 2430,
+            "reused_tokens": 19650,
+            "draft_accepted": 896,
+            "draft_offered": 1204
+          },
+          "retry-debug": {
+            "status": "success",
+            "ttcr_s": 17.83790118806064,
+            "engine_generated": 1628,
+            "decode_ms": 7255.5,
+            "prefill_ms": 3591.8,
+            "fresh_tokens": 2258,
+            "reused_tokens": 12889,
+            "draft_accepted": 1302,
+            "draft_offered": 1591
+          }
+        }
+      },
+      "a1": {
+        "sha256": "2d331f294a76a95a4b2d1476b92e364574dc84716b28f2d30d46e85fedd31ac1",
+        "identity": {
+          "config_sha256": "d4ff69c4deee9bbf4fba1dd935e86fcbe32155e94dbf7902a667328739c9ffe5",
+          "elf_sha256": "95f8cd8d715237cb7814984dbea6c56dda4c1becad95cea805c9c6d83ded2550",
+          "source_commit": "c8505a959f2e27afd1b3887aeaeed2207eb318b3"
+        },
+        "markers": {
+          "GDN_FRONT_DPP gpu=": 8,
+          "STRATA_Q4_GU_SLICE=1 layer=": 24,
+          "expert": 6,
+          "early": 25
+        },
+        "pass_all": true,
+        "suite_ttcr_s": 66.01825396309141,
+        "tasks": {
+          "stream-usage": {
+            "status": "success",
+            "ttcr_s": 11.856338651035912,
+            "engine_generated": 932,
+            "decode_ms": 4456.9,
+            "prefill_ms": 3566.5,
+            "fresh_tokens": 1994,
+            "reused_tokens": 4976,
+            "draft_accepted": 750,
+            "draft_offered": 917
+          },
+          "admission": {
+            "status": "success",
+            "ttcr_s": 17.19297140999697,
+            "engine_generated": 1610,
+            "decode_ms": 7236.7,
+            "prefill_ms": 3802.0,
+            "fresh_tokens": 2266,
+            "reused_tokens": 8657,
+            "draft_accepted": 1285,
+            "draft_offered": 1545
+          },
+          "cache-audit": {
+            "status": "success",
+            "ttcr_s": 18.78194886003621,
+            "engine_generated": 1187,
+            "decode_ms": 6398.8,
+            "prefill_ms": 4934.2,
+            "fresh_tokens": 2430,
+            "reused_tokens": 19650,
+            "draft_accepted": 896,
+            "draft_offered": 1206
+          },
+          "retry-debug": {
+            "status": "success",
+            "ttcr_s": 18.186995042022318,
+            "engine_generated": 1628,
+            "decode_ms": 7392.0,
+            "prefill_ms": 3608.4,
+            "fresh_tokens": 2258,
+            "reused_tokens": 12889,
+            "draft_accepted": 1303,
+            "draft_offered": 1586
+          }
+        }
+      }
+    },
+    "pairs": [
+      {
+        "equal_trajectory": 4,
+        "equal_artifact": 4
+      },
+      {
+        "equal_trajectory": 4,
+        "equal_artifact": 4
+      }
+    ],
+    "solved_only": {
+      "a": {
+        "successes": 8,
+        "generated": 10714,
+        "decode_ms": 50982.799999999996,
+        "ttcr_s": 132.7772599690361,
+        "prefill_ms": 31889.1,
+        "tps": 210.14930525589023
+      },
+      "b": {
+        "successes": 8,
+        "generated": 10714,
+        "decode_ms": 49985.4,
+        "ttcr_s": 130.09744184010196,
+        "prefill_ms": 31783.7,
+        "tps": 214.34258803570643
+      }
+    }
+  },
+  "wide": {
+    "runs": {
+      "b0": {
+        "sha256": "9d1df046161c4d8f9b54f2ab933741f219ed23003ee70975536c55ad873917b4",
+        "identity": {
+          "config_sha256": "208f735668eba1828559c69980c83b4714a24d70d2134eaf7bcbc20c392fe3e6",
+          "elf_sha256": "5a099b224a556e388c4a7bab6b947547392b6518b70244991290c312cbfe6465",
+          "source_commit": "580762ca8cd46e09fb1b1d00a5f28e40e88cd90c"
+        },
+        "markers": {
+          "GDN_FRONT_DPP gpu=": 8,
+          "STRATA_Q4_GU_SLICE=1 layer=": 24,
+          "expert": 6,
+          "early": 28
+        },
+        "pass_all": false,
+        "suite_ttcr_s": null,
+        "tasks": {
+          "prefix-arena": {
+            "status": "success",
+            "ttcr_s": 107.36128605401609,
+            "engine_generated": 14254,
+            "decode_ms": 87457.2,
+            "prefill_ms": 12200.8,
+            "fresh_tokens": 10630,
+            "reused_tokens": 63041,
+            "draft_accepted": 9540,
+            "draft_offered": 14996
+          },
+          "spec-journal": {
+            "status": "failure",
+            "ttcr_s": null,
+            "engine_generated": 8298,
+            "decode_ms": 50537.100000000006,
+            "prefill_ms": 7294.299999999999,
+            "fresh_tokens": 4376,
+            "reused_tokens": 4774,
+            "draft_accepted": 5560,
+            "draft_offered": 8782
+          },
+          "batch-plan": {
+            "status": "failure",
+            "ttcr_s": null,
+            "engine_generated": 8457,
+            "decode_ms": 53280.8,
+            "prefill_ms": 9181.6,
+            "fresh_tokens": 8541,
+            "reused_tokens": 22217,
+            "draft_accepted": 5517,
+            "draft_offered": 9023
+          },
+          "trace-rollup": {
+            "status": "success",
+            "ttcr_s": 91.6981150089996,
+            "engine_generated": 13827,
+            "decode_ms": 73384.5,
+            "prefill_ms": 8988.6,
+            "fresh_tokens": 11503,
+            "reused_tokens": 86749,
+            "draft_accepted": 10135,
+            "draft_offered": 14342
+          }
+        }
+      },
+      "a0": {
+        "sha256": "c827620477f935e71cc4bb41ce38d70f0282ab92e40852e5cf8333e26153696b",
+        "identity": {
+          "config_sha256": "d4ff69c4deee9bbf4fba1dd935e86fcbe32155e94dbf7902a667328739c9ffe5",
+          "elf_sha256": "95f8cd8d715237cb7814984dbea6c56dda4c1becad95cea805c9c6d83ded2550",
+          "source_commit": "c8505a959f2e27afd1b3887aeaeed2207eb318b3"
+        },
+        "markers": {
+          "GDN_FRONT_DPP gpu=": 8,
+          "STRATA_Q4_GU_SLICE=1 layer=": 24,
+          "expert": 6,
+          "early": 28
+        },
+        "pass_all": false,
+        "suite_ttcr_s": null,
+        "tasks": {
+          "prefix-arena": {
+            "status": "success",
+            "ttcr_s": 109.54185004509054,
+            "engine_generated": 14254,
+            "decode_ms": 89551.3,
+            "prefill_ms": 12337.300000000001,
+            "fresh_tokens": 10630,
+            "reused_tokens": 63041,
+            "draft_accepted": 9546,
+            "draft_offered": 15016
+          },
+          "spec-journal": {
+            "status": "failure",
+            "ttcr_s": null,
+            "engine_generated": 8298,
+            "decode_ms": 51600.3,
+            "prefill_ms": 7391.9,
+            "fresh_tokens": 4376,
+            "reused_tokens": 4774,
+            "draft_accepted": 5564,
+            "draft_offered": 8816
+          },
+          "batch-plan": {
+            "status": "failure",
+            "ttcr_s": null,
+            "engine_generated": 8457,
+            "decode_ms": 54389.8,
+            "prefill_ms": 9266.1,
+            "fresh_tokens": 8541,
+            "reused_tokens": 22217,
+            "draft_accepted": 5521,
+            "draft_offered": 9065
+          },
+          "trace-rollup": {
+            "status": "success",
+            "ttcr_s": 93.45192530204076,
+            "engine_generated": 13783,
+            "decode_ms": 75093.0,
+            "prefill_ms": 9021.1,
+            "fresh_tokens": 11503,
+            "reused_tokens": 86749,
+            "draft_accepted": 10097,
+            "draft_offered": 14342
+          }
+        }
+      }
+    },
+    "pairs": [
+      {
+        "equal_trajectory": 3,
+        "equal_artifact": 4
+      }
+    ],
+    "solved_only": {
+      "a": {
+        "successes": 2,
+        "generated": 28037,
+        "decode_ms": 164644.3,
+        "ttcr_s": 202.9937753471313,
+        "prefill_ms": 21358.4,
+        "tps": 170.2883124408194
+      },
+      "b": {
+        "successes": 2,
+        "generated": 28081,
+        "decode_ms": 160841.7,
+        "ttcr_s": 199.05940106301568,
+        "prefill_ms": 21189.4,
+        "tps": 174.58780900724128
+      }
+    }
+  }
+}

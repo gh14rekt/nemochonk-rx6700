@@ -1,0 +1,249 @@
+{
+  "pins": {
+    "pp-screen-r1/svc13-b0/run/private/replay.json": "c68ef9d7d41ff19631fcd5effed1f3f118d158addb366258ffe8522afabee742",
+    "pp-screen-r1/svc13-replay/run/run.json": "5a05740e1a6af3b5a4e7b53d940d88380f24e41dad066b9c1b913832f143698a",
+    "pp-screen-r1/svc13-b0/run/run.json": "05f5edf0e2ff02eea860c264c903213f8b1a9c05224396049ff7b788af4c052f",
+    "swift13-svc/qual/test13/state-output/summary.private.json": "7f4e7505b03efde9cff522e572744bdbeb6d82ef42cfa51245fc2e7ad164451b",
+    "swift13-svc/qual/test13/capacity-output/summary.private.json": "a1ad85352e4ac7f714d870be5dc5b858eedc051d89c60919d0763175c7b62cc3",
+    "swift13-fixed/fixed01/service-delta.json": "ff7d36a9d319b5dbaef8cf256b499c19dd84860b7bfdca52e3d764ac25bcccc6"
+  },
+  "identity": {
+    "config_sha256": "087d70c1d9307ae6c45347e4afe9517941c448d91244d7f72e70df68866f8d00",
+    "elf_sha256": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+    "source_commit": "3b6e6d8020f75bd02978dfdd31cf99462c02c29d"
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "bec27786f87e66331749c7986e2e6f1f2adb1fd4aef13d70a0769be79f73904d",
+    "committed_result_finish_usage_prefix_generated_exact": 25,
+    "all_counters_exact": 18,
+    "varying_fields": {
+      "draft_offered": 7,
+      "draft_accepted": 3
+    }
+  },
+  "state": {
+    "status": "WARM_OWN_TARGET_STATE_AND_ROLLBACK_PASS",
+    "requests": {
+      "t1": 13,
+      "dflash": 13,
+      "fresh-replay": 13,
+      "forced-reject": 2
+    },
+    "full_GDN_comparisons": {
+      "t1": 2,
+      "dflash": 13,
+      "fresh-replay": 24,
+      "forced-reject": 2
+    },
+    "forced_rejections": {
+      "cold_rejected_windows": 42,
+      "drafter_ask_arithmetic_tested": false,
+      "payload_sha256": "46beeb2ea63de84b07ab9746da237251bc4167b48f498a68fbca858cd9d65376",
+      "warm_rejected_windows": 1
+    }
+  },
+  "capacity": {
+    "status": "WARM_FILLED_CAPACITY_OWN_REPLAY_PASS",
+    "arms": [
+      {
+        "arm": "first",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144022.3,
+            "tg_ms": 462.5
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.7,
+            "tg_ms": 327.7
+          }
+        ]
+      },
+      {
+        "arm": "fresh-replay",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144198.7,
+            "tg_ms": 456.2
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.8,
+            "tg_ms": 327.9
+          }
+        ]
+      }
+    ]
+  },
+  "observer": {
+    "scope": "Historical R12 swift02 vs svc13 on its exact clean schedule. 1235 warm tokens. Marked sums include observer overhead; subsets overlap, not wall time. Bounds are clock bounds, not confidence intervals.",
+    "source": "0d228397b3fdea66848ff5344ba02c2ef5921c20",
+    "arms": {
+      "0-clean": {
+        "delta": {
+          "T2_verify_commit_ms": -0.2415263157894767,
+          "T4_verify_commit_ms": -0.09762983425414262,
+          "T6_verify_commit_ms": -0.35374074074074,
+          "T8_verify_commit_ms": -0.17300000000000182,
+          "tps": 1.1791619758523666
+        },
+        "r12": {
+          "T2_verify_commit_ms": 14.200000000000001,
+          "T4_verify_commit_ms": 16.860259668508288,
+          "T6_verify_commit_ms": 21.92725925925926,
+          "T8_verify_commit_ms": 24.123,
+          "tps": 171.98161815903077
+        },
+        "svc13": {
+          "T2_verify_commit_ms": 13.958473684210524,
+          "T4_verify_commit_ms": 16.762629834254145,
+          "T6_verify_commit_ms": 21.57351851851852,
+          "T8_verify_commit_ms": 23.95,
+          "tps": 173.16078013488314
+        }
+      },
+      "1-phase": {
+        "delta": {
+          "T2_verify_commit_ms": -0.39694736842105627,
+          "T4_verify_commit_ms": -0.08779005524862526,
+          "T6_verify_commit_ms": -3.897962962962964,
+          "T8_verify_commit_ms": -0.14299999999999713,
+          "tps": 3.031419961188817
+        },
+        "r12": {
+          "T2_verify_commit_ms": 17.066368421052633,
+          "T4_verify_commit_ms": 19.23104972375691,
+          "T6_verify_commit_ms": 30.098592592592595,
+          "T8_verify_commit_ms": 27.820999999999998,
+          "tps": 149.85863537634538
+        },
+        "svc13": {
+          "T2_verify_commit_ms": 16.669421052631577,
+          "T4_verify_commit_ms": 19.143259668508286,
+          "T6_verify_commit_ms": 26.20062962962963,
+          "T8_verify_commit_ms": 27.678,
+          "tps": 152.8900553375342
+        }
+      },
+      "2-clean": {
+        "delta": {
+          "T2_verify_commit_ms": -0.6487368421052633,
+          "T4_verify_commit_ms": -0.1458066298342544,
+          "T6_verify_commit_ms": 0.0832962962962931,
+          "T8_verify_commit_ms": -0.29799999999999827,
+          "tps": 1.8057052609882476
+        },
+        "r12": {
+          "T2_verify_commit_ms": 14.79478947368421,
+          "T4_verify_commit_ms": 16.886922651933702,
+          "T6_verify_commit_ms": 22.107481481481482,
+          "T8_verify_commit_ms": 24.232,
+          "tps": 170.73575358752456
+        },
+        "svc13": {
+          "T2_verify_commit_ms": 14.146052631578947,
+          "T4_verify_commit_ms": 16.741116022099447,
+          "T6_verify_commit_ms": 22.190777777777775,
+          "T8_verify_commit_ms": 23.934,
+          "tps": 172.5414588485128
+        }
+      }
+    },
+    "config": "087d70c1d9307ae6c45347e4afe9517941c448d91244d7f72e70df68866f8d00",
+    "elf": "125d813229294a83211a4b751579a68d91744d8311e547e0a5a1570956e0a8b1",
+    "observer_ref": "4a5303ee",
+    "T4_sum_ms": {
+      "combine": [
+        0.7127,
+        0.7089
+      ],
+      "gdn_recurrence_subset": [
+        1.4156,
+        1.4053
+      ],
+      "hc_attn": [
+        3.5778,
+        3.5251
+      ],
+      "hc_ffn": [
+        3.5151,
+        3.485
+      ],
+      "mixer_including_state": [
+        10.4942,
+        10.4686
+      ],
+      "qsa_attention_subset": [
+        1.0306,
+        1.0258
+      ],
+      "routed_down": [
+        2.6113,
+        2.588
+      ],
+      "routed_gu": [
+        4.5939,
+        4.5957
+      ],
+      "router_and_resident_plan": [
+        1.965,
+        1.9137
+      ],
+      "shared_join": [
+        0.4849,
+        0.4829
+      ]
+    },
+    "T4_owner_group_ms": [
+      [
+        0,
+        3.829
+      ],
+      [
+        0,
+        3.8168
+      ],
+      [
+        1,
+        3.829
+      ],
+      [
+        1,
+        3.8235
+      ],
+      [
+        2,
+        3.6582
+      ],
+      [
+        2,
+        3.699
+      ],
+      [
+        3,
+        3.9457
+      ],
+      [
+        3,
+        3.9249
+      ]
+    ]
+  }
+}

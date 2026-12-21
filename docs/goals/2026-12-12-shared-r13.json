@@ -1,0 +1,78 @@
+{
+  "scope": "amude 4x Vega20, matched e12 inputs, 1556 warm generated. Same ELF, forced segmented scheduling. Combined Q8 reuse + short fork vs both off. No single-switch or live task claim.",
+  "arms": {
+    "screen01/00-check-both/matched.private.json": {
+      "source_commit": "b9016a8591ada3e61ecf5fb21e56b15e5e4e4d93",
+      "elf_sha256": "e54d7350bea2b3c9747c417a4acfb74585eaca77c779b58cc486a106a5df8e1c",
+      "base_config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+      "segment_scheduling": 2,
+      "config_overrides": {
+        "STRATA_SH_CHECK": "1",
+        "STRATA_SH_REUSE": "1",
+        "STRATA_SH_SHORT": "1"
+      },
+      "diagnostic": true,
+      "sha256": "6f5178d05b9793e43ffe4918e5ffa703aa0e66a5c85d50866f83a2794dd0bf1e",
+      "ids_and_prefix_exact": true,
+      "bit_comparisons": 174880
+    },
+    "screen01/01-off/matched.private.json": {
+      "source_commit": "b9016a8591ada3e61ecf5fb21e56b15e5e4e4d93",
+      "elf_sha256": "e54d7350bea2b3c9747c417a4acfb74585eaca77c779b58cc486a106a5df8e1c",
+      "base_config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+      "segment_scheduling": 2,
+      "config_overrides": {},
+      "diagnostic": false,
+      "sha256": "8155450c557b2a39a003a32ba91c4aaabb05c44a6f7bd41384b4733792b40ed0",
+      "ids_and_prefix_exact": true,
+      "bit_comparisons": 0,
+      "tg_tps": 165.28925619834712,
+      "T4_verify_commit_ms": 16.835674242424243
+    },
+    "screen01/02-both/matched.private.json": {
+      "source_commit": "b9016a8591ada3e61ecf5fb21e56b15e5e4e4d93",
+      "elf_sha256": "e54d7350bea2b3c9747c417a4acfb74585eaca77c779b58cc486a106a5df8e1c",
+      "base_config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+      "segment_scheduling": 2,
+      "config_overrides": {
+        "STRATA_SH_REUSE": "1",
+        "STRATA_SH_SHORT": "1"
+      },
+      "diagnostic": false,
+      "sha256": "cc750a9480b3c1970a68aa96738cfc1874b873dc9121a8340e14e17aa1ac4858",
+      "ids_and_prefix_exact": true,
+      "bit_comparisons": 0,
+      "tg_tps": 165.07707486818236,
+      "T4_verify_commit_ms": 17.026666666666667
+    },
+    "screen01/03-both/matched.private.json": {
+      "source_commit": "b9016a8591ada3e61ecf5fb21e56b15e5e4e4d93",
+      "elf_sha256": "e54d7350bea2b3c9747c417a4acfb74585eaca77c779b58cc486a106a5df8e1c",
+      "base_config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+      "segment_scheduling": 2,
+      "config_overrides": {
+        "STRATA_SH_REUSE": "1",
+        "STRATA_SH_SHORT": "1"
+      },
+      "diagnostic": false,
+      "sha256": "adee74d2a6921a30d65913b7599e509eb78a1fbc7f64d57ad278036ac3441c84",
+      "ids_and_prefix_exact": true,
+      "bit_comparisons": 0,
+      "tg_tps": 164.90562438398845,
+      "T4_verify_commit_ms": 17.03482824427481
+    },
+    "screen01/04-off/matched.private.json": {
+      "source_commit": "b9016a8591ada3e61ecf5fb21e56b15e5e4e4d93",
+      "elf_sha256": "e54d7350bea2b3c9747c417a4acfb74585eaca77c779b58cc486a106a5df8e1c",
+      "base_config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+      "segment_scheduling": 2,
+      "config_overrides": {},
+      "diagnostic": false,
+      "sha256": "7fedcebf1fe129eec3ffa44ec612ca5d74fb7d5c0311d828e6701723b192c155",
+      "ids_and_prefix_exact": true,
+      "bit_comparisons": 0,
+      "tg_tps": 166.1967017004187,
+      "T4_verify_commit_ms": 16.821223938223937
+    }
+  }
+}

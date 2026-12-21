@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "pack_dense_size": 1485688320,
+  "pack_dense_sha256": "e94cbe635ae91750155e5b8aa8573a71b744f07384237e24831fbd5303350253",
+  "pack_index_sha256": "f5cdf71dc369cbf128a4babca32e6a9342365d75e2afbc944c91a6c90acfa651",
+  "inventory_sha256": "4f5f872d5a39a82d9340581f3a8a6c78ab9bb0fbbd40c72a506ef441200128ae",
+  "conversion_receipt_sha256": "61a09cac8a42357194a357905db2fd1884ec1ba9e46f8c52b125791c83e3d0c6",
+  "total_fixture_bytes": 15728640,
+  "total_original_gguf_range_bytes": 26214400,
+  "tensors": [
+    {
+      "tag": "router_l0",
+      "tensor": "blk.0.ffn_gate_inp.weight",
+      "file": "router_l0.bin",
+      "shape": [
+        2560,
+        512
+      ],
+      "dtype": "BF16",
+      "pack_src_offset": 13148160,
+      "pack_bytes": 2621440,
+      "pack_gpu_offset_not_used": 13148160,
+      "gguf_file": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+      "gguf_offset": 902414208,
+      "gguf_bytes": 5242880,
+      "gguf_type": "F32",
+      "gguf_size": 49742117248,
+      "gguf_header_bytes": 75648,
+      "gguf_header_sha256": "1bc43df16d7518971556175062d8d07f5da3553272053f8eb9ff5946cfe7f7cc",
+      "source_payload_sha256": "c367d894cf8ce1f3681d71f4b6fbb4c419cbae8c41fb2593232b40bd49bd7455",
+      "pack_conversion": {
+        "name": "blk.0.ffn_gate_inp.weight",
+        "shard": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+        "src_type": "F32",
+        "dst_type": "BF16",
+        "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+        "exact": true,
+        "max_abs_err": 0.0,
+        "source_sha256": "c367d894cf8ce1f3681d71f4b6fbb4c419cbae8c41fb2593232b40bd49bd7455"
+      },
+      "fixture_sha256": "966e4d1ca7c18994a9311e82f0074584fe09e65e81eb8ddefe0a4dceebfc6ac6"
+    },
+    {
+      "tag": "router_l16",
+      "tensor": "blk.16.ffn_gate_inp.weight",
+      "file": "router_l16.bin",
+      "shape": [
+        2560,
+        512
+      ],
+      "dtype": "BF16",
+      "pack_src_offset": 512924160,
+      "pack_bytes": 2621440,
+      "pack_gpu_offset_not_used": 512842240,
+      "gguf_file": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+      "gguf_offset": 2136495488,
+      "gguf_bytes": 5242880,
+      "gguf_type": "F32",
+      "gguf_size": 49742117248,
+      "gguf_header_bytes": 75648,
+      "gguf_header_sha256": "1bc43df16d7518971556175062d8d07f5da3553272053f8eb9ff5946cfe7f7cc",
+      "source_payload_sha256": "c2fbf232fa97ea0cf23ed42c086bcccbb7a93c353ecc5c18fdcd041aa52b0717",
+      "pack_conversion": {
+        "name": "blk.16.ffn_gate_inp.weight",
+        "shard": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+        "src_type": "F32",
+        "dst_type": "BF16",
+        "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+        "exact": true,
+        "max_abs_err": 0.0,
+        "source_sha256": "c2fbf232fa97ea0cf23ed42c086bcccbb7a93c353ecc5c18fdcd041aa52b0717"
+      },
+      "fixture_sha256": "b575959cd3ca396faaf51885ae2e51f78b73222befc8bb7c579057bfa03d9e03"
+    },
+    {
+      "tag": "router_l31",
+      "tensor": "blk.31.ffn_gate_inp.weight",
+      "file": "router_l31.bin",
+      "shape": [
+        2560,
+        512
+      ],
+      "dtype": "BF16",
+      "pack_src_offset": 966941696,
+      "pack_bytes": 2621440,
+      "pack_gpu_offset_not_used": 966859776,
+      "gguf_file": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+      "gguf_offset": 3262820224,
+      "gguf_bytes": 5242880,
+      "gguf_type": "F32",
+      "gguf_size": 49742117248,
+      "gguf_header_bytes": 75648,
+      "gguf_header_sha256": "1bc43df16d7518971556175062d8d07f5da3553272053f8eb9ff5946cfe7f7cc",
+      "source_payload_sha256": "6f2c6ef01102b0d1b454303d764763fff9d7a4059e715270b50665e65bae8693",
+      "pack_conversion": {
+        "name": "blk.31.ffn_gate_inp.weight",
+        "shard": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+        "src_type": "F32",
+        "dst_type": "BF16",
+        "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+        "exact": true,
+        "max_abs_err": 0.0,
+        "source_sha256": "6f2c6ef01102b0d1b454303d764763fff9d7a4059e715270b50665e65bae8693"
+      },
+      "fixture_sha256": "50da9380f9347a900b790976a4fbad72d3a70f7fb0537445eaaa44e397bfff47"
+    },
+    {
+      "tag": "router_l39",
+      "tensor": "blk.39.ffn_gate_inp.weight",
+      "file": "router_l39.bin",
+      "shape": [
+        2560,
+        512
+      ],
+      "dtype": "BF16",
+      "pack_src_offset": 1210132736,
+      "pack_bytes": 2621440,
+      "pack_gpu_offset_not_used": 1210050816,
+      "gguf_file": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+      "gguf_offset": 3856833664,
+      "gguf_bytes": 5242880,
+      "gguf_type": "F32",
+      "gguf_size": 49742117248,
+      "gguf_header_bytes": 75648,
+      "gguf_header_sha256": "1bc43df16d7518971556175062d8d07f5da3553272053f8eb9ff5946cfe7f7cc",
+      "source_payload_sha256": "389bd10f8b685d8673478fe95648d62391498aedd68e197d71e454087fa82e64",
+      "pack_conversion": {
+        "name": "blk.39.ffn_gate_inp.weight",
+        "shard": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+        "src_type": "F32",
+        "dst_type": "BF16",
+        "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+        "exact": true,
+        "max_abs_err": 0.0,
+        "source_sha256": "389bd10f8b685d8673478fe95648d62391498aedd68e197d71e454087fa82e64"
+      },
+      "fixture_sha256": "bd80a966af8a1a315186854a0f10e165a9d39e96a14261648b3bfeb59186552e"
+    },
+    {
+      "tag": "indexer_q_l3",
+      "tensor": "blk.3.indexer.q_proj.weight",
+      "file": "indexer_q_l3.bin",
+      "shape": [
+        2560,
+        512
+      ],
+      "dtype": "BF16",
+      "pack_src_offset": 145516160,
+      "pack_bytes": 2621440,
+      "pack_gpu_offset_not_used": 145434240,
+      "gguf_file": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+      "gguf_offset": 1206706688,
+      "gguf_bytes": 2621440,
+      "gguf_type": "BF16",
+      "gguf_size": 49742117248,
+      "gguf_header_bytes": 75648,
+      "gguf_header_sha256": "1bc43df16d7518971556175062d8d07f5da3553272053f8eb9ff5946cfe7f7cc",
+      "source_payload_sha256": "e7b6c1a8155fc909393eb9eae0564fb38e4350a5c5a739ca26f259aaa40b7d57",
+      "pack_conversion": null,
+      "fixture_sha256": "e7b6c1a8155fc909393eb9eae0564fb38e4350a5c5a739ca26f259aaa40b7d57"
+    },
+    {
+      "tag": "indexer_q_l31",
+      "tensor": "blk.31.indexer.q_proj.weight",
+      "file": "indexer_q_l31.bin",
+      "shape": [
+        2560,
+        512
+      ],
+      "dtype": "BF16",
+      "pack_src_offset": 996684800,
+      "pack_bytes": 2621440,
+      "pack_gpu_offset_not_used": 996602880,
+      "gguf_file": "Qwen3.8-Flash-Next-UD-Q3_K_XL-00002-of-00004.gguf",
+      "gguf_offset": 3285753728,
+      "gguf_bytes": 2621440,
+      "gguf_type": "BF16",
+      "gguf_size": 49742117248,
+      "gguf_header_bytes": 75648,
+      "gguf_header_sha256": "1bc43df16d7518971556175062d8d07f5da3553272053f8eb9ff5946cfe7f7cc",
+      "source_payload_sha256": "b4e1654184b029969223785f49405a5fe304a89b3747f4069e666f2800066574",
+      "pack_conversion": null,
+      "fixture_sha256": "b4e1654184b029969223785f49405a5fe304a89b3747f4069e666f2800066574"
+    }
+  ]
+}

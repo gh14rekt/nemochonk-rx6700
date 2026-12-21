@@ -1,0 +1,515 @@
+{
+  "scope": "amude Vega20 x4. Swift R13 adaptive native, one seed + 3 warm (1235 generated, 2761 fresh, 4126 reused) parity. Not live or matched windows. No instrumentation in timed runs. No qualification/deployment.",
+  "base": "HIP 7.14 segmented 2",
+  "candidate": "10.2.0a20261022 TheRock gfx906",
+  "config_sha256": "087d70c1d9307ae6c45347e4afe9517941c448d91244d7f72e70df68866f8d00",
+  "source": "663bea76",
+  "core": {
+    "base": {
+      "libhipblas.so.3.5": "b1c01171fa9cd242d4d534f01bb35c66b0f5376fb909a6f91fe739373b2df2d1",
+      "libamdhip64.so.7.14.60850-0000000": "fd42fcb591d673976640e676f52bc843ce560a6b7424285fcb85b9f9cd277419",
+      "librocsolver.so.0.10": "9377588bbb9bd915d02dff6b4a911e482d58b20196820fa3708fdeb43a59c8a5",
+      "librocblas.so.5.5": "c1ac5fd65e01a5917722adfad30ecdae94068b3af5bd6cd75af55c6e3fc599ad",
+      "librocm_kpack.so.0.1.0": "81e82e8bcbc54c94d47f7f8cb93a69b133903d2644fd055ca47244aaa87b5f55",
+      "librocprofiler-register.so.0.6.0": "5f1b882a8eeefebdb96b59e0c30dd76aae28990cabc4db72ec14912da1c47e3d",
+      "libamd_comgr.so.3.3.0": "aaaecded5d5440c212552aeb5a6802178fe39227e5ffac18aa19b2b68ce86f51",
+      "libhsa-runtime64.so.1.21.0": "80c5673e1b00d29b21588916b216b9ca2e0fb45bb251d1b42d82aba426963b83",
+      "libroctx64.so.4.1.0": "851aede1979af3e76db0e21953a19f56bc68603ac3bcd511eb1d9718264ca4ff",
+      "libhipblaslt.so.1.4": "e30d200d7a3785d39763f6923da6ec65b279fccbb49cc13ace053695d9ce34e8",
+      "librocroller.so.1.0.0": "a3fe2b5dde86a6367c6594df2ef7b31d361a72890a75f4d63a72efb513c720c8"
+    },
+    "new": {
+      "libhipblas.so.3.8": "e826695bb17470b36470999fea4d6659ae4ba16fbee14dc7d0001963e5e5a4cf",
+      "libamdhip64.so.7.17.26422-0000000": "ad9b1f86ee9d67b9d45989ac7e20190985c4dc4bcc1d3fffe7970a19db08ba2a",
+      "librocsolver.so.0.13": "53338deeac48efcd84581170bb9343361d842ca7c39c3b4ee86ba8dac0ef0625",
+      "librocblas.so.5.8": "833c3821a565873b95d2e536d114a27caf99596b5127995624ec4418e1f7d531",
+      "librocm_kpack.so.0.1.0": "57329b9a1019c3633b4d67122f7cf574d3715f18f27eaff461b35f1883ecab9e",
+      "librocprofiler-register.so.0.6.0": "80e03cc0883ef652d1e87c4a72f3b514d7d6c761ff9371fa76c2ca1e4b6a5534",
+      "libamd_comgr.so.3.5.0": "95b848778657574f4713b81c596870114b1f0da733a447fdf1dc7009eb16f4cc",
+      "libhsa-runtime64.so.1.21.0": "5f697e96760064f3a5ccf8fe2a822c91fe6ea97d90781af879e791e14d13bd09",
+      "libroctx64.so.4.1.0": "3fe4646cf07b1828e7c5f82b0bfcaed3dd046ea5030d71693d986eaa2fe404f0",
+      "libhipblaslt.so.1.5": "964d3c36f18c8f6840ad36cf3559b464b40e7bd6583e24b84049c76006dd9705",
+      "librocroller.so.1.0.0": "e3895c2cd3962e38b7875df49d8088c85fa17f1b54e3187313795ff03b0f0e80"
+    }
+  },
+  "pins": {
+    "pins.json": "44bee90481a4100110503dd1aa53b59af61ec6b1a241784764c87db9e0e08936",
+    "screen2.py": "65dde3ccb80282cd8ca5df4f3e6be9e1d51d34a809031b79ed248850850eda42",
+    "launch.sh": "524f46652b379db4b9ab22fd55ba777d487e956eacfd201ceb42b54475634252",
+    "build.sh": "75905172e291fef2f1a69f46c7e155621fa353620a91419934de67b6e4debbc6",
+    "source/src/kernels/cuda/native_mmvq.cu": "166451e19226fc05797c78e2d28628913ca37296762cf1280436c04e75f21b6a"
+  },
+  "audit": {
+    "auto": {
+      "log_sha256": "7c909a5868b50ed73f8fdf239f918c4a53d03bd83dea4867040dd432eb7e6b05",
+      "assignment_counts": {
+        "collapse-eligible (max_level=0) -> round-robin (1 segs)": 16,
+        "deep graph (max_level=20>4), skip collapse -> round-robin (31 segs)": 12,
+        "deep graph (max_level=40>4), skip collapse -> round-robin (61 segs)": 8,
+        "deep graph (max_level=80>4), skip collapse -> round-robin (121 segs)": 4,
+        "deep graph (max_level=60>4), skip collapse -> round-robin (91 segs)": 4
+      },
+      "classic": 0,
+      "segmented": 3775
+    },
+    "rr": {
+      "log_sha256": "ac9eca470088d715f668fd71d1c8d6924e4231eb3200b3aa896b19b7cb31a084",
+      "assignment_counts": {
+        "round-robin, no collapse (1 segs)": 16,
+        "round-robin, no collapse (31 segs)": 12,
+        "round-robin, no collapse (61 segs)": 8,
+        "round-robin, no collapse (121 segs)": 4,
+        "round-robin, no collapse (91 segs)": 4
+      },
+      "classic": 0,
+      "segmented": 3775
+    },
+    "dfs": {
+      "log_sha256": "55f04dd7c917588534fcbe29a4e330bd4d25ec856b222e94cd977195b666c04f",
+      "assignment_counts": {
+        "DFS, no collapse (1 segs)": 16,
+        "DFS, no collapse (31 segs)": 12,
+        "DFS, no collapse (61 segs)": 8,
+        "DFS, no collapse (121 segs)": 4,
+        "DFS, no collapse (91 segs)": 4
+      },
+      "classic": 0,
+      "segmented": 3742
+    },
+    "classic": {
+      "log_sha256": "68c67b985f38eb73eabd319ebdd685187b4819309fe7f86b00425b6167f52cdb",
+      "assignment_counts": {},
+      "classic": 3754,
+      "segmented": 0
+    }
+  },
+  "runs": {
+    "p3-cross": [
+      {
+        "arm": "r13:base",
+        "tps": 171.9625,
+        "tg_ms": 7181.8,
+        "pp_ms": 3420.6000000000004,
+        "offered": 1258,
+        "accepted": 912,
+        "widths": [
+          0,
+          33,
+          3,
+          186,
+          4,
+          24,
+          0,
+          75
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.9513,
+          16.8332,
+          22.8173,
+          24.144
+        ],
+        "elf": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+        "receipt_sha": "e71b9c76b91eb0a4a92c4c7898c70757cd625f4a0c518708e96708bf5aa10c88"
+      },
+      {
+        "arm": "r13:dfs",
+        "tps": 165.0937,
+        "tg_ms": 7480.6,
+        "pp_ms": 3341.3,
+        "offered": 1252,
+        "accepted": 909,
+        "widths": [
+          0,
+          41,
+          4,
+          178,
+          4,
+          27,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.9353,
+          17.5444,
+          23.4907,
+          25.198
+        ],
+        "elf": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+        "receipt_sha": "e6f6bb85e94f0d63e7824884521cb25859f3b2b0a5de45a1c005be4a36d8bc48"
+      },
+      {
+        "arm": "new:dfs",
+        "tps": 164.8953,
+        "tg_ms": 7489.599999999999,
+        "pp_ms": 3341.7999999999997,
+        "offered": 1256,
+        "accepted": 909,
+        "widths": [
+          0,
+          39,
+          4,
+          180,
+          4,
+          27,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          15.0597,
+          17.5618,
+          23.3014,
+          25.326
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "8b729f1996cf3063c0d00cdf959a95574974feae0e79aed339eb2a066988a5fa"
+      },
+      {
+        "arm": "new:dfs",
+        "tps": 165.2992,
+        "tg_ms": 7471.3,
+        "pp_ms": 3342.7,
+        "offered": 1254,
+        "accepted": 909,
+        "widths": [
+          0,
+          41,
+          4,
+          177,
+          4,
+          28,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.9011,
+          17.5558,
+          23.0047,
+          25.298
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "62e70727ce90e8bba1fc45ada9884fd053a18fbe1f9792ff35a4b3e8d00ececa"
+      },
+      {
+        "arm": "r13:dfs",
+        "tps": 167.9998,
+        "tg_ms": 7351.200000000001,
+        "pp_ms": 3341.0,
+        "offered": 1258,
+        "accepted": 913,
+        "widths": [
+          0,
+          31,
+          4,
+          187,
+          4,
+          22,
+          0,
+          76
+        ],
+        "verify_commit_emit_T2468_ms": [
+          15.0461,
+          17.4774,
+          23.1293,
+          24.98
+        ],
+        "elf": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+        "receipt_sha": "b97313cc31bd9db5e7d62c340b32ef33cb9eaf3eee576b6edc33f01927f1b924"
+      },
+      {
+        "arm": "r13:base",
+        "tps": 173.2094,
+        "tg_ms": 7130.099999999999,
+        "pp_ms": 3336.6,
+        "offered": 1250,
+        "accepted": 909,
+        "widths": [
+          0,
+          41,
+          4,
+          179,
+          4,
+          26,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.1268,
+          16.7461,
+          21.7874,
+          23.956
+        ],
+        "elf": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+        "receipt_sha": "e92e414d0b568fd6c6955991f4d3eb7015503da549d5b381d08c6d8f97879d07"
+      }
+    ],
+    "p3-adaptive": [
+      {
+        "arm": "base",
+        "tps": 172.7974,
+        "tg_ms": 7147.1,
+        "pp_ms": 3336.1,
+        "offered": 1254,
+        "accepted": 909,
+        "widths": [
+          0,
+          40,
+          4,
+          179,
+          4,
+          27,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.1214,
+          16.7761,
+          21.7609,
+          23.976
+        ],
+        "elf": "f01b2160be103b1ff5cede73880141fa148f8a95c1b8c7b4c07ab0ae3a316c78",
+        "receipt_sha": "0e57297032e452e1480ea22de30aed3316d41eb1e0fc6e360834663bc2075d14"
+      },
+      {
+        "arm": "auto",
+        "tps": 171.0953,
+        "tg_ms": 7218.2,
+        "pp_ms": 3352.9,
+        "offered": 1254,
+        "accepted": 909,
+        "widths": [
+          0,
+          40,
+          4,
+          179,
+          4,
+          27,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.361,
+          16.8468,
+          22.245,
+          24.237
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "bed68afe52a92e3188c1c469167ddd94ab6273b3ba1c735d052d4b5a944c995a"
+      },
+      {
+        "arm": "rr",
+        "tps": 171.3065,
+        "tg_ms": 7209.3,
+        "pp_ms": 3347.4,
+        "offered": 1256,
+        "accepted": 909,
+        "widths": [
+          0,
+          39,
+          4,
+          180,
+          4,
+          27,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.3429,
+          16.8544,
+          22.1291,
+          24.237
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "3b844bb979efb55af31a1dc7ae1cea6e72a3abb44eee6f35443b66aebe5662ef"
+      },
+      {
+        "arm": "dfs",
+        "tps": 166.1755,
+        "tg_ms": 7431.9,
+        "pp_ms": 3349.7,
+        "offered": 1259,
+        "accepted": 912,
+        "widths": [
+          0,
+          32,
+          4,
+          186,
+          4,
+          24,
+          0,
+          75
+        ],
+        "verify_commit_emit_T2468_ms": [
+          15.1393,
+          17.5482,
+          23.1129,
+          25.254
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "7e30905c0cd222384110e16591cf605c4e9a2806f9cb85776e821e49da7e672d"
+      },
+      {
+        "arm": "classic",
+        "tps": 157.4572,
+        "tg_ms": 7843.400000000001,
+        "pp_ms": 3353.3,
+        "offered": 1217,
+        "accepted": 906,
+        "widths": [
+          0,
+          58,
+          0,
+          177,
+          4,
+          16,
+          0,
+          76
+        ],
+        "verify_commit_emit_T2468_ms": [
+          15.263,
+          18.4636,
+          26.4218,
+          27.247
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "1d397e6820d99abb72fcaa583865a0f453f653d8919ac613ca64bdd425dbfa69"
+      },
+      {
+        "arm": "classic",
+        "tps": 156.2263,
+        "tg_ms": 7905.2,
+        "pp_ms": 3359.8999999999996,
+        "offered": 1232,
+        "accepted": 906,
+        "widths": [
+          0,
+          53,
+          1,
+          172,
+          4,
+          31,
+          0,
+          70
+        ],
+        "verify_commit_emit_T2468_ms": [
+          15.4199,
+          18.5083,
+          25.1137,
+          27.285
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "093657071eb0beb21413a5517a20eb605a4c72580715ae93003d32fc9c75f8a5"
+      },
+      {
+        "arm": "dfs",
+        "tps": 165.6695,
+        "tg_ms": 7454.6,
+        "pp_ms": 3345.7,
+        "offered": 1254,
+        "accepted": 909,
+        "widths": [
+          0,
+          40,
+          4,
+          179,
+          4,
+          27,
+          0,
+          74
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.8874,
+          17.5453,
+          22.943,
+          25.241
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "afcab6b545de3c300309c84f437c47a8d358ff19e520f5811be593afdcd8897d"
+      },
+      {
+        "arm": "rr",
+        "tps": 171.7735,
+        "tg_ms": 7189.7,
+        "pp_ms": 3358.5,
+        "offered": 1252,
+        "accepted": 910,
+        "widths": [
+          0,
+          36,
+          3,
+          189,
+          4,
+          19,
+          0,
+          76
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.3159,
+          16.8461,
+          22.7061,
+          24.305
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "97b9c51ce7246c14b0128b3f3759c5b3250f75316d72b6a1a195c46a69198e02"
+      },
+      {
+        "arm": "auto",
+        "tps": 173.0807,
+        "tg_ms": 7135.400000000001,
+        "pp_ms": 3344.0,
+        "offered": 1260,
+        "accepted": 913,
+        "widths": [
+          0,
+          31,
+          4,
+          186,
+          4,
+          23,
+          0,
+          76
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.3429,
+          16.8358,
+          22.1822,
+          24.214
+        ],
+        "elf": "d926b0e3d38cce76dfe087c2f0869eca698beb5ddbde3ab0a02f0c32cf9428f7",
+        "receipt_sha": "a0723928042fb5d3f9cbcae60388965a77c3466893628d5c26e211cdbe007a8e"
+      },
+      {
+        "arm": "base",
+        "tps": 173.765,
+        "tg_ms": 7107.3,
+        "pp_ms": 3326.7,
+        "offered": 1262,
+        "accepted": 913,
+        "widths": [
+          0,
+          30,
+          4,
+          187,
+          4,
+          23,
+          0,
+          76
+        ],
+        "verify_commit_emit_T2468_ms": [
+          14.4335,
+          16.765,
+          22.1308,
+          23.981
+        ],
+        "elf": "f01b2160be103b1ff5cede73880141fa148f8a95c1b8c7b4c07ab0ae3a316c78",
+        "receipt_sha": "c1a8360bfd6ce2dc3b930e086a8cd2dde8d978f2fcd1dce7ac2e7cf6baa843fb"
+      }
+    ]
+  },
+  "smoke": {
+    "handoff_sha256": "6ceebc4de59cb32b8630a2842a9d611e6eba2740e9474eb7b0bbc5ba844f0f35",
+    "log_sha256": "8c4e59c6318adfe0cf195950656a6286d45d71bf8068f9bca7cd40a3a6930cdf",
+    "replays_per_edge": 32,
+    "edges": 4,
+    "mode_count": 4
+  }
+}

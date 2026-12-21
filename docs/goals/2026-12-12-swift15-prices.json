@@ -1,0 +1,171 @@
+{
+  "scope": "amude Swift, successful live tasks only. A R14, B R15. Sum engine_generated per internal request until each exact turn length, consume all rows in order. Server log rounded per-ask means and noninitial width means; ms[] and count[] indexed T-1. Zero ask is a fixed-trajectory model, not benchmark throughput.",
+  "basic_a": {
+    "asks": 2606,
+    "ask_ms": 6766.719999999998,
+    "windows": 2656,
+    "generated": 10714,
+    "decode_ms": 58265.2,
+    "verify_ms": 48761.659999999996,
+    "first_mismatch": 446,
+    "first_total": 2606,
+    "count": [
+      0,
+      235,
+      8,
+      1218,
+      8,
+      456,
+      0,
+      681
+    ],
+    "ms": [
+      0.0,
+      3112.861,
+      147.40800000000002,
+      20024.333000000002,
+      243.948,
+      9132.880000000003,
+      0.0,
+      16100.229999999998
+    ],
+    "ms_mean": [
+      null,
+      13.2462,
+      18.426,
+      16.4403,
+      30.4935,
+      20.0282,
+      null,
+      23.642
+    ],
+    "yield": 4.033885542168675,
+    "zero_ask_model_tps": 208.0449753080091
+  },
+  "basic_b": {
+    "asks": 2611,
+    "ask_ms": 6774.1799999999985,
+    "windows": 2661,
+    "generated": 10714,
+    "decode_ms": 57991.5,
+    "verify_ms": 48490.03600000001,
+    "first_mismatch": 450,
+    "first_total": 2611,
+    "count": [
+      0,
+      256,
+      8,
+      1207,
+      8,
+      450,
+      0,
+      682
+    ],
+    "ms": [
+      0.0,
+      3367.028999999999,
+      145.873,
+      19712.071999999996,
+      237.45999999999998,
+      8978.057999999999,
+      0.0,
+      16049.543999999996
+    ],
+    "ms_mean": [
+      null,
+      13.1525,
+      18.2341,
+      16.3315,
+      29.6825,
+      19.9512,
+      null,
+      23.5331
+    ],
+    "yield": 4.02630590003758,
+    "zero_ask_model_tps": 209.18704844376865
+  },
+  "advanced_a": {
+    "asks": 8748,
+    "ask_ms": 22778.419999999995,
+    "windows": 8764,
+    "generated": 28095,
+    "decode_ms": 180350.7,
+    "verify_ms": 154386.16700000002,
+    "first_mismatch": 2118,
+    "first_total": 8746,
+    "count": [
+      0,
+      1972,
+      4,
+      4289,
+      4,
+      1436,
+      0,
+      1041
+    ],
+    "ms": [
+      0.0,
+      26423.671999999995,
+      73.828,
+      72133.391,
+      117.737,
+      30475.458,
+      0.0,
+      25162.081
+    ],
+    "ms_mean": [
+      null,
+      13.3994,
+      18.457,
+      16.8182,
+      29.4342,
+      21.2225,
+      null,
+      24.1711
+    ],
+    "yield": 3.2057279780921952,
+    "zero_ask_model_tps": 178.29912723227713
+  },
+  "advanced_b": {
+    "asks": 8727,
+    "ask_ms": 22711.850000000002,
+    "windows": 8743,
+    "generated": 28038,
+    "decode_ms": 177919.0,
+    "verify_ms": 152110.801,
+    "first_mismatch": 2109,
+    "first_total": 8725,
+    "count": [
+      0,
+      1952,
+      4,
+      4313,
+      4,
+      1403,
+      0,
+      1049
+    ],
+    "ms": [
+      0.0,
+      26034.600000000006,
+      73.272,
+      72174.025,
+      114.68299999999999,
+      28464.823,
+      0.0,
+      25249.398
+    ],
+    "ms_mean": [
+      null,
+      13.3374,
+      18.318,
+      16.7341,
+      28.6707,
+      20.2885,
+      null,
+      24.07
+    ],
+    "yield": 3.206908383849937,
+    "zero_ask_model_tps": 180.64889407478972
+  }
+}

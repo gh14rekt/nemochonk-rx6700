@@ -1,0 +1,1440 @@
+{
+  "scope": "Swift R12 PP4 four gfx906/HIP segmented=2. Non-serving experiments. Synthetic split independent by domain, no AgentOps labels. Warm screens use matched e12 inputs, Swift release outputs, 1235 generated tokens. Component fixtures are not live Swift. Real AgentOps separate.",
+  "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+  "arm_fields": [
+    "warm_tps",
+    "accepted",
+    "offered",
+    "verify_commit_T2_ms",
+    "T4_ms",
+    "T6_ms",
+    "T8_ms"
+  ],
+  "teacher": {
+    "corpus": {
+      "train": {
+        "count": 96,
+        "families": [
+          "segments",
+          "garden",
+          "palette",
+          "bookstore",
+          "textlayout",
+          "polynomial",
+          "scorecard",
+          "melody",
+          "kitchen",
+          "transit",
+          "puzzle",
+          "measurement"
+        ],
+        "sha256": "fc3492e70a28ed3c9c8dfd4e9d2a92b37b8323cd529e9f645d0f3441ff0d4ab2",
+        "span": [
+          105,
+          344
+        ],
+        "tokens": 16912
+      },
+      "heldout": {
+        "count": 32,
+        "families": [
+          "calendar",
+          "graph",
+          "binary",
+          "textile"
+        ],
+        "sha256": "0cfe64df3b13bba0ef147a062a9088023cd824a1cca1776b31df3300e2e06e87",
+        "span": [
+          107,
+          333
+        ],
+        "tokens": 5590
+      }
+    },
+    "source": [
+      "8828405f",
+      "f80d51bc",
+      "58a8636d",
+      "e9789be0"
+    ],
+    "frozen": {
+      "cut1": "c96baae262d13769925eaf4d5a6e4a326f4adcc8371e137974a8bbde0647a377",
+      "cut2": "f391ccb16f137be6b383c65770c2c67e6f1e6ca6763b0ed561fb17924023d64b",
+      "taps": "88c8fd48a69667df9fa4a8e6f35da54e5f9b976f19583fabf1cea34eef19949f"
+    },
+    "dense": {
+      "rows": 55302,
+      "ridge": 368.6476284791206,
+      "train_fit_rel_l2": [
+        0.4227469933527881,
+        0.5006491465767138
+      ],
+      "sha256": "7fbf70e93003798a55a103b0949d871a4df1a6e4f6801de21c62c2a7d3b565a7"
+    },
+    "train": {
+      "accepted": 27881,
+      "asks": 10638,
+      "elf": "7965a49e7ba2f34bcc0f1f21f74f8d87a07fe9ac62c296631fd78174fb51ac34",
+      "fresh": 16912,
+      "generated": 38486,
+      "length": 11,
+      "mode": "trace",
+      "offered": 42818,
+      "requests": 96,
+      "reused": 0,
+      "split": "train",
+      "windows": 10734,
+      "yield_": 3.5854294764300354
+    },
+    "note": "Independent fresh greedy synthetic requests, 512 cap. Equal generated IDs and finish on heldout. Variable widths / positions visited; per-ask fields: asks, with following gold, first hits, mean consecutive proposals correct. Unseen anchors in cut1/2 use ordinary ask. 31/32 grant true boundary and anchor, replace L32/36 for 1/2 layers only. No timing credit."
+  },
+  "heldout": {
+    "held0": {
+      "accepted": 8963,
+      "asks": 3556,
+      "elf": "7965a49e7ba2f34bcc0f1f21f74f8d87a07fe9ac62c296631fd78174fb51ac34",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "clean",
+      "offered": 13362,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 3588,
+      "yield_": 3.486901,
+      "quality": {
+        "miss": [
+          842,
+          842,
+          657,
+          2.83135
+        ],
+        "seen": [
+          2714,
+          2714,
+          2125,
+          2.88283
+        ],
+        "freq64": [
+          762,
+          762,
+          644,
+          3.32415
+        ],
+        "all": [
+          3556,
+          3556,
+          2782,
+          2.87064
+        ]
+      }
+    },
+    "held1": {
+      "accepted": 4932,
+      "asks": 7554,
+      "elf": "7965a49e7ba2f34bcc0f1f21f74f8d87a07fe9ac62c296631fd78174fb51ac34",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "cut1",
+      "offered": 12146,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 7586,
+      "yield_": 1.649222,
+      "quality": {
+        "miss": [
+          1460,
+          1460,
+          1170,
+          3.03082
+        ],
+        "seen": [
+          6094,
+          6094,
+          890,
+          0.32163
+        ],
+        "freq64": [
+          1910,
+          1910,
+          254,
+          0.28063
+        ],
+        "all": [
+          7554,
+          7554,
+          2060,
+          0.84525
+        ]
+      }
+    },
+    "held2": {
+      "accepted": 6173,
+      "asks": 6324,
+      "elf": "7965a49e7ba2f34bcc0f1f21f74f8d87a07fe9ac62c296631fd78174fb51ac34",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "cut2",
+      "offered": 13942,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 6356,
+      "yield_": 1.968376,
+      "quality": {
+        "miss": [
+          1286,
+          1286,
+          1017,
+          2.99067
+        ],
+        "seen": [
+          5038,
+          5038,
+          1526,
+          0.85411
+        ],
+        "freq64": [
+          1529,
+          1529,
+          415,
+          0.74101
+        ],
+        "all": [
+          6324,
+          6324,
+          2543,
+          1.28858
+        ]
+      }
+    },
+    "fit31": {
+      "accepted": 8780,
+      "asks": 3741,
+      "elf": "e1b798c030450fa0da670c9c3a6af7610ceac6e3573828fffe560717e8decc67",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "31f",
+      "offered": 13651,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 3773,
+      "yield_": 3.315929,
+      "quality": {
+        "miss": [
+          867,
+          867,
+          647,
+          2.67128
+        ],
+        "seen": [
+          2874,
+          2874,
+          2189,
+          2.70633
+        ],
+        "freq64": [
+          848,
+          848,
+          682,
+          3.07193
+        ],
+        "all": [
+          3741,
+          3741,
+          2836,
+          2.69821
+        ]
+      }
+    },
+    "fit32": {
+      "accepted": 8768,
+      "asks": 3750,
+      "elf": "e1b798c030450fa0da670c9c3a6af7610ceac6e3573828fffe560717e8decc67",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "32f",
+      "offered": 13878,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 3782,
+      "yield_": 3.308038,
+      "quality": {
+        "miss": [
+          859,
+          859,
+          637,
+          2.71013
+        ],
+        "seen": [
+          2891,
+          2891,
+          2202,
+          2.66828
+        ],
+        "freq64": [
+          830,
+          830,
+          665,
+          2.99036
+        ],
+        "all": [
+          3750,
+          3750,
+          2839,
+          2.67787
+        ]
+      }
+    },
+    "dense31": {
+      "accepted": 8901,
+      "asks": 3618,
+      "elf": "e86c12eedc2a941f9e347535beda2ca1f5cc98e65e4445e8eb39186eb26f0974",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "31d",
+      "offered": 14044,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 3650,
+      "yield_": 3.427671,
+      "quality": {
+        "miss": [
+          832,
+          832,
+          636,
+          2.7488
+        ],
+        "seen": [
+          2786,
+          2786,
+          2147,
+          2.79253
+        ],
+        "freq64": [
+          792,
+          792,
+          649,
+          3.25253
+        ],
+        "all": [
+          3618,
+          3618,
+          2783,
+          2.78248
+        ]
+      }
+    },
+    "dense32": {
+      "accepted": 8855,
+      "asks": 3667,
+      "elf": "e86c12eedc2a941f9e347535beda2ca1f5cc98e65e4445e8eb39186eb26f0974",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "32d",
+      "offered": 13807,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 3699,
+      "yield_": 3.382265,
+      "quality": {
+        "miss": [
+          846,
+          846,
+          647,
+          2.69976
+        ],
+        "seen": [
+          2821,
+          2821,
+          2175,
+          2.78766
+        ],
+        "freq64": [
+          797,
+          797,
+          650,
+          3.19448
+        ],
+        "all": [
+          3667,
+          3667,
+          2822,
+          2.76738
+        ]
+      }
+    }
+  },
+  "lens": {
+    "mode": "score",
+    "generated": 12511,
+    "transitions": 3709,
+    "heads": {
+      "L28": {
+        "all_tokens": {
+          "rows": 12511,
+          "known": 10542,
+          "top1": 4084,
+          "top4": 6198
+        },
+        "at_known_depth": {
+          "rows": 3709,
+          "known": 2966,
+          "top1": 817,
+          "top4": 1428
+        },
+        "full8": {
+          "rows": 337,
+          "known": 289,
+          "top1": 105,
+          "top4": 168
+        }
+      },
+      "PP2": {
+        "all_tokens": {
+          "rows": 12511,
+          "known": 10542,
+          "top1": 4246,
+          "top4": 6238
+        },
+        "at_known_depth": {
+          "rows": 3709,
+          "known": 2966,
+          "top1": 882,
+          "top4": 1447
+        },
+        "full8": {
+          "rows": 337,
+          "known": 289,
+          "top1": 110,
+          "top4": 168
+        }
+      }
+    }
+  },
+  "boundary": {
+    "note": "Synthetic fit31. Exact joint (k,bonus) hits. No post-mismatch row fed. First-disagreement can include a last row at cap. No evaluation fitting.",
+    "freeze": {
+      "files": [
+        "61ab87cf17625ca6eacb575363093d8751f2f4a145facee3038b6cc1e14f3e33",
+        "bf82ef8d1e99a7d9931a5c5b0560e4714418a67bc18aa157fb898f3d28ea5135",
+        "6520451aa800b74fec1bae786e5db581290d08b67c501212a0dbfcf6113763c1",
+        "66c108ad8fa70081633c0279a0d6f8a38c859ea60970b45b0a1495a0f6475f2a"
+      ],
+      "rules": {
+        "primary": 0.5,
+        "permissive": 0.35,
+        "strict": 0.7,
+        "raw": null,
+        "copy7": null
+      },
+      "cal": "438f2b7a7fb1fbde86da6051bd9c62b82dea19ec7e5f233af271007a0f54d048"
+    },
+    "policies": {
+      "primary": {
+        "exact": [
+          883,
+          3709
+        ],
+        "correction": [
+          180,
+          2736
+        ],
+        "cap_match": [
+          599,
+          636
+        ],
+        "full8": [
+          104,
+          337
+        ]
+      },
+      "permissive": {
+        "exact": [
+          812,
+          3709
+        ],
+        "correction": [
+          80,
+          2736
+        ],
+        "cap_match": [
+          623,
+          636
+        ],
+        "full8": [
+          109,
+          337
+        ]
+      },
+      "strict": {
+        "exact": [
+          667,
+          3709
+        ],
+        "correction": [
+          346,
+          2736
+        ],
+        "cap_match": [
+          278,
+          636
+        ],
+        "full8": [
+          43,
+          337
+        ]
+      },
+      "raw": {
+        "exact": [
+          383,
+          3709
+        ],
+        "correction": [
+          320,
+          2736
+        ],
+        "cap_match": [
+          58,
+          636
+        ],
+        "full8": [
+          5,
+          337
+        ]
+      },
+      "copy7": {
+        "exact": [
+          746,
+          3709
+        ],
+        "correction": [
+          0,
+          2736
+        ],
+        "cap_match": [
+          636,
+          636
+        ],
+        "full8": [
+          110,
+          337
+        ]
+      }
+    }
+  },
+  "P2": {
+    "GU": {
+      "0-0": [
+        172.378,
+        909,
+        1254,
+        14.1547,
+        16.8515,
+        21.955,
+        24.08
+      ],
+      "1-2": [
+        171.005,
+        911,
+        1258,
+        14.3013,
+        17.0705,
+        22.1933,
+        24.423
+      ],
+      "2-2": [
+        170.769,
+        909,
+        1254,
+        14.195,
+        17.0642,
+        22.0177,
+        24.398
+      ],
+      "3-0": [
+        170.192,
+        910,
+        1248,
+        14.1035,
+        16.9041,
+        22.5493,
+        24.258
+      ]
+    },
+    "svc": {
+      "0-0": [
+        172.383,
+        910,
+        1251,
+        14.1151,
+        16.8662,
+        22.1016,
+        24.121
+      ],
+      "1-7": [
+        172.831,
+        909,
+        1258,
+        14.0763,
+        16.7886,
+        21.7738,
+        24.002
+      ],
+      "2-7": [
+        173.248,
+        910,
+        1255,
+        14.159,
+        16.747,
+        22.1723,
+        23.943
+      ],
+      "3-0": [
+        172.592,
+        909,
+        1252,
+        14.008,
+        16.8402,
+        21.8553,
+        24.105
+      ]
+    },
+    "sources": [
+      "113892e6",
+      "6ed854e8",
+      "3b6e6d80"
+    ],
+    "note": "GU 0/control 2/1024 CTA, svc 0/control 7/HC direct+forward and paired router+DPP. Component: old T2 frames; pooled medians GU original/trial, full original/trial us; no additional sidecars.",
+    "type12": [
+      40,
+      63.2,
+      57.28,
+      96.8,
+      91.52
+    ],
+    "type13": [
+      16,
+      72.16,
+      70.4,
+      105.28,
+      103.84
+    ],
+    "type23": [
+      16,
+      51.68,
+      57.6,
+      85.44,
+      91.839
+    ]
+  },
+  "late": {
+    "source": "eeef7caa",
+    "arms": {
+      "0-clean": [
+        172.046,
+        909,
+        1252,
+        14.127,
+        16.8788,
+        22.0784,
+        24.135
+      ],
+      "1-sham": [
+        171.533,
+        909,
+        1252,
+        14.1297,
+        16.9006,
+        22.0232,
+        24.119
+      ],
+      "2-body": [
+        164.244,
+        909,
+        1252,
+        14.9247,
+        17.8707,
+        23.1475,
+        25.181
+      ],
+      "3-wire": [
+        162.372,
+        909,
+        1252,
+        15.3015,
+        17.9654,
+        23.6199,
+        25.749
+      ]
+    },
+    "note": "Each matched to its own recorded schedule. No speculative state publication; provisional p+T with surrogate token, not correct branch selection. Times ms. TP4 counts exclude windows without helper launch.",
+    "price": {
+      "1-sham-T0": {
+        "n": 328,
+        "T": 0,
+        "verify": 18.49965,
+        "verify_delta": 0.0,
+        "joined_delta": 0.0,
+        "joined_delta_p50": 0.0,
+        "joined_delta_p95": 0.0,
+        "queue": 0.75104,
+        "spawn": 3.09802,
+        "gate_wait": 12.56228,
+        "launch": 16.41134,
+        "finish": 16.43551,
+        "work": 0.02417,
+        "tail": 0,
+        "tail_p95": 0,
+        "late": 0,
+        "pp": [
+          8.07409,
+          11.3356,
+          14.5006,
+          18.31672
+        ],
+        "pp_delta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body": 0.0,
+        "pack_d2h": 0.0,
+        "return_h2d": 0.0,
+        "layers": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worker_inside_verify": 0.02417
+      },
+      "2-body-T0": {
+        "n": 328,
+        "T": 0,
+        "verify": 19.37038,
+        "verify_delta": 0.87074,
+        "joined_delta": 0.8991,
+        "joined_delta_p50": 0.99681,
+        "joined_delta_p95": 2.05713,
+        "queue": 0.74256,
+        "spawn": 3.07814,
+        "gate_wait": 12.47052,
+        "launch": 16.29122,
+        "finish": 19.32569,
+        "work": 3.03447,
+        "tail": 0.00634,
+        "tail_p95": 0.00755,
+        "late": 296,
+        "pp": [
+          8.04773,
+          11.3144,
+          14.47942,
+          18.29909
+        ],
+        "pp_delta": [
+          -0.02636,
+          -0.02119,
+          -0.02118,
+          -0.01762
+        ],
+        "body": 1.93097,
+        "pack_d2h": 0.0,
+        "return_h2d": 0.0,
+        "layers": [
+          0.40135,
+          0.38036,
+          0.37674,
+          0.37721,
+          0.37501,
+          0.0
+        ],
+        "worker_inside_verify": 3.02812
+      },
+      "3-wire-T0": {
+        "n": 328,
+        "T": 0,
+        "verify": 19.44783,
+        "verify_delta": 0.94818,
+        "joined_delta": 1.18766,
+        "joined_delta_p50": 1.51849,
+        "joined_delta_p95": 2.26801,
+        "queue": 0.76191,
+        "spawn": 3.24351,
+        "gate_wait": 12.40847,
+        "launch": 16.41389,
+        "finish": 19.66493,
+        "work": 3.25104,
+        "tail": 0.21805,
+        "tail_p95": 1.35261,
+        "late": 325,
+        "pp": [
+          8.08457,
+          11.35882,
+          14.52097,
+          18.34422
+        ],
+        "pp_delta": [
+          0.01049,
+          0.02323,
+          0.02037,
+          0.0275
+        ],
+        "body": 1.95081,
+        "pack_d2h": 0.06172,
+        "return_h2d": 0.0715,
+        "layers": [
+          0.39848,
+          0.39929,
+          0.37821,
+          0.3774,
+          0.378,
+          0.0
+        ],
+        "worker_inside_verify": 3.03299
+      },
+      "1-sham-late-T0": {
+        "n": 328,
+        "tp4": 320,
+        "before_tp4": 320,
+        "before_decision": 328,
+        "tp4_slack": 1.48028,
+        "decision_slack": 2.06414,
+        "tap_ready": 16.41134,
+        "submitted": 16.43543,
+        "done": 16.43551,
+        "decision": 18.49965,
+        "joined": 18.50025,
+        "tap_h2d": 0.0,
+        "encode": 0.0,
+        "body": 0.0,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0
+      },
+      "1-sham-late-T4": {
+        "n": 180,
+        "tp4": 180,
+        "before_tp4": 180,
+        "before_decision": 180,
+        "tp4_slack": 1.50096,
+        "decision_slack": 1.96011,
+        "tap_ready": 14.66333,
+        "submitted": 14.68447,
+        "done": 14.68458,
+        "decision": 16.64469,
+        "joined": 16.64529,
+        "tap_h2d": 0.0,
+        "encode": 0.0,
+        "body": 0.0,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0
+      },
+      "2-body-late-T0": {
+        "n": 328,
+        "tp4": 320,
+        "before_tp4": 8,
+        "before_decision": 32,
+        "tp4_slack": -1.41445,
+        "decision_slack": 0.04469,
+        "tap_ready": 16.29122,
+        "submitted": 16.52066,
+        "done": 19.32569,
+        "decision": 19.37038,
+        "joined": 19.39936,
+        "tap_h2d": 0.07074,
+        "encode": 0.18198,
+        "body": 1.93097,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0
+      },
+      "2-body-late-T4": {
+        "n": 180,
+        "tp4": 180,
+        "before_tp4": 1,
+        "before_decision": 11,
+        "tp4_slack": -1.33498,
+        "decision_slack": 0.00556,
+        "tap_ready": 14.50391,
+        "submitted": 14.73302,
+        "done": 17.5206,
+        "decision": 17.52616,
+        "joined": 17.55671,
+        "tap_h2d": 0.06849,
+        "encode": 0.17218,
+        "body": 1.90868,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0
+      },
+      "3-wire-late-T0": {
+        "n": 328,
+        "tp4": 320,
+        "before_tp4": 0,
+        "before_decision": 3,
+        "tp4_slack": -1.70242,
+        "decision_slack": -0.2171,
+        "tap_ready": 16.41389,
+        "submitted": 16.6489,
+        "done": 19.66493,
+        "decision": 19.44783,
+        "joined": 19.68791,
+        "tap_h2d": 0.0731,
+        "encode": 0.18266,
+        "body": 1.95081,
+        "residual_d2h": 0.06172,
+        "residual_h2d": 0.0715
+      },
+      "3-wire-late-T4": {
+        "n": 180,
+        "tp4": 180,
+        "before_tp4": 0,
+        "before_decision": 1,
+        "tp4_slack": -1.44721,
+        "decision_slack": -0.24048,
+        "tap_ready": 14.48649,
+        "submitted": 14.72004,
+        "done": 17.639,
+        "decision": 17.39852,
+        "joined": 17.6628,
+        "tap_h2d": 0.07128,
+        "encode": 0.17317,
+        "body": 1.93229,
+        "residual_d2h": 0.06161,
+        "residual_h2d": 0.07069
+      }
+    }
+  },
+  "eager": {
+    "source": "81eb3386",
+    "arms": {
+      "0-clean": [
+        172.303,
+        909,
+        1250,
+        14.0765,
+        16.8793,
+        21.8133,
+        24.132
+      ],
+      "1-sham": [
+        171.633,
+        909,
+        1250,
+        14.0803,
+        16.9127,
+        21.775,
+        24.14
+      ],
+      "2-body": [
+        170.707,
+        909,
+        1250,
+        14.5784,
+        16.9358,
+        22.0563,
+        24.231
+      ],
+      "3-wire": [
+        169.808,
+        909,
+        1250,
+        14.7818,
+        17.0531,
+        22.0986,
+        24.313
+      ]
+    },
+    "note": "Each matched to its own recorded schedule. No speculative state publication; provisional p+T with surrogate token, not correct branch selection. Times ms. TP4 counts exclude windows without helper launch.",
+    "price": {
+      "1-sham-T0": {
+        "n": 328,
+        "T": 0,
+        "verify": 18.48184,
+        "verify_delta": 0.0,
+        "joined_delta": 0.0,
+        "joined_delta_p50": 0.0,
+        "joined_delta_p95": 0.0,
+        "queue": 0.61242,
+        "spawn": 0.03901,
+        "gate_wait": 13.7329,
+        "launch": 14.38433,
+        "finish": 14.38446,
+        "work": 0.00013,
+        "tail": 0,
+        "tail_p95": 0,
+        "late": 0,
+        "pp": [
+          8.04713,
+          11.30808,
+          14.50164,
+          18.29839
+        ],
+        "pp_delta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "body": 0.0,
+        "pack_d2h": 0.0,
+        "return_h2d": 0.0,
+        "layers": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "worker_inside_verify": 0.00013
+      },
+      "2-body-T0": {
+        "n": 328,
+        "T": 0,
+        "verify": 18.5874,
+        "verify_delta": 0.10556,
+        "joined_delta": 0.11777,
+        "joined_delta_p50": 0.0517,
+        "joined_delta_p95": 0.66336,
+        "queue": 0.64885,
+        "spawn": 0.03977,
+        "gate_wait": 13.71888,
+        "launch": 14.4075,
+        "finish": 17.97516,
+        "work": 3.56767,
+        "tail": 0.0026,
+        "tail_p95": 0.0069,
+        "late": 125,
+        "pp": [
+          8.07772,
+          11.33661,
+          14.52511,
+          18.33261
+        ],
+        "pp_delta": [
+          0.03059,
+          0.02853,
+          0.02347,
+          0.03422
+        ],
+        "body": 1.93498,
+        "pack_d2h": 0.0,
+        "return_h2d": 0.0,
+        "layers": [
+          0.39497,
+          0.37995,
+          0.38263,
+          0.37859,
+          0.37964,
+          0.0
+        ],
+        "worker_inside_verify": 3.56507
+      },
+      "3-wire-T0": {
+        "n": 328,
+        "T": 0,
+        "verify": 18.6306,
+        "verify_delta": 0.14877,
+        "joined_delta": 0.20409,
+        "joined_delta_p50": 0.13705,
+        "joined_delta_p95": 0.88635,
+        "queue": 0.60554,
+        "spawn": 0.03957,
+        "gate_wait": 13.77395,
+        "launch": 14.41907,
+        "finish": 18.31425,
+        "work": 3.89518,
+        "tail": 0.04285,
+        "tail_p95": 0.1156,
+        "late": 156,
+        "pp": [
+          8.05222,
+          11.31273,
+          14.50582,
+          18.31534
+        ],
+        "pp_delta": [
+          0.00509,
+          0.00465,
+          0.00418,
+          0.01696
+        ],
+        "body": 1.95386,
+        "pack_d2h": 0.0686,
+        "return_h2d": 0.07069,
+        "layers": [
+          0.40401,
+          0.37455,
+          0.3829,
+          0.38852,
+          0.38449,
+          0.0
+        ],
+        "worker_inside_verify": 3.85233
+      },
+      "1-sham-eager-T0": {
+        "n": 328,
+        "tp4": 320,
+        "before_tp4": 320,
+        "before_decision": 328,
+        "tp4_slack": 3.52715,
+        "decision_slack": 4.09738,
+        "tap_ready": 14.38433,
+        "submitted": 14.38443,
+        "done": 14.38446,
+        "decision": 18.48184,
+        "joined": 18.48245,
+        "tap_h2d": 0.0,
+        "encode": 0.0,
+        "body": 0.0,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0,
+        "tap_ready_p50": 12.302045,
+        "tap_ready_p95": 18.9832,
+        "tap_ready_mean": 14.38433,
+        "tp4_publish_p50": 16.24064,
+        "tp4_publish_p95": 23.0524,
+        "tp4_publish_mean": 17.80764,
+        "tp4_budget_p50": 3.9098500000000005,
+        "tp4_budget_p95": 4.11991,
+        "tp4_budget_mean": 3.52727,
+        "tp4_slack_p50": 3.9097300000000006,
+        "tp4_slack_p95": 4.11976,
+        "tp4_slack_mean": 3.52715,
+        "ready_to_done_p50": 0.0001299999999986312,
+        "ready_to_done_p95": 0.00017,
+        "ready_to_done_mean": 0.00013,
+        "decision_p50": 16.699345,
+        "decision_p95": 23.85404,
+        "decision_mean": 18.48184,
+        "decision_delta_p50": 0.0,
+        "decision_delta_p95": 0.0,
+        "decision_delta_mean": 0.0,
+        "joined_delta_p50": 0.0,
+        "joined_delta_p95": 0.0,
+        "joined_delta_mean": 0.0
+      },
+      "1-sham-eager-T4": {
+        "n": 177,
+        "tp4": 177,
+        "before_tp4": 177,
+        "before_decision": 177,
+        "tp4_slack": 3.90598,
+        "decision_slack": 4.36449,
+        "tap_ready": 12.29479,
+        "submitted": 12.29489,
+        "done": 12.29492,
+        "decision": 16.65941,
+        "joined": 16.66002,
+        "tap_h2d": 0.0,
+        "encode": 0.0,
+        "body": 0.0,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0,
+        "tap_ready_p50": 12.27597,
+        "tap_ready_p95": 12.41357,
+        "tap_ready_mean": 12.29479,
+        "tp4_publish_p50": 16.19836,
+        "tp4_publish_p95": 16.32329,
+        "tp4_publish_mean": 16.2009,
+        "tp4_budget_p50": 3.9087200000000006,
+        "tp4_budget_p95": 4.00802,
+        "tp4_budget_mean": 3.9061,
+        "tp4_slack_p50": 3.9085600000000014,
+        "tp4_slack_p95": 4.00786,
+        "tp4_slack_mean": 3.90598,
+        "ready_to_done_p50": 0.00013000000000040757,
+        "ready_to_done_p95": 0.00016,
+        "ready_to_done_mean": 0.00013,
+        "decision_p50": 16.65729,
+        "decision_p95": 16.78251,
+        "decision_mean": 16.65941,
+        "decision_delta_p50": 0.0,
+        "decision_delta_p95": 0.0,
+        "decision_delta_mean": 0.0,
+        "joined_delta_p50": 0.0,
+        "joined_delta_p95": 0.0,
+        "joined_delta_mean": 0.0
+      },
+      "2-body-eager-T0": {
+        "n": 328,
+        "tp4": 320,
+        "before_tp4": 144,
+        "before_decision": 203,
+        "tp4_slack": 0.02455,
+        "decision_slack": 0.61223,
+        "tap_ready": 14.4075,
+        "submitted": 14.62097,
+        "done": 17.97516,
+        "decision": 18.5874,
+        "joined": 18.60022,
+        "tap_h2d": 0.0632,
+        "encode": 0.18438,
+        "body": 1.93498,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0,
+        "tap_ready_p50": 12.311475,
+        "tap_ready_p95": 19.00628,
+        "tap_ready_mean": 14.4075,
+        "tp4_publish_p50": 16.240135000000002,
+        "tp4_publish_p95": 23.07925,
+        "tp4_publish_mean": 17.90888,
+        "tp4_budget_p50": 3.9137499999999985,
+        "tp4_budget_p95": 4.13666,
+        "tp4_budget_mean": 3.61666,
+        "tp4_slack_p50": -0.3478299999999992,
+        "tp4_slack_p95": 1.70014,
+        "tp4_slack_mean": 0.02455,
+        "ready_to_done_p50": 4.308119999999999,
+        "ready_to_done_p95": 4.78904,
+        "ready_to_done_mean": 3.56767,
+        "decision_p50": 16.691679999999998,
+        "decision_p95": 23.8911,
+        "decision_mean": 18.5874,
+        "decision_delta_p50": 0.03545500000000068,
+        "decision_delta_p95": 0.66329,
+        "decision_delta_mean": 0.10556,
+        "joined_delta_p50": 0.05244499999999874,
+        "joined_delta_p95": 0.66336,
+        "joined_delta_mean": 0.11777
+      },
+      "2-body-eager-T4": {
+        "n": 177,
+        "tp4": 177,
+        "before_tp4": 56,
+        "before_decision": 62,
+        "tp4_slack": 0.13135,
+        "decision_slack": 0.58484,
+        "tap_ready": 12.27735,
+        "submitted": 12.48072,
+        "done": 16.06439,
+        "decision": 16.64923,
+        "joined": 16.67071,
+        "tap_h2d": 0.06357,
+        "encode": 0.17417,
+        "body": 1.90782,
+        "residual_d2h": 0.0,
+        "residual_h2d": 0.0,
+        "tap_ready_p50": 12.28014,
+        "tap_ready_p95": 12.41234,
+        "tap_ready_mean": 12.27735,
+        "tp4_publish_p50": 16.20085,
+        "tp4_publish_p95": 16.34382,
+        "tp4_publish_mean": 16.19575,
+        "tp4_budget_p50": 3.9136499999999987,
+        "tp4_budget_p95": 4.00786,
+        "tp4_budget_mean": 3.91839,
+        "tp4_slack_p50": -0.44660999999999973,
+        "tp4_slack_p95": 1.71638,
+        "tp4_slack_mean": 0.13135,
+        "ready_to_done_p50": 4.3382000000000005,
+        "ready_to_done_p95": 4.45857,
+        "ready_to_done_mean": 3.78704,
+        "decision_p50": 16.65519,
+        "decision_p95": 16.78707,
+        "decision_mean": 16.64923,
+        "decision_delta_p50": -0.006220000000002557,
+        "decision_delta_p95": 0.15497,
+        "decision_delta_mean": -0.01018,
+        "joined_delta_p50": 0.02049999999999841,
+        "joined_delta_p95": 0.17558,
+        "joined_delta_mean": 0.01068
+      },
+      "3-wire-eager-T0": {
+        "n": 328,
+        "tp4": 320,
+        "before_tp4": 110,
+        "before_decision": 172,
+        "tp4_slack": -0.26045,
+        "decision_slack": 0.31636,
+        "tap_ready": 14.41907,
+        "submitted": 14.68151,
+        "done": 18.31425,
+        "decision": 18.6306,
+        "joined": 18.68654,
+        "tap_h2d": 0.06312,
+        "encode": 0.18304,
+        "body": 1.95386,
+        "residual_d2h": 0.0686,
+        "residual_h2d": 0.07069,
+        "tap_ready_p50": 12.320395000000001,
+        "tap_ready_p95": 19.02852,
+        "tap_ready_mean": 14.41907,
+        "tp4_publish_p50": 16.260824999999997,
+        "tp4_publish_p95": 23.15169,
+        "tp4_publish_mean": 17.96473,
+        "tp4_budget_p50": 3.9096600000000006,
+        "tp4_budget_p95": 4.14703,
+        "tp4_budget_mean": 3.63427,
+        "tp4_slack_p50": -0.5193949999999994,
+        "tp4_slack_p95": 0.57551,
+        "tp4_slack_mean": -0.26045,
+        "ready_to_done_p50": 4.418555,
+        "ready_to_done_p95": 4.71814,
+        "ready_to_done_mean": 3.89518,
+        "decision_p50": 16.713590000000003,
+        "decision_p95": 23.95692,
+        "decision_mean": 18.6306,
+        "decision_delta_p50": 0.06887000000000043,
+        "decision_delta_p95": 0.88639,
+        "decision_delta_mean": 0.14877,
+        "joined_delta_p50": 0.1379899999999985,
+        "joined_delta_p95": 0.88635,
+        "joined_delta_mean": 0.20409
+      },
+      "3-wire-eager-T4": {
+        "n": 177,
+        "tp4": 177,
+        "before_tp4": 20,
+        "before_decision": 27,
+        "tp4_slack": -0.37498,
+        "decision_slack": 0.07976,
+        "tap_ready": 12.28752,
+        "submitted": 12.53935,
+        "done": 16.58949,
+        "decision": 16.66925,
+        "joined": 16.76852,
+        "tap_h2d": 0.06335,
+        "encode": 0.17307,
+        "body": 1.92239,
+        "residual_d2h": 0.07074,
+        "residual_h2d": 0.07516,
+        "tap_ready_p50": 12.28685,
+        "tap_ready_p95": 12.44629,
+        "tap_ready_mean": 12.28752,
+        "tp4_publish_p50": 16.21678,
+        "tp4_publish_p95": 16.36733,
+        "tp4_publish_mean": 16.21451,
+        "tp4_budget_p50": 3.91334,
+        "tp4_budget_p95": 4.03035,
+        "tp4_budget_mean": 3.92698,
+        "tp4_slack_p50": -0.5329700000000024,
+        "tp4_slack_p95": 0.63992,
+        "tp4_slack_mean": -0.37498,
+        "ready_to_done_p50": 4.44586,
+        "ready_to_done_p95": 4.57864,
+        "ready_to_done_mean": 4.30196,
+        "decision_p50": 16.67251,
+        "decision_p95": 16.82245,
+        "decision_mean": 16.66925,
+        "decision_delta_p50": 0.026790000000001868,
+        "decision_delta_p95": 0.18137,
+        "decision_delta_mean": 0.00983,
+        "joined_delta_p50": 0.11974000000000018,
+        "joined_delta_p95": 0.3102,
+        "joined_delta_mean": 0.1085
+      }
+    }
+  },
+  "residual": {
+    "source": "c8c1a56c",
+    "note": "Fit first 80 train requests, validate next 16 train, test independent 32 heldout with real anchor at cut1. Mean squared error over first-layer latent not logits.",
+    "validation_asks": 1933,
+    "validation_MSE": [
+      1961734,
+      88368
+    ],
+    "validation_unseen_asks": 253,
+    "validation_unseen_MSE": [
+      1963696,
+      110350
+    ],
+    "heldout": {
+      "accepted": 1019,
+      "asks": 11460,
+      "elf": "ad0ddcdaa82028ea2cd4a143e639f91480723d7490021ade07f2b20679cf320c",
+      "fresh": 5590,
+      "generated": 12511,
+      "length": 2,
+      "mode": "ridge",
+      "offered": 11524,
+      "requests": 32,
+      "reused": 0,
+      "split": "heldout",
+      "windows": 11492,
+      "yield_": 1.0886703793943613
+    }
+  },
+  "sha256_relative_to_strata_rd": {
+    "swift13-teacher/inputs/manifest.json": "8ea69ab25628fbdb8d24b139c4a2ad956ebec8cb2a2da80156e1e1d1d4f14074",
+    "swift13-teacher/corpus.py": "a2b23c9310aa0afbb6c48dc61416d9386427042fc51a9c1b77b88eda74fc86c2",
+    "swift13-pilot/synthetic.py": "6abd4b89f00a5412397aa50ba2678b79e64f1494bc34ef40d93655a587d2fbc7",
+    "swift13-pilot/dense_eval.py": "3d8fbacb8f0a133f00ec79ca87445627d248cf4d9fd58b90e5fcae4a4a8a258c",
+    "swift13-pilot/quality.py": "4583dc8223dfe2b64dff1f31b7b16d9fb13acee690fedf1b1d93feceacda80c1",
+    "swift13-branch/branch.py": "61ab87cf17625ca6eacb575363093d8751f2f4a145facee3038b6cc1e14f3e33",
+    "swift13-bonus/bonus.py": "dd117191aa9ff260f0e3c7ec28c4567260681bb33d17415a07391095bb796f12",
+    "swift13-tailbound/tail.py": "b490115e6446dfeeceaf81803458ca494aed573957fe53895baac6ebd241ec22",
+    "swift13-pilot/frozen/pins.json": "56f000ea8b2c567832c07b5f39295135101108e6e4595cbd4a3fb8ad8fc6ea63",
+    "swift13-dense/fit.json": "5af2a16d79afd24aa9f512d13ad5d3dcfddb47ab7014dce4359cbd257063b87d",
+    "swift13-pilot/train01/stats.json": "a8668145b2820cbef97560627b86e7a9db1773e19643b4f12228fb1c316b7182",
+    "swift13-pilot/held0/stats.json": "eddd5e0627972c8b6b277a60caf7f426000582d7c04af2e4ece9fdf95ae55feb",
+    "swift13-pilot/held0/quality.json": "da6f209515c2c8155294c72ea7f1fbafe045a2ff6ee10bcdc45c7794ce935a93",
+    "swift13-pilot/held0/arm/requests.private.jsonl": "79d136330c4bcb384db1e8dab960fffc5ff99ef97a5bb59c2b5c931a7023a2b2",
+    "swift13-pilot/held1/stats.json": "ecda08c2673fc2d65c05efbad3b8df7c620d4b3c348fe31ba3df622f0ff3e8c4",
+    "swift13-pilot/held1/quality.json": "b7af792d7445f28bc8d1525f2490fed038ba7f1d8b69d123b5b25dc21b1a1124",
+    "swift13-pilot/held1/arm/requests.private.jsonl": "1a2a8e4b9e964eda977490e7b460c76a7b166518325afb8691a9d4056954dc55",
+    "swift13-pilot/held2/stats.json": "c78bbb02d1e561fdeda689c5ea7af1396f23618eb5c9237a830a4955b0da7a18",
+    "swift13-pilot/held2/quality.json": "7de9009892beaff87bf5dd5bd388fc9fcc944c2c6e6730fb712c4b56b1d7566d",
+    "swift13-pilot/held2/arm/requests.private.jsonl": "21fcd1e3328cb384c8d9d121741aa6545899ae17d35b8f30489847f5e08a5190",
+    "swift13-pilot/fit31/stats.json": "72bea85a4df22e30e11be153f8d595be2451136a1744925037d7259263142743",
+    "swift13-pilot/fit31/quality.json": "6b601deb3c37aaf50fed6a2dc0cfca1cd3e26e182d6ceb770d0af3048a610109",
+    "swift13-pilot/fit31/arm/requests.private.jsonl": "c411fd96f7b73c41ae89cb0e818ffdb324735a7bae040442e9f161a6ffd2e3c2",
+    "swift13-pilot/fit32/stats.json": "a4f626a65b59b753d81784a942d72aac7b72b86a123104027cd7032a4e918ae3",
+    "swift13-pilot/fit32/quality.json": "acbbb63e47b232189980f6101edaa56927c2b7b9c5fc194f9eff80d1949f487d",
+    "swift13-pilot/fit32/arm/requests.private.jsonl": "5a314ad0b3d21d2faf31be22028311c147f7ef6e8ec90711c12727ebd6893c39",
+    "swift13-pilot/dense31/stats.json": "47389c6ace4dc86b79dba83d0b91d34e2956eb6165bc6d67768485a2f112c680",
+    "swift13-pilot/dense31/quality.json": "21f7eddbb317656dceded05d5f6a4454efae37f354941a72fa081d2a85c4682d",
+    "swift13-pilot/dense31/arm/requests.private.jsonl": "457ad17ab5953585eb5526068918f2a0b6b9815d2d2c49ec25d32b139b64af4f",
+    "swift13-pilot/dense32/stats.json": "2b1ee6e2394382580500f7873e6486586727aff598a9171df66bd82b876ac30b",
+    "swift13-pilot/dense32/quality.json": "4e9f7369f9338c7bc99d07c9dad270057c1827a4af83b555c682a1664eec34d5",
+    "swift13-pilot/dense32/arm/requests.private.jsonl": "93ae013b2d60280a37464c6b31cae1926bf09fc1fa1d5901346fb29fb6660246",
+    "swift13-branch/score.json": "77c7548708da39ee066ad30b784f7836d907ffd8485096be758d9865ff523e7b",
+    "swift13-pilot/lens01/score.json": "f5508b26dbe1b6e8add9568c0100433a4b380e8177fafc01d625012ae3a27003",
+    "swift13-branch/freeze.json": "913427b74c83037337c812f8509ca39e7e4406b750e4fc4dac18726e83fd3c2d",
+    "swift13-gu/gu02/0-0/matched.private.json": "d0c85fcad9d71a46cdf16175d5b51aef4096cbdc17a1fb2785273bfd8bc775e3",
+    "swift13-gu/gu02/1-2/matched.private.json": "7d3e7fdf27d7632114acefc8397f131634c780e63ad4afaf6e625130b180b397",
+    "swift13-gu/gu02/2-2/matched.private.json": "23dd273bef0fcffd7eecf206c087a82eaa775a5baeea41e70ff47a066a787ed8",
+    "swift13-gu/gu02/3-0/matched.private.json": "206da7d8470c8d314f66b14ee7dee6d76f607cb7030045c8b752f20c7bae17a0",
+    "swift13-gu/build/strata": "e4d95d98d36243081e0b2ac848dd53e23f7b508ad0c6a1b232ace5c050f6b1a4",
+    "swift13-svc/abba01/0-0/matched.private.json": "fa52dd06ff90acd74806728c4f6bc80adc9c105e8ac60dd86d9fb06e5698e105",
+    "swift13-svc/abba01/1-7/matched.private.json": "2a509657ec89cd76c192a8faf82e7e8860d39321391cc42dd1cbc940455cb922",
+    "swift13-svc/abba01/2-7/matched.private.json": "de8de2c8e001d8c324035893f8ddd5e52b1d32f78c880d3460c1525515af4afc",
+    "swift13-svc/abba01/3-0/matched.private.json": "3b01ca4a9fa5e202301086d9aa5698f5f02da954ae1db4d2f6d7997ac1631c4a",
+    "swift13-svc/build/strata": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+    "swift13-gu/gu-t2.jsonl": "efb1d1bffcd7653bc44858a63e0b138148e9b4f894257b39d74dbe863525935e",
+    "swift13-gutail/edges-t2.jsonl": "53d179113e3e660c12de9ff877215ec36301452293da312d38a1fbaeaaf524e1",
+    "swift13-late/late01/prices.json": "6ab8a56ba620a3515813c9637e31d593fa7d5c2026437caf9e43dfd76f1d70a2",
+    "swift13-late/late01/0-clean/matched.private.json": "f6f02a686228f575a24cb61b38594d6e308c91afd05976a0d99afd7d60cb02a5",
+    "swift13-late/late01/1-sham/matched.private.json": "2f3bccdd5a367b7c9b20dcc434c902f4e659186d0dd2e64ad41d6a9c97f658a4",
+    "swift13-late/late01/2-body/matched.private.json": "548859309386fe75902159c4f6621e5d7089331bee892790b98e4387fa349a14",
+    "swift13-late/late01/3-wire/matched.private.json": "6734da7a7d023b8c268ba6413873715d636b7f603118369d68a0aa6edea43976",
+    "swift13-late/build/strata": "f9a07aa91eafa323b72038a34ca4962da64ad4a6baead3b19954c0735513097b",
+    "swift13-eager/eager01/prices.json": "bf724b9b9ff022664d6a0302998ec5aa7be0d907c4cd6701244a0e0473929ab6",
+    "swift13-eager/eager01/0-clean/matched.private.json": "a5f4c25a56b380619bb808e66061b3da85c51a8117f166ccc26eadb1361313e7",
+    "swift13-eager/eager01/1-sham/matched.private.json": "8eb4241ba5a1385bdcfa767baf39eb313eac54bf831091b8cb55ed9712493005",
+    "swift13-eager/eager01/2-body/matched.private.json": "6e46c05288b6556b1b18adaef81b37377434c83dff0d612a150a3c5c44ce2f82",
+    "swift13-eager/eager01/3-wire/matched.private.json": "e19b36007a0e9df3ceb1953eef464af5b68ca2a5223675451f2e5952c761f1af",
+    "swift13-eager/build/strata": "f28176486815ee8ea911824871b432cc4957c39b6e2123ae7863e0bd6e2ed2d1",
+    "swift13-residual/final01/stats.json": "9f5cc3fffdae267e11e4557ae5c8d30f3fddaf88ad92b2dff5f7313ecce2e8fa",
+    "swift13-residual/residual.bin": "ed2fbd0538c224389248221b8d7e91f75146952ad32b7146392c55b7b55a79d1",
+    "swift13-residual/final.py": "9ff3a74644190afa18177cab9a8d2ba8e815b8081e32cecb721ba362e7d8a958",
+    "swift13-residual/export.py": "8669b432f981b2186c4cd58c03fe1ca9bf6a694f7cbeff6a50188f6cc282dabf",
+    "swift13-residual/check.log": "563fa0135e57c0c4ace0a94ce447f653f14c7d1e30e300e49f444ae8d8a61619",
+    "swift13-residual/fit_res.py": "7f06df2d4d3877a2edf5a363c157e6d01e3758030fc22a39b281accb2b10beb0",
+    "swift13-residual/final01/arm/requests.private.jsonl": "0bf23e9f20c7f590ba737d49a6cef5875cbeef18efc6b062d1c9d7106a473bb7"
+  }
+}

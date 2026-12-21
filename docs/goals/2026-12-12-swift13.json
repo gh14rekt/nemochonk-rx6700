@@ -1,0 +1,501 @@
+{
+  "scope": "amude; Swift R12 PP4 four gfx906, segmented HIP=2. Live baseline separate from matched frozen e12 inputs, diagnostic replays and counterfactual prices. Research only.",
+  "release": "af8dde77",
+  "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+  "release_elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+  "successful_live": {
+    "base": {
+      "solved": "8/8 (two rounds)",
+      "generated": 10714,
+      "decode_ms": 59844.3,
+      "prefill_ms": 33778.10000000001,
+      "tps": 179.031,
+      "windows": 2656,
+      "yield_per_window": 4.0339,
+      "asks": 2606,
+      "ask_ms": 2.6885,
+      "first_hit": [
+        2158,
+        2606
+      ],
+      "verify_commit_emit_ms": {
+        "2": 13.683,
+        "4": 16.8638,
+        "6": 20.5934,
+        "8": 24.24
+      }
+    },
+    "wide": {
+      "solved": "2/4 (8192 low)",
+      "generated": 28082,
+      "decode_ms": 182923.99999999997,
+      "prefill_ms": 21709.399999999998,
+      "tps": 153.517,
+      "windows": 8749,
+      "yield_per_window": 3.2097,
+      "asks": 8733,
+      "ask_ms": 2.6033,
+      "first_hit": [
+        6622,
+        8731
+      ],
+      "verify_commit_emit_ms": {
+        "2": 13.7909,
+        "4": 17.2651,
+        "6": 20.8899,
+        "8": 24.7297
+      }
+    }
+  },
+  "model": {
+    "scope": "Mean prices, even-width DP, full window charged at cap, not deployable policies or hardware throughput. Base one trajectory per repeated request; wide drops divergent last trace-rollup turn (201 vs 200); prefix is nested. No labels used for training.",
+    "order": [
+      "base",
+      "wide"
+    ],
+    "positions": [
+      5332,
+      27865
+    ],
+    "hindsight_width_tps": [
+      201.2,
+      176.02
+    ],
+    "causal_linear_tps": [
+      178.53,
+      154.48
+    ],
+    "exact4_free_causal_tps": [
+      187.97,
+      164.73
+    ],
+    "any_unary_free_hindsight_tps": [
+      217.8,
+      194.86
+    ],
+    "zero_ask_causal_tps": [
+      202.7,
+      177.25
+    ],
+    "diagnostic_next_transitions": [
+      1280,
+      8685
+    ],
+    "exact4_hits": [
+      490,
+      3941
+    ],
+    "depth4_hit_pct": [
+      98.75,
+      98.91
+    ],
+    "causal_miss_old_vs_fresh_streak": [
+      [
+        0.208,
+        3.581
+      ],
+      [
+        0.214,
+        2.595
+      ]
+    ]
+  },
+  "matched": {
+    "scope": "One seed excluded, three warm continuations, Swift own release output IDs and prefix accounting; no TTCR or live claim. Adaptive unless widths explicitly held fixed.",
+    "generated": 1235,
+    "reused": 4126,
+    "read_n": 2761
+  },
+  "phase": {
+    "source": "c6faf0bb",
+    "schedule": "clean recorded, forced real asks phase and clean, 331 warm windows",
+    "arms": [
+      {
+        "tps": 171.982,
+        "accepted": 909,
+        "offered": 1258,
+        "counts": [
+          0,
+          38,
+          4,
+          181,
+          4,
+          27,
+          0,
+          74
+        ],
+        "even_ms": [
+          14.2,
+          16.8603,
+          21.9273,
+          24.123
+        ]
+      },
+      {
+        "tps": 149.859,
+        "accepted": 909,
+        "offered": 1258,
+        "counts": [
+          0,
+          38,
+          4,
+          181,
+          4,
+          27,
+          0,
+          74
+        ],
+        "even_ms": [
+          17.0664,
+          19.231,
+          30.0986,
+          27.821
+        ]
+      },
+      {
+        "tps": 170.736,
+        "accepted": 909,
+        "offered": 1258,
+        "counts": [
+          0,
+          38,
+          4,
+          181,
+          4,
+          27,
+          0,
+          74
+        ],
+        "even_ms": [
+          14.7948,
+          16.8869,
+          22.1075,
+          24.232
+        ]
+      }
+    ],
+    "T4_marked_sum_not_wall_ms": {
+      "combine": 0.7127,
+      "hc_attn": 3.5778,
+      "hc_ffn": 3.5151,
+      "mixer_including_state": 10.4942,
+      "routed_down": 2.6113,
+      "routed_gu": 4.5939,
+      "router_and_resident_plan": 1.965
+    },
+    "T4_marked_layer_total_by_owner_group_ms": [
+      3.854,
+      3.841,
+      3.89,
+      3.874,
+      3.735,
+      3.76,
+      3.896,
+      3.887
+    ]
+  },
+  "concurrent": {
+    "source": "6c61ec57",
+    "scope": "Private same-anchor replay, NOT a causally usable next ask. Same recorded schedule, paired to sham. Device events include contention/waits, not standalone head cost. Single passes, mean ms; T0 pools widths.",
+    "arms": {
+      "1-sham-T0": {
+        "n": 328,
+        "joined_delta": 0.0,
+        "verify_delta": 0.0,
+        "launch": 0.4606,
+        "body": 0.0,
+        "head": 0.0,
+        "tail": 0,
+        "late": 0,
+        "layers": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "2-early-T0": {
+        "n": 328,
+        "joined_delta": 1.6659,
+        "verify_delta": 1.6628,
+        "launch": 0.5006,
+        "body": 1.9561,
+        "head": 8.1945,
+        "tail": 0.0013,
+        "late": 21,
+        "layers": [
+          0.3912,
+          0.3791,
+          0.3793,
+          0.3796,
+          0.3795,
+          0.0
+        ]
+      },
+      "3-pp0-T0": {
+        "n": 328,
+        "joined_delta": 2.127,
+        "verify_delta": 2.1269,
+        "launch": 10.1325,
+        "body": 2.5289,
+        "head": 1.7462,
+        "tail": 0,
+        "late": 0,
+        "layers": [
+          0.5315,
+          0.5071,
+          0.4749,
+          0.4783,
+          0.4596,
+          0.0
+        ]
+      },
+      "4-pp1-T0": {
+        "n": 328,
+        "joined_delta": 1.2016,
+        "verify_delta": 1.1684,
+        "launch": 12.7843,
+        "body": 2.6397,
+        "head": 2.9246,
+        "tail": 0.0284,
+        "late": 46,
+        "layers": [
+          0.5107,
+          0.5251,
+          0.5145,
+          0.5154,
+          0.5123,
+          0.0
+        ]
+      },
+      "5-pp2-T0": {
+        "n": 328,
+        "joined_delta": 1.298,
+        "verify_delta": 1.151,
+        "launch": 14.9756,
+        "body": 2.7346,
+        "head": 1.7051,
+        "tail": 0.1359,
+        "late": 133,
+        "layers": [
+          0.5351,
+          0.5232,
+          0.5408,
+          0.5376,
+          0.5144,
+          0.0
+        ]
+      },
+      "6-cut-T0": {
+        "n": 328,
+        "joined_delta": 1.4607,
+        "verify_delta": 1.4594,
+        "launch": 16.1162,
+        "body": 1.1411,
+        "head": 0.0114,
+        "tail": 0.0003,
+        "late": 6,
+        "layers": [
+          0.5562,
+          0.5371,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "7-body-T0": {
+        "n": 328,
+        "joined_delta": 0.9344,
+        "verify_delta": 0.9246,
+        "launch": 14.9951,
+        "body": 2.716,
+        "head": 0.0051,
+        "tail": 0.0036,
+        "late": 74,
+        "layers": [
+          0.5347,
+          0.5276,
+          0.5368,
+          0.5399,
+          0.5172,
+          0.0
+        ]
+      },
+      "8-loop-T0": {
+        "n": 328,
+        "joined_delta": 2.0525,
+        "verify_delta": 2.0522,
+        "launch": 0.5266,
+        "body": 2.3375,
+        "head": 4.1303,
+        "tail": 0.0001,
+        "late": 1,
+        "layers": [
+          0.3916,
+          0.3794,
+          0.3801,
+          0.3802,
+          0.3797,
+          0.3797
+        ]
+      }
+    }
+  },
+  "HC": {
+    "source": "d91de4e2",
+    "modes": [
+      "staged",
+      "forward",
+      "direct",
+      "both",
+      "staged"
+    ],
+    "vgpr": [
+      79,
+      84,
+      79,
+      84
+    ],
+    "scratch_bytes": [
+      0,
+      44,
+      0,
+      8
+    ],
+    "waves_per_simd": 3,
+    "arms": [
+      {
+        "tps": 172.604,
+        "accepted": 911,
+        "offered": 1260,
+        "counts": [
+          0,
+          34,
+          4,
+          184,
+          4,
+          25,
+          0,
+          75
+        ],
+        "even_ms": [
+          14.1382,
+          16.8812,
+          21.905,
+          24.138
+        ]
+      },
+      {
+        "tps": 166.971,
+        "accepted": 909,
+        "offered": 1254,
+        "counts": [
+          0,
+          41,
+          4,
+          177,
+          4,
+          28,
+          0,
+          74
+        ],
+        "even_ms": [
+          14.5335,
+          17.5209,
+          22.5399,
+          25.093
+        ]
+      },
+      {
+        "tps": 173.636,
+        "accepted": 911,
+        "offered": 1254,
+        "counts": [
+          0,
+          36,
+          4,
+          183,
+          4,
+          24,
+          0,
+          75
+        ],
+        "even_ms": [
+          14.0122,
+          16.8094,
+          21.729,
+          24.04
+        ]
+      },
+      {
+        "tps": 174.381,
+        "accepted": 912,
+        "offered": 1249,
+        "counts": [
+          0,
+          37,
+          4,
+          181,
+          4,
+          24,
+          0,
+          75
+        ],
+        "even_ms": [
+          13.9849,
+          16.7991,
+          21.7631,
+          24.013
+        ]
+      },
+      {
+        "tps": 172.027,
+        "accepted": 910,
+        "offered": 1255,
+        "counts": [
+          0,
+          37,
+          4,
+          182,
+          4,
+          26,
+          0,
+          74
+        ],
+        "even_ms": [
+          14.346,
+          16.8782,
+          22.1268,
+          24.131
+        ]
+      }
+    ]
+  },
+  "sha256_relative_to_strata_rd": {
+    "swift-r12-frontier-1249/price.py": "39184dffeca88743fce4a2951dd93359cc8cfc373f6cf0dc041bb6a4cebf3493",
+    "swift-r12-frontier-1249/anchors.patch": "fc09131497e5676321205ab3edba1b7381111bea4085c23f0996738d4671cf8a",
+    "swift-r12-frontier-1249/gdn.hip": "3c794428c12a642c9e306984b0d114e20f28613c6713e9cd5ddf8e0c11d79fc4",
+    "swift-r12-frontier-1249/gdn-results.json": "5d0f1838bb926ca2feca30bceb8c2d0130c8c6c353d99d71a74f864a3ed9d43f",
+    "swift-r12-frontier-1249/base-price.json": "3e6563027b09017424c7ec9961bfc3a5d7b1f2bf011b23525308543191bef07f",
+    "swift-r12-frontier-1249/prefix-price.json": "5f8c15cfa65cd07914229bbc88b9c0a268e9b2124feee526871de473d33e6b52",
+    "swift-r12-frontier-1249/wide-price.json": "37b6bf177ca072c807c62abe9a3b7a336624f579c7a6883bbbd9b5633a3ae169",
+    "swift-r12-frontier-1249/service.json": "99f92dce62bac7de7e6b989454d515f21d3401b129b4adff21f64f60f516a6e6",
+    "swift13-depth/census.py": "0d504de63f1427e4f0e69c3ac654c0dc34f7f65cf229e89648a6ca894785853f",
+    "swift13-phase/captured/release/requests.private.jsonl": "eb870877e1603663d60152f083fa9e68f5ff457fd35cdd685f962d6de85521ba",
+    "swift13-phase/swift02/0-clean/matched.private.json": "2b2156361b7c388329330e76d089a3eecd5fc3703be2346e57a5baeaff49dbf8",
+    "swift13-phase/swift02/1-phase/matched.private.json": "f1af4c609742c2f6686e06a3bd2cfe0289f4e3bf264e72ebd7645c091fef47f9",
+    "swift13-phase/swift02/2-clean/matched.private.json": "34fba1e1e04b41c7ef6d07a6ffdebeba55078660da5e0a4ed946897ca3897cc7",
+    "swift13-phase/swift02/1-phase/phase-analysis.private.json": "8151cf74eb9c1dc91f260f69bf83ecadf530c92694192d0d0c9c47f599ad003e",
+    "swift13-overlap/ov01/prices.json": "4803583f4b4b27fe45c9e091f1d5411fdf0a66f6ff8804d18ad391200485eaff",
+    "swift13-overlap/build/strata": "b6ff1a6bb2c5e0e1724d34e796d7745f86ec100c5a5992a8163cdaf3b1fb81fa",
+    "swift13-hc/matrix01/0-0/matched.private.json": "b063507ecd61e8e6ece00a55ab47ddfa2faa5931d5261237a0b4129c509980dd",
+    "swift13-hc/matrix01/1-1/matched.private.json": "91ec717d6b0d1e40e11b904af44bd824d0931ff1807a5b56cc9a5380ba00b4a0",
+    "swift13-hc/matrix01/2-2/matched.private.json": "31409109ba68f56eb4e1e756927d7d7f48f5ea66b0072c74f40d5492eac21fa2",
+    "swift13-hc/matrix01/3-3/matched.private.json": "67aaa34ad8f90c40f32ee89329791fd671c26970f66d0ba6429d4f8d5dcb8e93",
+    "swift13-hc/matrix01/4-0/matched.private.json": "979f4fcffb048158b194b1c9a11d8afa9e51b004996ba84db1da2998d4e03db2",
+    "swift13-hc/build/strata": "ab869b2dc154fc4d72d20b7c542cbb237ebcdf259e08fd3bc6ab5ed7f4c97ee2"
+  }
+}

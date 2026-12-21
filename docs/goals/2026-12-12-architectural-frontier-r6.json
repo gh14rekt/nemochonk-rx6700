@@ -1,0 +1,327 @@
+{
+  "date": "2026-12-12 UTC+3",
+  "hardware": "amude 4x Vega20 gfx906",
+  "scope": "Direct loopback, pinned e12 frontend and permanent harness. No relay. Per-task TTCR summed, tokens pooled over native decode time. Metadata only.",
+  "baseline": "2026-12-12-architectural-frontier-r5.json",
+  "switches": [
+    "STRATA_DFLASH2_QWEN_HEAD_TP4",
+    "STRATA_IQ4_DIRECT512",
+    "STRATA_Q4_DIRECT512",
+    "STRATA_Q4_INDEX512",
+    "STRATA_Q5_DIRECT512"
+  ],
+  "live": [
+    {
+      "arm": "r6-live0",
+      "run_sha256": "6869472214af36ba9ef54ed138f269ef672b7b5ecbf71cbd115ee74b00484b3e",
+      "identity": {
+        "config_sha256": "993575db1ee2994d726ef47a22e382c29c8ffff4869d35cb88453318e0c2e7dd",
+        "elf_sha256": "504010bd82bd720656a3fe31d9dc39edf48bc908fbb23de1282b739498e71a87",
+        "source_commit": "ff97c7dbb9d40d76e02676a8b91ac30abf4b94c9"
+      },
+      "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "status": "PASS",
+      "total_ttcr_s": 121.84885593899526,
+      "matched_trajectories_and_workspaces": true,
+      "tasks": [
+        {
+          "task": "stream-usage",
+          "ttcr_s": 20.084667552029714,
+          "tg_tps": 134.16263149106695
+        },
+        {
+          "task": "admission",
+          "ttcr_s": 25.391133380006067,
+          "tg_tps": 148.43962442215718
+        },
+        {
+          "task": "cache-audit",
+          "ttcr_s": 34.45268657698762,
+          "tg_tps": 119.68738227959163
+        },
+        {
+          "task": "retry-debug",
+          "ttcr_s": 41.92036842997186,
+          "tg_tps": 147.1636952998379
+        }
+      ],
+      "tg_tps": 137.78018340111163,
+      "engine_generated": 10513,
+      "fresh_tokens": 9640,
+      "reused_tokens": 71199,
+      "decode_ms": 76302.7,
+      "prefill_ms": 19669.8,
+      "draft_offered": 9858,
+      "draft_accepted": 7385
+    },
+    {
+      "arm": "r6-live1",
+      "run_sha256": "e087569016e451d74439af84f6e29aa29ad497bb4b4216bbf310df5c3b42d244",
+      "identity": {
+        "config_sha256": "993575db1ee2994d726ef47a22e382c29c8ffff4869d35cb88453318e0c2e7dd",
+        "elf_sha256": "504010bd82bd720656a3fe31d9dc39edf48bc908fbb23de1282b739498e71a87",
+        "source_commit": "ff97c7dbb9d40d76e02676a8b91ac30abf4b94c9"
+      },
+      "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "status": "PASS",
+      "total_ttcr_s": 122.69758909905795,
+      "matched_trajectories_and_workspaces": true,
+      "tasks": [
+        {
+          "task": "stream-usage",
+          "ttcr_s": 20.688752655056305,
+          "tg_tps": 132.7188787856264
+        },
+        {
+          "task": "admission",
+          "ttcr_s": 25.82885587005876,
+          "tg_tps": 148.35775321135387
+        },
+        {
+          "task": "cache-audit",
+          "ttcr_s": 34.3837657639524,
+          "tg_tps": 119.71935113065626
+        },
+        {
+          "task": "retry-debug",
+          "ttcr_s": 41.79621480999049,
+          "tg_tps": 147.08741009525045
+        }
+      ],
+      "tg_tps": 137.51417587635365,
+      "engine_generated": 10513,
+      "fresh_tokens": 9640,
+      "reused_tokens": 71199,
+      "decode_ms": 76450.3,
+      "prefill_ms": 19779.6,
+      "draft_offered": 9829,
+      "draft_accepted": 7377
+    }
+  ],
+  "selected": {
+    "generated": 21026,
+    "tg_tps": 137.64705112174556,
+    "ttcr_s": 244.5464450380532
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "1c99fc8b070c12db3cacf2c46ab7007ca0b74cb2ed34025acbbe6fc5cd9b5321",
+    "committed_result_finish_usage_prefix_generated_exact": 28,
+    "all_counters_exact": 7,
+    "varying_fields": {
+      "draft_offered": 20,
+      "draft_accepted": 9
+    }
+  },
+  "state": {
+    "status": "WARM_OWN_TARGET_STATE_AND_ROLLBACK_PASS",
+    "requests": {
+      "t1": 13,
+      "dflash": 13,
+      "fresh-replay": 13,
+      "forced-reject": 2
+    },
+    "full_GDN_comparisons": {
+      "t1": 2,
+      "dflash": 14,
+      "fresh-replay": 25,
+      "forced-reject": 2
+    },
+    "forced_rejections": {
+      "cold_rejected_windows": 45,
+      "drafter_ask_arithmetic_tested": false,
+      "payload_sha256": "be9f27b70ccdde32d4de80a62ae65ac0ba647697e841659ec865d1ca8eec569b",
+      "warm_rejected_windows": 1
+    },
+    "scope": "Target state exact at actual warm prefill boundaries; live carry witnessed when enabled; no checkpoint tap restoration claim"
+  },
+  "profile": {
+    "status": "VALID_ACTUAL_WARM_ADAPTIVE_T2_T3_DIAGNOSTIC",
+    "observer": "b4427c544c2f02a3fa3be41ebd9c6a682682c5be9b6d1ad90b086605557a0842",
+    "clean_phase_clean_tps": [
+      137.8296262832948,
+      133.34018887003614,
+      136.90434292954177
+    ],
+    "weighted_ms_per_window": {
+      "activation_quant_ms": 0.0,
+      "commit_emit_ms": 0.2979535864978903,
+      "cpu_ms": 0.0,
+      "draft_ms": 3.013523206751055,
+      "gpu_reach_wait_ms": 0.0,
+      "jobs_ms": 0.0,
+      "layer_host_ms": 0.0,
+      "plan_ms": 0.0,
+      "staging_ms": 0.08924050632911393,
+      "verify_ms": 21.300928270042196
+    },
+    "windows": 474,
+    "scope": "Matched e12 stream-usage, diagnostic, phase subsets overlap, no time subtraction",
+    "widths": {
+      "2": {
+        "windows": 48,
+        "mean_ms": {
+          "combine": 0.33984,
+          "gdn_recurrence_subset": 0.47273,
+          "hc_attn": 1.74858,
+          "hc_ffn": 1.74655,
+          "head_hc": 0.04178,
+          "head_input_quantize": 0.00534,
+          "head_matrix": 0.70273,
+          "head_pick": 0.02099,
+          "layer_other": 0.92995,
+          "layer_total": 16.94243,
+          "mixer_including_state": 6.40428,
+          "qsa_attention_subset": 1.03845,
+          "qsa_index_query_norm_rope_subset": 0.09421,
+          "qsa_index_query_projection_subset": 0.13959,
+          "qsa_input_quantize_subset": 0.05556,
+          "qsa_key_value_projection_norm_subset": 0.31011,
+          "qsa_kv_resolve_subset": 0.02628,
+          "qsa_output_gate_subset": 0.061,
+          "qsa_output_projection_subset": 0.22925,
+          "qsa_output_quantize_subset": 0.05638,
+          "qsa_query_norm_rope_subset": 0.15838,
+          "qsa_query_projection_subset": 0.34829,
+          "qsa_scores_topk_subset": 0.22188,
+          "qsa_state_append_subset": 0.18878,
+          "routed_down": 1.55781,
+          "routed_gu": 2.21519,
+          "routed_hidden_quantize": 0.10853,
+          "routed_input_quantize": 0.24135,
+          "router_and_resident_plan": 1.31364,
+          "shared_dispatch_on_main": 0.10757,
+          "shared_expert_elapsed_subset": 1.33359,
+          "shared_join": 0.22914,
+          "shared_routed_envelope_intersection_subset": 0.0
+        }
+      },
+      "3": {
+        "windows": 48,
+        "mean_ms": {
+          "combine": 0.34181,
+          "gdn_recurrence_subset": 0.59564,
+          "hc_attn": 2.04024,
+          "hc_ffn": 2.02654,
+          "head_hc": 0.04778,
+          "head_input_quantize": 0.00575,
+          "head_matrix": 0.84753,
+          "head_pick": 0.02111,
+          "layer_other": 1.16801,
+          "layer_total": 20.21309,
+          "mixer_including_state": 7.5216,
+          "qsa_attention_subset": 1.11491,
+          "qsa_index_query_norm_rope_subset": 0.09241,
+          "qsa_index_query_projection_subset": 0.17741,
+          "qsa_input_quantize_subset": 0.06137,
+          "qsa_key_value_projection_norm_subset": 0.36359,
+          "qsa_kv_resolve_subset": 0.02689,
+          "qsa_output_gate_subset": 0.06215,
+          "qsa_output_projection_subset": 0.29874,
+          "qsa_output_quantize_subset": 0.0595,
+          "qsa_query_norm_rope_subset": 0.16009,
+          "qsa_query_projection_subset": 0.39591,
+          "qsa_scores_topk_subset": 0.22732,
+          "qsa_state_append_subset": 0.20934,
+          "routed_down": 2.208,
+          "routed_gu": 2.84177,
+          "routed_hidden_quantize": 0.11693,
+          "routed_input_quantize": 0.22805,
+          "router_and_resident_plan": 1.38254,
+          "shared_dispatch_on_main": 0.1081,
+          "shared_expert_elapsed_subset": 1.58504,
+          "shared_join": 0.22951,
+          "shared_routed_envelope_intersection_subset": 0.00011
+        }
+      }
+    }
+  },
+  "matched_native_tps": {
+    "00-carry": 124.69347522959306,
+    "01-idx": 127.93632783272902,
+    "02-direct-idx": 133.81492948056416,
+    "03-combo": 137.7551923791986,
+    "04-combo": 137.94326241134752,
+    "05-direct-all": 131.511109984195,
+    "06-carry": 124.9698819371938
+  },
+  "regression": "MMVF 480 cases 1879368 values exact; direct T1-4 L0/3/10/32/39 exact and invalid id/slot reset. Forced rejection tape substitutes for TP4 ask.",
+  "raw_sha256_relative_to_strata_rd": {
+    "pp-screen-r1/r6-live0/run/run.json": "6869472214af36ba9ef54ed138f269ef672b7b5ecbf71cbd115ee74b00484b3e",
+    "pp-screen-r1/carry-live0/run/run.json": "91c4c40c32b7a49ee98081c30b23183f0eafd30ec7dceb4b02afc01a4148a44f",
+    "pp-screen-r1/r6-live1/run/run.json": "e087569016e451d74439af84f6e29aa29ad497bb4b4216bbf310df5c3b42d244",
+    "pp-screen-r1/carry-live1/run/run.json": "a56a178dcc05a7f5a80e8422f695bf7ea525ae69aeb4b19dddc83ac0d8e0e30e",
+    "pp-screen-r1/combo.json": "993575db1ee2994d726ef47a22e382c29c8ffff4869d35cb88453318e0c2e7dd",
+    "pp-screen-r1/carry.json": "c50a08d88f69c1e7d0a34fe43cbc2c1c71b92facd0fbe729fcd643ab170aeb6c",
+    "pp-screen-r1/r6-replay0/run/run.json": "4686b1694440635767e5f411856b4d5546beb685f7dd746fbc073c9f6ceb5404",
+    "pp-screen-r1/r6-live0/run/private/replay.json": "6b81c03e5719b4b5c83f67ef1b357d75c31715f1c507e8737aa7e0dee8977a51",
+    "pp-screen-r1/r6-phase/1-phase/phase-analysis.private.json": "fb256e8e30958bd3bd51c9fe435cc1bfc7cbec89844e7b62e29116e14337e7be",
+    "pp-screen-r1/r6-phase/0-clean/matched.private.json": "14b36ba742b5eb652eb1e80188c2be969118a8e774d0a75fc397445dd6250204",
+    "pp-screen-r1/r6-phase/1-phase/matched.private.json": "a6fcb3d47dacd9d32f73cc3f2778885185d921264bcf0162faaf36fea5b27254",
+    "pp-screen-r1/r6-phase/2-clean/matched.private.json": "c20aee96ed972172c114dd98bfb8585f132a017cf528b75476bd2823ac3553d2",
+    "pp6/regression/index.log": "b371d9c4009c3d959487ae510c03d167ec8427d14bc1a31cc872018045bc2abe",
+    "pp6/regression/direct-0.jsonl": "10692bb0e0b0a47fd69918d23402a5dcc75742fe999dc86e4a6624a7bc53b97a",
+    "pp6/regression/direct-3.jsonl": "8ff9f408380937483ca3be1ee0d749efc1f634384ed15e7795137b6b71e45301",
+    "pp6/regression/direct-10.jsonl": "5c949dc3962f3d66520c53744dd4f1b9f0ffb69448f0ca116308b06a48735e07",
+    "pp6/regression/direct-32.jsonl": "9de38a09d262faa550a92255a6a35c6d49d62250738dbd018a5f1214acfe4ddd",
+    "pp6/regression/direct-39.jsonl": "fcfb48b3c91f2a887d91cf79842a051e38f1e5a75e43fbf6c07998453187e8c1",
+    "pp-screen-r1/native6/00-carry/matched.private.json": "43a273e042b650401bd8b70c9e78f0dbba0251268d93ca4cd50087b1f151e99a",
+    "pp-screen-r1/native6/01-idx/matched.private.json": "d838cff1025ecddc84ef4f874b6a748331396f4aa2e2e7343bc6ebdf0019f21f",
+    "pp-screen-r1/native6/02-direct-idx/matched.private.json": "aeaf56ca8ab0b6721171ec8f902487b9747de0015ec6bbf438e908aba3052457",
+    "pp-screen-r1/native6/03-combo/matched.private.json": "3f1831df3a3000f3bd9088ce4fefe21b2ce3f9a98ecb75de8627e2713e7d7d95",
+    "pp-screen-r1/native6/04-combo/matched.private.json": "0ba174b9b9d8502485ad1709c861573b2bef5cc796e4e6db4458f96cc41a8c70",
+    "pp-screen-r1/native6/05-direct-all/matched.private.json": "00b768fcdf8cc62050b26cf40488da17e9bd8f3facbb23e9f788383bc9c8fb6a",
+    "pp-screen-r1/native6/06-carry/matched.private.json": "cdbd903f9fc009fbb3d566ecf7271fee7def82abb4f4208524447834155a527c",
+    "pp6/qual/combo/state-output/summary.private.json": "2a3718d2748bb136644eddf604a4d281900ff7d63eee26d2ac9af2ff55cfd7d7",
+    "pp6/qual/combo/capacity-output/summary.private.json": "5c5b1a3b600fe196b224068955b98d2e3a8ad8b616029f3ee0a1c532c4493f1a"
+  },
+  "capacity": {
+    "status": "WARM_FILLED_CAPACITY_OWN_REPLAY_PASS",
+    "arms": [
+      {
+        "arm": "first",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "reused": 0,
+            "read_n": 349000,
+            "generated": 16,
+            "pp_ms": 145402.5,
+            "tg_ms": 515.0
+          },
+          {
+            "prompt": 349016,
+            "reused": 349015,
+            "read_n": 1,
+            "generated": 16,
+            "pp_ms": 1.6,
+            "tg_ms": 264.3
+          }
+        ]
+      },
+      {
+        "arm": "fresh-replay",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "reused": 0,
+            "read_n": 349000,
+            "generated": 16,
+            "pp_ms": 145527.9,
+            "tg_ms": 494.9
+          },
+          {
+            "prompt": 349016,
+            "reused": 349015,
+            "read_n": 1,
+            "generated": 16,
+            "pp_ms": 2.0,
+            "tg_ms": 264.1
+          }
+        ]
+      }
+    ]
+  }
+}

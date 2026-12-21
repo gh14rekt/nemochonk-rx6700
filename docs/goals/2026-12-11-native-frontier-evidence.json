@@ -1,0 +1,1153 @@
+{
+  "date": "2026-12-11",
+  "scope": "native-frontier-hardware-and-matched-direct-warm-agentops",
+  "selection": "retain-e12",
+  "phase_promoted": false,
+  "reason": "Phase, Coeff16, HC W8A8 and GDN QKV W4A8 failed warm task quality; Front32 and snapshot tap cache did not improve TTCR. Minimal live carry and arithmetic-preserving dataflow qualification in progress.",
+  "rounds": [
+    {
+      "arm": "e12-live-r0",
+      "status": "PASS",
+      "identity": {
+        "config_sha256": "126a3c6ef576835c3968434f589e2ce8fd6747b7966cb38f3979432fb410b761",
+        "elf_sha256": "ae46a9d6372bee221386f938dc46f307a98de05d9615572ee2b55b408291d0b2",
+        "source_commit": "e12e899feb9d40353267c149f2876946aa184e56"
+      },
+      "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "run_sha256": "4e04612b02f21d0710d6d77c4ecd9a5c5c92a3c659a288032df92acbe8c93dce",
+      "generated": 10513,
+      "decode_ms": 90999.5,
+      "tg_tps": 115.52810729729285,
+      "fresh": 9640,
+      "reused": 71199,
+      "prefill_ms": 20059.6,
+      "total_ttcr_s": 137.6678320521023,
+      "tasks": [
+        {
+          "task": "stream-usage",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 22.1642740520183,
+          "generated": 1607
+        },
+        {
+          "task": "admission",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 27.645092750084586,
+          "generated": 1856
+        },
+        {
+          "task": "cache-audit",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 39.8382249569986,
+          "generated": 2510
+        },
+        {
+          "task": "retry-debug",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 48.020240293000825,
+          "generated": 4540
+        }
+      ]
+    },
+    {
+      "arm": "e12-live-r1",
+      "status": "PASS",
+      "identity": {
+        "config_sha256": "126a3c6ef576835c3968434f589e2ce8fd6747b7966cb38f3979432fb410b761",
+        "elf_sha256": "ae46a9d6372bee221386f938dc46f307a98de05d9615572ee2b55b408291d0b2",
+        "source_commit": "e12e899feb9d40353267c149f2876946aa184e56"
+      },
+      "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "run_sha256": "68f41df87eb483dbb696313975a543cecb828f0c9d1808549333045f02c3a837",
+      "generated": 10513,
+      "decode_ms": 90906.2,
+      "tg_tps": 115.64667756434655,
+      "fresh": 9640,
+      "reused": 71199,
+      "prefill_ms": 20109.5,
+      "total_ttcr_s": 138.0442977269413,
+      "tasks": [
+        {
+          "task": "stream-usage",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 22.534485453972593,
+          "generated": 1607
+        },
+        {
+          "task": "admission",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 27.868810371030122,
+          "generated": 1856
+        },
+        {
+          "task": "cache-audit",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 39.52040642499924,
+          "generated": 2510
+        },
+        {
+          "task": "retry-debug",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 48.12059547693934,
+          "generated": 4540
+        }
+      ]
+    },
+    {
+      "arm": "phase-live-r0",
+      "status": "FAIL",
+      "identity": {
+        "config_sha256": "4277441ea780beefc2d6d55479bcd0482f517f20798cdd3b7758346e02fda515",
+        "elf_sha256": "53630831c0956da2bd10ab4e78a7d90582b2782001199be71ccb6a9f3e7b7707",
+        "source_commit": "96d59d2632657e5e281116c37a8bf837dcfd568c"
+      },
+      "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+      "run_sha256": "8274577bdf3c07e53dd31bc424db55b1cdee29f5573b6a55f3dab643ccf1e0f2",
+      "generated": 25713,
+      "decode_ms": 232647.3,
+      "tg_tps": 110.52352638521917,
+      "fresh": 15325,
+      "reused": 144298,
+      "prefill_ms": 28913.4,
+      "total_ttcr_s": null,
+      "tasks": [
+        {
+          "task": "stream-usage",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 132.62926873599645,
+          "generated": 12229
+        },
+        {
+          "task": "admission",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 31.810649742023088,
+          "generated": 2348
+        },
+        {
+          "task": "cache-audit",
+          "status": "failure",
+          "reason": "turn_budget",
+          "ttcr_s": null,
+          "generated": 6287
+        },
+        {
+          "task": "retry-debug",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 55.801396189955994,
+          "generated": 4849
+        }
+      ]
+    }
+  ],
+  "cleanup_expert_profiles": {
+    "scope": "cleanup-expert-profile-screens",
+    "runtime_image": "sha256:4506bd552794158aa2f5fc161f2250b700b5a79be66b17a1e18c77a2a2c47398",
+    "selection": "retain-e12",
+    "rounds": [
+      {
+        "arm": "cleanup-front32-coeff16-live-r0",
+        "status": "FAIL",
+        "run_sha256": "a35332d26b279903f6afa8b4e360770df6df6391c611058c594041dfd89e6bb0",
+        "identity": {
+          "config_sha256": "3fc47ac4007a69e019044872cee941d2c256be8e3392332f5786541955dd210e",
+          "elf_sha256": "b92dd7ea4a53f4a63f34c700c3d1c53046074fe86812c235d900b5f6a7a9741d",
+          "source_commit": "9e34730ec2075c314b2b445875fbdd6dc0267a82"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "totals": {
+          "engine_generated": 13316,
+          "decode_ms": 110521.2,
+          "fresh_tokens": 10099,
+          "reused_tokens": 69649,
+          "prefill_ms": 19364.0,
+          "tg_tps": 120.48367191090941
+        },
+        "total_ttcr_s": null,
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 22.09379353292752,
+            "generated": 1663
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 41.92202146805357,
+            "generated": 3287
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 39.94287199806422,
+            "generated": 3301
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "failure",
+            "reason": "BoundaryError",
+            "detail": "protected task files changed",
+            "ttcr_s": null,
+            "generated": 5065
+          }
+        ]
+      },
+      {
+        "arm": "cleanup-coeff16-live-r0",
+        "status": "FAIL",
+        "run_sha256": "fcaf3d505a34de4452c90542592227384fb9d7d0330b82197ef6677a828e66a0",
+        "identity": {
+          "config_sha256": "168fb05fd3223a8af19a4fd41e952bc01f82f4cb1b5a1db8ef68621f97508c47",
+          "elf_sha256": "b92dd7ea4a53f4a63f34c700c3d1c53046074fe86812c235d900b5f6a7a9741d",
+          "source_commit": "9e34730ec2075c314b2b445875fbdd6dc0267a82"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "totals": {
+          "engine_generated": 13721,
+          "decode_ms": 115159.0,
+          "fresh_tokens": 9239,
+          "reused_tokens": 58626,
+          "prefill_ms": 18602.1,
+          "tg_tps": 119.14830799155949
+        },
+        "total_ttcr_s": null,
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 39.50246731203515,
+            "generated": 3465
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 20.640662941033952,
+            "generated": 1337
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 49.647545040003024,
+            "generated": 4036
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "failure",
+            "reason": "BoundaryError",
+            "detail": "protected task files changed",
+            "ttcr_s": null,
+            "generated": 4883
+          }
+        ]
+      },
+      {
+        "arm": "cleanup-front32-live-r0",
+        "status": "PASS",
+        "run_sha256": "dcffaf2a20ce13aa6ee5ab08949efd5bd13c82ed10dc9e93bac035e822b1d546",
+        "identity": {
+          "config_sha256": "96489a2f55d765fdc89990ea12801e11ca09e4e4d14c6a3fe9a32d198ae7273b",
+          "elf_sha256": "b92dd7ea4a53f4a63f34c700c3d1c53046074fe86812c235d900b5f6a7a9741d",
+          "source_commit": "9e34730ec2075c314b2b445875fbdd6dc0267a82"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "totals": {
+          "engine_generated": 18332,
+          "decode_ms": 154685.2,
+          "fresh_tokens": 10301,
+          "reused_tokens": 114885,
+          "prefill_ms": 20669.6,
+          "tg_tps": 118.5116611026782
+        },
+        "total_ttcr_s": 203.1631066830596,
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 26.88207042205613,
+            "generated": 2264
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 21.86452238506172,
+            "generated": 1547
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 75.83339049201459,
+            "generated": 6664
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "success",
+            "reason": null,
+            "detail": null,
+            "ttcr_s": 78.58312338392716,
+            "generated": 7857
+          }
+        ]
+      }
+    ],
+    "e12_native_warm_profile": {
+      "status": "PASS_NATIVE_DIAGNOSTIC",
+      "summary_sha256": "fedc4c03d7be52d28117025197ee051765a79880a89971b91cb70b72f4ea0050",
+      "raw_path": "/home/radneon/strata-rd/native-frontier-20261211/e12-native-warm-timing",
+      "warm_requests": 3,
+      "warm_generated": 1556,
+      "clean_warm_tps": [
+        116.64780010945101,
+        116.62506839355714
+      ],
+      "timing_windows": 502,
+      "tokens_per_window": 3.099601593625498,
+      "weighted_ms_per_window": {
+        "activation_quant_ms": 0.0,
+        "commit_emit_ms": 0.8807768924302788,
+        "cpu_ms": 0.0,
+        "draft_ms": 3.1118525896414346,
+        "gpu_reach_wait_ms": 0.0,
+        "jobs_ms": 0.0,
+        "layer_host_ms": 0.0,
+        "plan_ms": 0.0,
+        "staging_ms": 0.08806772908366534,
+        "verify_ms": 22.523346613545815
+      },
+      "output_ids_and_prefix_counters_equal": true
+    },
+    "decision": "Front32+Coeff16 and Coeff16 failed protected-file boundary; Front32 passed 4/4 but TTCR regressed 47.6% versus e12 round0. No second rounds/state/capacity gates or promotion.",
+    "runtime_image_provenance": "/home/radneon/strata-rd/native-frontier-20261211/runtime-image/provenance.json",
+    "runtime_image_reason": "Unchanged cleanup ELF requires GLIBC_2.43; original installed image has 2.39. Compatible image uses recorded host runtime libraries and preserves the original GPU image base."
+  },
+  "original_expert_runtime_screens": {
+    "scope": "original-expert-7a8-live-and-native-dataflow-screens",
+    "selection": "retain-e12",
+    "raw_root": "/home/radneon/strata-rd/native-frontier-20261211",
+    "rounds": [
+      {
+        "arm": "combined7a8-original-live-r0",
+        "status": "PASS",
+        "run_sha256": "562a18f394e79c96dc90085d8414fe687dd01e32c44c05218d3406edb5af84d1",
+        "identity": {
+          "config_sha256": "a08c0efa1622e36bc0f9732b553cc02be7ef1f8e8fb709e86a66cd3a7f173db5",
+          "elf_sha256": "de1d2e62d282e0f118f925358ef5f3735c70ead78015de470ab4c7c19bd170a2",
+          "source_commit": "7a8eb55b25817d397936899101c7e4895ae1b968"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "total_ttcr_s": 136.9332211400615,
+        "totals": {
+          "decode_ms": 91173.70000000001,
+          "draft_accepted": 7159,
+          "draft_offered": 9639,
+          "engine_generated": 10513,
+          "fresh_tokens": 9640,
+          "output_tokens": 10513,
+          "prefill_ms": 20027.1,
+          "reasoning_recoveries": 0,
+          "reused_tokens": 71199,
+          "tg_tps": 115.30737482409948,
+          "pp_tps": 481.34777376654637,
+          "draft_acceptance": 0.7427118995746447
+        },
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 22.353916089050472,
+            "generated": 1607
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 27.440695633064024,
+            "generated": 1856
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 39.376636423985474,
+            "generated": 2510
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 47.761972993961535,
+            "generated": 4540
+          }
+        ],
+        "task_quality_passed": true
+      },
+      {
+        "arm": "combined7a8-tap-live-r0",
+        "status": "PASS",
+        "run_sha256": "983fdcf570c09dec607624f07c780bcd1bd85548b02ce45b4022ec46d4dffc81",
+        "identity": {
+          "config_sha256": "c6fa7f30b47dbc119c636e89c5481a58b09a1aabeb0c7a485ddcc2fb81c5b858",
+          "elf_sha256": "de1d2e62d282e0f118f925358ef5f3735c70ead78015de470ab4c7c19bd170a2",
+          "source_commit": "7a8eb55b25817d397936899101c7e4895ae1b968"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "total_ttcr_s": 138.16226597281639,
+        "totals": {
+          "decode_ms": 90287.5,
+          "draft_accepted": 7398,
+          "draft_offered": 9954,
+          "engine_generated": 10513,
+          "fresh_tokens": 9640,
+          "output_tokens": 10513,
+          "prefill_ms": 21914.699999999997,
+          "reasoning_recoveries": 0,
+          "reused_tokens": 71199,
+          "tg_tps": 116.43915270663159,
+          "pp_tps": 439.8873815292932,
+          "draft_acceptance": 0.7432188065099458
+        },
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 22.335878022946417,
+            "generated": 1607
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 28.44788803497795,
+            "generated": 1856
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 39.461451953975484,
+            "generated": 2510
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 47.917047960916534,
+            "generated": 4540
+          }
+        ],
+        "task_quality_passed": true
+      },
+      {
+        "arm": "combined7a8-hc-live-r0",
+        "status": "FAIL",
+        "run_sha256": "5bec4d3a4f58e81e3b76cea75c6dbd050684e46b23531c89a065dbbaab62c466",
+        "identity": {
+          "config_sha256": "84d2a64329742024558f1dd9b50f778f2a6f1f5185d6acf1c2a00ec4443e400c",
+          "elf_sha256": "de1d2e62d282e0f118f925358ef5f3735c70ead78015de470ab4c7c19bd170a2",
+          "source_commit": "7a8eb55b25817d397936899101c7e4895ae1b968"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "total_ttcr_s": null,
+        "totals": {
+          "decode_ms": 135209.6,
+          "draft_accepted": 10038,
+          "draft_offered": 13856,
+          "engine_generated": 15101,
+          "fresh_tokens": 11511,
+          "output_tokens": 15101,
+          "prefill_ms": 19523.5,
+          "reasoning_recoveries": 0,
+          "reused_tokens": 106162,
+          "tg_tps": 111.68585662556504,
+          "pp_tps": 589.5971521499731,
+          "draft_acceptance": 0.7244515011547344
+        },
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 64.81708959699608,
+            "generated": 5243
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 17.367635474074632,
+            "generated": 1183
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "generated": 4891
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "failure",
+            "reason": "BoundaryError",
+            "ttcr_s": null,
+            "generated": 3784
+          }
+        ],
+        "task_quality_passed": false
+      },
+      {
+        "arm": "combined7a8-gdn-live-r0",
+        "status": "FAIL",
+        "run_sha256": "5c4c8b90f27f44e9a4605935f55924d5a4798ffa068df8f22556e797df37ec18",
+        "identity": {
+          "config_sha256": "dbf67015b73d00d095e7d5b2999794ae0fcfaaefd69a7b35615023d599dfe043",
+          "elf_sha256": "de1d2e62d282e0f118f925358ef5f3735c70ead78015de470ab4c7c19bd170a2",
+          "source_commit": "7a8eb55b25817d397936899101c7e4895ae1b968"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "total_ttcr_s": null,
+        "totals": {
+          "decode_ms": 288021.8,
+          "draft_accepted": 20205,
+          "draft_offered": 27136,
+          "engine_generated": 31455,
+          "fresh_tokens": 17882,
+          "output_tokens": 31488,
+          "prefill_ms": 28068.9,
+          "reasoning_recoveries": 0,
+          "reused_tokens": 128124,
+          "tg_tps": 109.21048337313357,
+          "pp_tps": 637.0751971042683,
+          "draft_acceptance": 0.7445828419811321
+        },
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 52.36398768995423,
+            "generated": 4447
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 28.60128581803292,
+            "generated": 2388
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "failure",
+            "reason": "turn_budget",
+            "ttcr_s": null,
+            "generated": 13050
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "failure",
+            "reason": "BoundaryError",
+            "ttcr_s": null,
+            "generated": 11570
+          }
+        ],
+        "task_quality_passed": false
+      },
+      {
+        "arm": "combined7a8-routerfast-live-r0",
+        "status": "PASS",
+        "run_sha256": "23c140014903c6dc288ed20c9048fd5abc5338dbae2fc88790ebfe87ae8d3c75",
+        "identity": {
+          "config_sha256": "481ea3c85618894535eb89af89bc0c324932ad7c23003c8d9a333ae9b27c3499",
+          "elf_sha256": "de1d2e62d282e0f118f925358ef5f3735c70ead78015de470ab4c7c19bd170a2",
+          "source_commit": "7a8eb55b25817d397936899101c7e4895ae1b968"
+        },
+        "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+        "total_ttcr_s": 135.39472606987692,
+        "totals": {
+          "decode_ms": 89466.90000000001,
+          "draft_accepted": 7153,
+          "draft_offered": 9631,
+          "engine_generated": 10513,
+          "fresh_tokens": 9640,
+          "output_tokens": 10513,
+          "prefill_ms": 20232.5,
+          "reasoning_recoveries": 0,
+          "reused_tokens": 71199,
+          "tg_tps": 117.50714510059026,
+          "pp_tps": 476.4611392561473,
+          "draft_acceptance": 0.7427058457065725
+        },
+        "tasks": [
+          {
+            "task_id": "stream-usage",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 22.314605094958097,
+            "generated": 1607
+          },
+          {
+            "task_id": "admission",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 27.252429345971905,
+            "generated": 1856
+          },
+          {
+            "task_id": "cache-audit",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 38.87599222699646,
+            "generated": 2510
+          },
+          {
+            "task_id": "retry-debug",
+            "status": "success",
+            "reason": null,
+            "ttcr_s": 46.951699401950464,
+            "generated": 4540
+          }
+        ],
+        "task_quality_passed": true
+      }
+    ],
+    "native_controls": {
+      "summary_sha256": "538897ab7cfe2c1e448be0b8faa07e55327c7e089431de1af6d1c991a9cff775",
+      "scope": "input-matched preliminary native screen; no committed-state or task qualification",
+      "arms": [
+        {
+          "arm": "00-original",
+          "delta": {},
+          "warm_decode_ms": 13453.4,
+          "warm_generated": 1556,
+          "warm_prefill_ms": 2326.9,
+          "warm_tps": 115.65849525027132,
+          "warm_wall_ms": 15785.822907,
+          "config_sha256": "a08c0efa1622e36bc0f9732b553cc02be7ef1f8e8fb709e86a66cd3a7f173db5",
+          "output_ids_and_prefix_counters_equal": null
+        },
+        {
+          "arm": "01-routerfast",
+          "delta": {
+            "STRATA_HIP_ROUTER_FAST": "1"
+          },
+          "warm_decode_ms": 13348.800000000001,
+          "warm_generated": 1556,
+          "warm_prefill_ms": 2326.4,
+          "warm_tps": 116.56478484957448,
+          "warm_wall_ms": 15681.322391000002,
+          "config_sha256": "481ea3c85618894535eb89af89bc0c324932ad7c23003c8d9a333ae9b27c3499",
+          "output_ids_and_prefix_counters_equal": true
+        },
+        {
+          "arm": "02-mmvf-rows",
+          "delta": {
+            "STRATA_MMVF_ROWS": "1"
+          },
+          "warm_decode_ms": 13508.099999999999,
+          "warm_generated": 1556,
+          "warm_prefill_ms": 2335.2,
+          "warm_tps": 115.19014517215598,
+          "warm_wall_ms": 15848.792167,
+          "config_sha256": "4dcd5689abd02fa8a24e01a44c6ba40b02cb0f5f1e0ec81af5d7bdac818c88e1",
+          "output_ids_and_prefix_counters_equal": true
+        },
+        {
+          "arm": "03-commit-parallel",
+          "delta": {
+            "STRATA_COMMIT_PARALLEL": "1"
+          },
+          "warm_decode_ms": 13107.1,
+          "warm_generated": 1556,
+          "warm_prefill_ms": 2324.3,
+          "warm_tps": 118.71428462436388,
+          "warm_wall_ms": 15437.320409,
+          "config_sha256": "eef291896d77b259f7b6adb9c91ed96597ee0eba72bb34e3d8b3f28bd40908be",
+          "output_ids_and_prefix_counters_equal": true
+        },
+        {
+          "arm": "04-original",
+          "delta": {},
+          "warm_decode_ms": 13534.2,
+          "warm_generated": 1556,
+          "warm_prefill_ms": 2332.9,
+          "warm_tps": 114.96800697492279,
+          "warm_wall_ms": 15872.513747,
+          "config_sha256": "a08c0efa1622e36bc0f9732b553cc02be7ef1f8e8fb709e86a66cd3a7f173db5",
+          "output_ids_and_prefix_counters_equal": true
+        }
+      ]
+    },
+    "notes": [
+      "Failed-run native rates are diagnostic only and never a production performance claim.",
+      "Task results are one warm round, not a release qualification.",
+      "Native controls compare identical inputs, own output IDs and prefix counters; adaptive work differences remain in raw evidence."
+    ],
+    "actual_warm_phase": {
+      "status": "VALID_ACTUAL_WARM_ADAPTIVE_T2_T3_DIAGNOSTIC",
+      "summary_sha256": "84135e95b9a5fa01ebb3741c31aaa340aeb6dad44d2c3dd0bf40ef548b18773f",
+      "analysis_sha256": "b0e906254e92d49b622921fd383f324c69a5b697c075293fb631f9e16b1ce62a",
+      "scope": {
+        "adaptive_policy_unchanged": true,
+        "body_C_and_routed_E_are_instrumented_sums_not_OFF_cost": true,
+        "cache_semantics": "warm_continuations_only",
+        "clean_speed_claim": false,
+        "cold_seed_samples_excluded_from_aggregates": true,
+        "native_operators_unchanged": true,
+        "operator_envelopes_include_marker_overhead": true,
+        "original_OFF_ON_cost_controls_required": true,
+        "phase_envelopes_are_not_compute_overlap_proof": true,
+        "route_census_verified_from_native_ID_snapshots": true,
+        "shared_elapsed_and_intersection_are_subsets_not_additive": true,
+        "stage_done_excludes_commit": true,
+        "subphases_not_additive_with_parent": true
+      },
+      "widths": {
+        "2": {
+          "body_C_without_routed_E_mean_ms_bounds": [
+            14.241797052359042,
+            14.241799924637442
+          ],
+          "entry_to_final_pick_mean_ms_bounds": [
+            19.88917504789124,
+            19.893374873713377
+          ],
+          "phase_mean_ms_bounds": {
+            "combine": [
+              0.32991195057189526,
+              0.3299120171419629
+            ],
+            "gdn_recurrence_subset": [
+              0.4736180109472467,
+              0.47361810655310904
+            ],
+            "hc_attn": [
+              1.7449793618713256,
+              1.7449797136099037
+            ],
+            "hc_ffn": [
+              1.742342704650872,
+              1.742343055898768
+            ],
+            "head_hc": [
+              0.041249842681038096,
+              0.04124985076006741
+            ],
+            "head_input_quantize": [
+              0.0050666473434487205,
+              0.005066648335782018
+            ],
+            "head_matrix": [
+              0.701867323213096,
+              0.7018674606780245
+            ],
+            "head_pick": [
+              0.020943253459794937,
+              0.02094325756165685
+            ],
+            "layer_other": [
+              0.9263893678261012,
+              0.9263895578654034
+            ],
+            "layer_total": [
+              18.83710120103129,
+              18.837104998570325
+            ],
+            "mixer_including_state": [
+              6.984314189942829,
+              6.984315595869163
+            ],
+            "qsa_attention_subset": [
+              1.0366790319708943,
+              1.0366792401682792
+            ],
+            "routed_down": [
+              2.1798508827954093,
+              2.17985132219364
+            ],
+            "routed_gu": [
+              2.106811224493196,
+              2.106811648133617
+            ],
+            "routed_hidden_quantize": [
+              0.30864204138364465,
+              0.3086421036056262
+            ],
+            "routed_input_quantize": [
+              0.22379572982203902,
+              0.2237957749358516
+            ],
+            "router_and_resident_plan": [
+              1.9596951318870908,
+              1.9596955268989145
+            ],
+            "shared_dispatch_on_main": [
+              0.1075395493427241,
+              0.10753957102905039
+            ],
+            "shared_expert_elapsed_subset": [
+              1.3025445485547442,
+              1.3025448111115774
+            ],
+            "shared_join": [
+              0.22282906644416564,
+              0.2228291113884229
+            ],
+            "shared_routed_envelope_intersection_subset": [
+              0.0,
+              0.0
+            ]
+          },
+          "route_count_imbalance_2": {
+            "max_max_over_balanced": 2.0,
+            "mean_max_over_balanced": 1.2270833333333333,
+            "scope": "Counts per actual layer/window, not weighted kernel cost or achieved EP speedup"
+          },
+          "route_count_imbalance_4": {
+            "max_max_over_balanced": 3.5,
+            "mean_max_over_balanced": 1.6294270833333333,
+            "scope": "Counts per actual layer/window, not weighted kernel cost or achieved EP speedup"
+          },
+          "routed_E_mean_ms_bounds": [
+            4.59530414867225,
+            4.595305073932883
+          ],
+          "windows": 48
+        },
+        "3": {
+          "body_C_without_routed_E_mean_ms_bounds": [
+            16.213848748002956,
+            16.213852019391332
+          ],
+          "entry_to_final_pick_mean_ms_bounds": [
+            23.84432363692682,
+            23.848524020416473
+          ],
+          "phase_mean_ms_bounds": {
+            "combine": [
+              0.34413189273153794,
+              0.3441319620977729
+            ],
+            "gdn_recurrence_subset": [
+              0.5947641683451605,
+              0.5947642883969827
+            ],
+            "hc_attn": [
+              2.0304214981199173,
+              2.0304219074443544
+            ],
+            "hc_ffn": [
+              2.0211282025824677,
+              2.0211286100715324
+            ],
+            "head_hc": [
+              0.04766648487586625,
+              0.047666494211633444
+            ],
+            "head_input_quantize": [
+              0.005589978680897042,
+              0.005589979775727922
+            ],
+            "head_matrix": [
+              0.8464301052117983,
+              0.8464302709902155
+            ],
+            "head_pick": [
+              0.020893253650484587,
+              0.02089325774255374
+            ],
+            "layer_other": [
+              1.1344051159069075,
+              1.1344053496107347
+            ],
+            "layer_total": [
+              22.59490879494608,
+              22.594913350403672
+            ],
+            "mixer_including_state": [
+              8.04327309377078,
+              8.043274712944571
+            ],
+            "qsa_attention_subset": [
+              1.1276319873357457,
+              1.1276322138236323
+            ],
+            "routed_down": [
+              3.138000207921149,
+              3.1380008404040485
+            ],
+            "routed_gu": [
+              2.914091217248295,
+              2.914091802473606
+            ],
+            "routed_hidden_quantize": [
+              0.3289686217736823,
+              0.32896868813468577
+            ],
+            "routed_input_quantize": [
+              0.23739567209244583,
+              0.2373957199672533
+            ],
+            "router_and_resident_plan": [
+              2.0665880154900536,
+              2.0665884321090657
+            ],
+            "shared_dispatch_on_main": [
+              0.10931287549162622,
+              0.1093128975281769
+            ],
+            "shared_expert_elapsed_subset": [
+              1.5654967795600976,
+              1.565497095166874
+            ],
+            "shared_join": [
+              0.22719238181721899,
+              0.22719242761786962
+            ],
+            "shared_routed_envelope_intersection_subset": [
+              0.0,
+              0.0
+            ]
+          },
+          "route_count_imbalance_2": {
+            "max_max_over_balanced": 1.9166666666666667,
+            "mean_max_over_balanced": 1.2115017361111111,
+            "scope": "Counts per actual layer/window, not weighted kernel cost or achieved EP speedup"
+          },
+          "route_count_imbalance_4": {
+            "max_max_over_balanced": 3.0,
+            "mean_max_over_balanced": 1.5670138888888887,
+            "scope": "Counts per actual layer/window, not weighted kernel cost or achieved EP speedup"
+          },
+          "routed_E_mean_ms_bounds": [
+            6.3810600469431265,
+            6.38106133101234
+          ],
+          "windows": 48
+        }
+      },
+      "clean_warm_tps": [
+        114.209,
+        114.444
+      ],
+      "instrumented_warm_tps": 111.43,
+      "note": "Instrumented windows and clean arms have different adaptive work; these are component envelopes, not clean OFF costs or a speed forecast."
+    }
+  },
+  "architecture_reset": {
+    "date": "2026-12-11",
+    "scope": "cleanup only; no new performance experiments",
+    "architecture_requirement": "PP4 is production baseline only; full execution/ownership/scheduling/layout/verification/arithmetic replacement allowed",
+    "published_archive_refs": {
+      "refs/heads/archive/architecture-reset-20261211/dflash-handoff": "8a5d017cccad19acbc343a0848f4294cddb44b42",
+      "refs/heads/archive/architecture-reset-20261211/dflash-live-carry": "efa514af0de3f907c33a7b4c22abd5b2f7ed921d",
+      "refs/heads/archive/architecture-reset-20261211/dflash-snapshot": "aa451255bcde584d95acf13f8426e6e4c5df33d3",
+      "refs/heads/archive/architecture-reset-20261211/g16-prefill": "fa1ce13f9f9ae960f3014edc94a0d269613b5279",
+      "refs/heads/archive/architecture-reset-20261211/live-carry-final": "0efd89bcd7305bd4dec4629f20f772c3f06ae4de",
+      "refs/tags/archive/architecture-reset-20261211/baseline-main": "905e7a5c59bc505d6ce695790237ceef068c75ee",
+      "refs/tags/archive/architecture-reset-20261211/gdn-original-experts": "9363fedb15af65ac71b076844ef911db76b5ccbf",
+      "refs/tags/archive/architecture-reset-20261211/hc-w8a8-rows4-unbuilt": "b80933bfd0b965217d72aefed52403b330a29326",
+      "refs/tags/archive/architecture-reset-20261211/hc-w8a8-v2-quality-negative": "7a8eb55b25817d397936899101c7e4895ae1b968",
+      "refs/tags/archive/architecture-reset-20261211/head-ep4-gdn-full40": "6499676cafb67f623af6055ba5d880273fd66278",
+      "refs/tags/archive/architecture-reset-20261211/head-ep4-qsa-rows2": "9469558cf0c4943084eb71b45f22efaff2c01625",
+      "refs/tags/archive/architecture-reset-20261211/parallel-commit-drain-proof": "8b078533c23ed8352961e8d1b944ebab3ac6c4a4",
+      "refs/tags/archive/architecture-reset-20261211/qsa-v6-observer": "27a8706ecb9ec38387f27d8288ee210442f9b2e6",
+      "refs/tags/archive/architecture-reset-20261211/warm-phase-sampling": "10d8d3bbbc07f2c1c6f9536758f3148dc52ba49d"
+    },
+    "removed_worktrees": [
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-commit-parallel-drain",
+        "head": "8b078533c23ed8352961e8d1b944ebab3ac6c4a4"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-dflash2-live-carry",
+        "head": "efa514af0de3f907c33a7b4c22abd5b2f7ed921d"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-dflash2-tap-cache",
+        "head": "aa451255bcde584d95acf13f8426e6e4c5df33d3"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-g16-prefill-20261211",
+        "head": "fa1ce13f9f9ae960f3014edc94a0d269613b5279"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-gdn-independent-20261211",
+        "head": "9363fedb15af65ac71b076844ef911db76b5ccbf"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-hc-w8a8",
+        "head": "b80933bfd0b965217d72aefed52403b330a29326"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-live-carry-candidate",
+        "head": "8a5d017cccad19acbc343a0848f4294cddb44b42"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/GCNStrata-qsa-dataflow",
+        "head": "27a8706ecb9ec38387f27d8288ee210442f9b2e6"
+      },
+      {
+        "path": "/home/opencode/ai/strata-mi50-lain/gcn-warm-phase-20261211",
+        "head": "10d8d3bbbc07f2c1c6f9536758f3148dc52ba49d"
+      }
+    ],
+    "removed_runtime_paths": [
+      "/home/radneon/strata-rd/native-frontier-20261211",
+      "/home/radneon/strata-rd/hc-w8a8-clean-20261211",
+      "/home/radneon/strata-rd/live-carry-runtime-20261211",
+      "/home/radneon/strata-rd/g16-prefill-20261211",
+      "/home/radneon/strata-rd/cleanup-runtime-20261211",
+      "/home/radneon/strata/releases/gfx906-qwen4-phase-text-96d59d26-cache6-20261211-v1",
+      "/home/radneon/strata/configs/qwen4-35b-a3b-q4km-pp4-phase-dflash2-96d59d26-cache6-20261211-v1.json"
+    ],
+    "raw_archive": {
+      "created_utc": "2026-12-11T17:25:10.750146+00:00",
+      "archive": "/home/radneon/.local/share/gcnstrata/evidence/architecture-reset-20261211-private.tar.gz",
+      "sha256": "5245f128540df65034e8a8835bb32868df86dc5a31cb9436e8b94191830763ab",
+      "files": 1385,
+      "uncompressed_bytes": 468780049,
+      "compressed_bytes": 129300971,
+      "verification": "all archived entries re-read and matched before deletion"
+    },
+    "historical_raw_path_status": "original path labels retained for provenance; restore these members from raw_archive",
+    "production": {
+      "source_commit": "e12e899feb9d40353267c149f2876946aa184e56",
+      "elf_sha256": "ae46a9d6372bee221386f938dc46f307a98de05d9615572ee2b55b408291d0b2",
+      "loaded": true,
+      "in_flight": 0,
+      "cache_policy": {
+        "prompt_cache": 6,
+        "every": 16384,
+        "conversation_cache_mib": 0
+      },
+      "short_prefix_smoke": [
+        {
+          "turn": 0,
+          "prompt_tokens": 1572,
+          "reused_tokens": 0,
+          "fresh_tokens": 1572,
+          "completion_tokens": 2,
+          "finish": "stop",
+          "reuse_fraction": 0.0
+        },
+        {
+          "turn": 1,
+          "prompt_tokens": 1596,
+          "reused_tokens": 1573,
+          "fresh_tokens": 23,
+          "completion_tokens": 27,
+          "finish": "stop",
+          "reuse_fraction": 0.9855889724310777
+        }
+      ],
+      "observed_at": "2026-12-11T20:21:10.063391+03:00",
+      "network": {
+        "observed_at": "2026-12-11T20:25:35.850550+03:00",
+        "removed_maintenance_rules": 3,
+        "comment": "gcn-r17-p0-cache6-20261211",
+        "unrelated_rules_unchanged": true,
+        "host_authenticated_status": 200,
+        "unauthenticated_models_status": 401,
+        "loaded": true,
+        "in_flight": 0
+      }
+    },
+    "hardware_link_snapshot": {
+      "scope": "read-only negotiated link state; not a P2P bandwidth measurement",
+      "cards": [
+        {
+          "bdf": "0000:05:00.0",
+          "device": "0x66a1",
+          "subsystem_device": "0x081e",
+          "current_link_speed": "16.0 GT/s PCIe",
+          "current_link_width": "16",
+          "max_link_speed": "16.0 GT/s PCIe",
+          "max_link_width": "16",
+          "numa_node": "0"
+        },
+        {
+          "bdf": "0000:08:00.0",
+          "device": "0x66a1",
+          "subsystem_device": "0x081e",
+          "current_link_speed": "16.0 GT/s PCIe",
+          "current_link_width": "16",
+          "max_link_speed": "16.0 GT/s PCIe",
+          "max_link_width": "16",
+          "numa_node": "0"
+        },
+        {
+          "bdf": "0000:0b:00.0",
+          "device": "0x66a1",
+          "subsystem_device": "0x081e",
+          "current_link_speed": "16.0 GT/s PCIe",
+          "current_link_width": "16",
+          "max_link_speed": "16.0 GT/s PCIe",
+          "max_link_width": "16",
+          "numa_node": "0"
+        },
+        {
+          "bdf": "0000:0e:00.0",
+          "device": "0x66a1",
+          "subsystem_device": "0x081e",
+          "current_link_speed": "16.0 GT/s PCIe",
+          "current_link_width": "16",
+          "max_link_speed": "16.0 GT/s PCIe",
+          "max_link_width": "16",
+          "numa_node": "0"
+        }
+      ]
+    },
+    "unqualified_final_runtime": {
+      "source_commit": "0efd89bcd7305bd4dec4629f20f772c3f06ae4de",
+      "elf_sha256": "8f4ca04d76b3b3fb31f3bce7472b1bd79e83dd535322e22913010d000619432b",
+      "compile_link": "PASS",
+      "host_checks": "PASS",
+      "hardware_executed": false
+    },
+    "g16_component": {
+      "archive_commit": "fa1ce13f9f9ae960f3014edc94a0d269613b5279",
+      "runtime_source": "c4c6a1426ddfd33016d6819db3754b8456b3ac49",
+      "T": 512,
+      "layer": 10,
+      "experts": 198,
+      "old_ms": 4.68606,
+      "new_ms": 3.514533,
+      "strict_checks": "PASS",
+      "limitations": [
+        "synthetic route weights 0.125",
+        "GU layout1 and Down stride2048 only in final bounded window",
+        "runtime dispatch unchanged; no full-model qualification"
+      ]
+    },
+    "status": "cleanup complete; stop until separate architectural task"
+  }
+}

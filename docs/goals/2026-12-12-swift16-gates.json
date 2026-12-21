@@ -1,0 +1,454 @@
+{
+  "pins": {
+    "pp-screen-r1/early16-b0/run/private/replay.json": "7b1f006c8aa9ab600f19fd7f700776545f71889cd1e6718836388288de1a7c5f",
+    "pp-screen-r1/early16-replay/run/run.json": "1ae8a0b2ea6b0fca51ad8b74eaad9af1fdbc2b6d058c8b24a77305cbbb9b856b",
+    "pp-screen-r1/early16-b0/run/run.json": "e7d514623a47230eb1979fd0ad3e969df20e6ffe3325a4119d1d0a0bcdc8b1cf",
+    "swift16-qual/qual/early16/state-output/summary.private.json": "4109eed7419d50e70c98ecc61a71d65d423a6ecdc6cf40e14e4fb70a67ccfb24",
+    "swift16-qual/qual/early16/capacity-output/summary.private.json": "85bacd5960d87a8c962649d08ede40a1e5c41444bb320b146fc975bb50dd0d0e"
+  },
+  "identity": {
+    "config_sha256": "21fda516a538a556c14292fb552f14f536b81be342da39aa902ddf280e79baf6",
+    "elf_sha256": "bf8f1bf192b7a400710e2f834d4153058f21de860cb2d250838b9a4ff234595d",
+    "source_commit": "7243effa7c58c495a9bf922fce8839f7f2c4366c"
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "ca65703df35b3510f6a32758ce844ecc6b2110f6b320600abb4be4bb66072279",
+    "committed_result_finish_usage_prefix_generated_exact": 25,
+    "all_counters_exact": 19,
+    "varying_fields": {
+      "draft_offered": 6,
+      "draft_accepted": 1
+    }
+  },
+  "state": {
+    "status": "WARM_OWN_TARGET_STATE_AND_ROLLBACK_PASS",
+    "requests": {
+      "t1": 13,
+      "dflash": 13,
+      "fresh-replay": 13,
+      "forced-reject": 2
+    },
+    "full_GDN_comparisons": {
+      "t1": 2,
+      "dflash": 13,
+      "fresh-replay": 24,
+      "forced-reject": 2
+    },
+    "forced_rejections": {
+      "cold_rejected_windows": 42,
+      "drafter_ask_arithmetic_tested": false,
+      "payload_sha256": "46beeb2ea63de84b07ab9746da237251bc4167b48f498a68fbca858cd9d65376",
+      "warm_rejected_windows": 1
+    }
+  },
+  "capacity": {
+    "status": "WARM_FILLED_CAPACITY_OWN_REPLAY_PASS",
+    "arms": [
+      {
+        "arm": "first",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144173.6,
+            "tg_ms": 482.3
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.8,
+            "tg_ms": 302.4
+          }
+        ]
+      },
+      {
+        "arm": "fresh-replay",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144278.4,
+            "tg_ms": 477.6
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.7,
+            "tg_ms": 301.6
+          }
+        ]
+      }
+    ]
+  },
+  "fixed_v8": {
+    "arms": {
+      "0-clean": {
+        "delta": {
+          "T2_verify_commit_ms": -0.09800000000000075,
+          "T4_verify_commit_ms": 0.07226519337016768,
+          "T6_verify_commit_ms": -0.020333333333333314,
+          "T8_verify_commit_ms": 0.16400000000000148,
+          "tps": 4.106423595949366
+        },
+        "early16": {
+          "T2_verify_commit_ms": 13.629315789473685,
+          "T4_verify_commit_ms": 16.450812154696134,
+          "T6_verify_commit_ms": 21.247888888888887,
+          "T8_verify_commit_ms": 23.637,
+          "tps": 180.10003937409766
+        },
+        "r15": {
+          "T2_verify_commit_ms": 13.727315789473685,
+          "T4_verify_commit_ms": 16.378546961325966,
+          "T6_verify_commit_ms": 21.26822222222222,
+          "T8_verify_commit_ms": 23.473,
+          "tps": 175.9936157781483
+        }
+      },
+      "1-phase": {
+        "delta": {
+          "T2_verify_commit_ms": -0.04594736842105718,
+          "T4_verify_commit_ms": 0.07359668508287243,
+          "T6_verify_commit_ms": 0.1431851851851853,
+          "T8_verify_commit_ms": 0.10999999999999943,
+          "tps": 2.87005277750157
+        },
+        "early16": {
+          "T2_verify_commit_ms": 15.989368421052628,
+          "T4_verify_commit_ms": 18.596060773480662,
+          "T6_verify_commit_ms": 25.660703703703703,
+          "T8_verify_commit_ms": 26.939,
+          "tps": 160.0487273858276
+        },
+        "r15": {
+          "T2_verify_commit_ms": 16.035315789473685,
+          "T4_verify_commit_ms": 18.52246408839779,
+          "T6_verify_commit_ms": 25.517518518518518,
+          "T8_verify_commit_ms": 26.829,
+          "tps": 157.17867460832602
+        }
+      },
+      "2-clean": {
+        "delta": {
+          "T2_verify_commit_ms": 0.2126842105263158,
+          "T4_verify_commit_ms": 0.10985082872927876,
+          "T6_verify_commit_ms": 0.7878888888888902,
+          "T8_verify_commit_ms": 0.15900000000000247,
+          "tps": 2.6048393049908896
+        },
+        "early16": {
+          "T2_verify_commit_ms": 13.902947368421053,
+          "T4_verify_commit_ms": 16.45711049723757,
+          "T6_verify_commit_ms": 21.991814814814816,
+          "T8_verify_commit_ms": 23.6,
+          "tps": 179.0737464837746
+        },
+        "r15": {
+          "T2_verify_commit_ms": 13.690263157894737,
+          "T4_verify_commit_ms": 16.34725966850829,
+          "T6_verify_commit_ms": 21.203925925925926,
+          "T8_verify_commit_ms": 23.441,
+          "tps": 176.46890717878372
+        }
+      }
+    },
+    "candidate_trace": "83b0be0373cce7dfa22e67c0425d6f2d25ca53a1ad035b50ddabb37f3e4aab12",
+    "carry_by_arm": {
+      "0-clean": {
+        "ask_ms_estimate": 657.55,
+        "ask_reuse_fraction": 0.2804878048780488,
+        "carry_fraction": 1.0,
+        "carry_opportunities": 92,
+        "fresh_bodies": 236,
+        "last_pair": 3,
+        "launches": 93,
+        "logical_asks": 328,
+        "missed_carries": 0,
+        "not_ready": 0,
+        "pairs": 282,
+        "ready": 93,
+        "ready_fraction": 1.0,
+        "ready_unused": 1,
+        "reject1": 44,
+        "reject2": 48,
+        "rejects": 93,
+        "reused_bodies": 92,
+        "row1": 44,
+        "row2": 48,
+        "used": 92
+      },
+      "1-phase": {
+        "ask_ms_estimate": 659.2999999999998,
+        "ask_reuse_fraction": 0.2774390243902439,
+        "carry_fraction": 0.9891304347826086,
+        "carry_opportunities": 92,
+        "fresh_bodies": 237,
+        "last_pair": 3,
+        "launches": 93,
+        "logical_asks": 328,
+        "missed_carries": 1,
+        "not_ready": 1,
+        "pairs": 282,
+        "ready": 92,
+        "ready_fraction": 0.989247311827957,
+        "ready_unused": 1,
+        "reject1": 44,
+        "reject2": 48,
+        "rejects": 93,
+        "reused_bodies": 91,
+        "row1": 44,
+        "row2": 47,
+        "used": 91
+      },
+      "2-clean": {
+        "ask_ms_estimate": 657.3,
+        "ask_reuse_fraction": 0.2804878048780488,
+        "carry_fraction": 1.0,
+        "carry_opportunities": 92,
+        "fresh_bodies": 236,
+        "last_pair": 3,
+        "launches": 93,
+        "logical_asks": 328,
+        "missed_carries": 0,
+        "not_ready": 0,
+        "pairs": 282,
+        "ready": 93,
+        "ready_fraction": 1.0,
+        "ready_unused": 1,
+        "reject1": 44,
+        "reject2": 48,
+        "rejects": 93,
+        "reused_bodies": 92,
+        "row1": 44,
+        "row2": 48,
+        "used": 92
+      }
+    },
+    "config": "21fda516a538a556c14292fb552f14f536b81be342da39aa902ddf280e79baf6",
+    "elf": "5b894e2caba1574609a48edde9b2872242e2b375e5fc2731ed658675da326a2e",
+    "observer_base": "1d67f21579564bee8c0f3b95b582ce6a7140ea98",
+    "r15_trace": "c5d74368deb25802de1ef426fba5ff4a36d3fd8be448b106eb0e207416bcb10a",
+    "release_elf": "bf8f1bf192b7a400710e2f834d4153058f21de860cb2d250838b9a4ff234595d",
+    "scope": "Historical R15 fixed01 vs early16 on its exact clean schedule. 1235 warm tokens. Marked sums include observer overhead; subsets overlap, not wall time. Bounds are clock bounds, not confidence intervals.",
+    "source": "7243effa7c58c495a9bf922fce8839f7f2c4366c",
+    "T4_samples": 20,
+    "T4_ms": {
+      "hc_attn": {
+        "delta_ms": [
+          0.0011428900383574359,
+          0.0011447687128587347
+        ],
+        "early16_ms": [
+          3.482584558826022,
+          3.4825854958301496
+        ],
+        "r15_ms": [
+          3.481440727117291,
+          3.4814416687876646
+        ]
+      },
+      "hc_ffn": {
+        "delta_ms": [
+          0.000798894517185289,
+          0.0008007691785736348
+        ],
+        "early16_ms": [
+          3.47444059318441,
+          3.474441528028516
+        ],
+        "r15_ms": [
+          3.4736407588499425,
+          3.4736416986672247
+        ]
+      },
+      "layer_total": {
+        "delta_ms": [
+          0.04396646412109817,
+          0.04398239633619738
+        ],
+        "early16_ms": [
+          29.53750111934831,
+          29.53750907174079
+        ],
+        "r15_ms": [
+          29.493526675404592,
+          29.49353465522721
+        ]
+      },
+      "mixer_including_state": {
+        "delta_ms": [
+          -0.00661922086216471,
+          -0.006613700119462607
+        ],
+        "early16_ms": [
+          10.248818654784083,
+          10.248821407402419
+        ],
+        "r15_ms": [
+          10.255435107521881,
+          10.255437875646248
+        ]
+      },
+      "routed_down": {
+        "delta_ms": [
+          0.047471010367312605,
+          0.04747235430918817
+        ],
+        "early16_ms": [
+          2.5153248370253207,
+          2.515325513318118
+        ],
+        "r15_ms": [
+          2.46785315900893,
+          2.467853826658008
+        ]
+      },
+      "routed_gu": {
+        "delta_ms": [
+          0.002358742302150496,
+          0.0023608758965796284
+        ],
+        "early16_ms": [
+          3.971174574308307,
+          3.971175639668787
+        ],
+        "r15_ms": [
+          3.9688147637722073,
+          3.9688158320061566
+        ]
+      },
+      "router_and_resident_plan": {
+        "delta_ms": [
+          -0.00693656831792322,
+          -0.006935538677725006
+        ],
+        "early16_ms": [
+          1.9045435620911628,
+          1.904544074440634
+        ],
+        "r15_ms": [
+          1.911479613118359,
+          1.911480130409086
+        ]
+      }
+    },
+    "T4_groups": [
+      [
+        0,
+        [
+          3.73896562256695,
+          3.7389667598264937
+        ]
+      ],
+      [
+        0,
+        [
+          3.7250296910636065,
+          3.7250308240843397
+        ]
+      ],
+      [
+        1,
+        [
+          3.710447231198549,
+          3.7104481752076572
+        ]
+      ],
+      [
+        1,
+        [
+          3.695511298699222,
+          3.695512238908342
+        ]
+      ],
+      [
+        2,
+        [
+          3.5130805961521823,
+          3.513081497700056
+        ]
+      ],
+      [
+        2,
+        [
+          3.4955126731824713,
+          3.4955135702219584
+        ]
+      ],
+      [
+        3,
+        [
+          3.844512944359855,
+          3.8445139479381716
+        ]
+      ],
+      [
+        3,
+        [
+          3.8144410621254723,
+          3.8144420578537725
+        ]
+      ]
+    ]
+  },
+  "installed": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "78e4798bd8148227a7d8641e99b47b916f5c0d748510396ad2b07cbda6053225",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "bf8f1bf192b7a400710e2f834d4153058f21de860cb2d250838b9a4ff234595d",
+    "config_sha256": "21fda516a538a556c14292fb552f14f536b81be342da39aa902ddf280e79baf6",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ]
+  },
+  "capacity_fresh-replay": [
+    3912499200,
+    4191420416,
+    4573102080,
+    477626368
+  ],
+  "capacity_first": [
+    3912499200,
+    4191420416,
+    4573102080,
+    477626368
+  ],
+  "capacity_units": "Minimum logged post-graph free bytes minus checkpoint floor, PP0..3, per fill."
+}

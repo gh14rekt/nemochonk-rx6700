@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "kind": "agentops-public-cpu-test-receipt",
+  "date": "2026-12-09",
+  "source_commit": "0bb9759aec61e5c61bd15d2e373b01a1fab09a16",
+  "implementation_sha256": "c3a389123fe9fffefb70d95b0458579d705be6371bb0cac6fa4a3acf9faf66a7",
+  "image_sha256": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "status": "PASS",
+  "unit_and_integration_tests": {
+    "total": 32,
+    "host": 22,
+    "real_container_groups": 10,
+    "passed": 32,
+    "wall_s": 25.384,
+    "command": "AGENTOPS_TEST_IMAGE=sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 python3 -m unittest discover -s tools/agentops -p test_agentops.py -v"
+  },
+  "oracle_qualification": {
+    "initial_variants_rejected": 4,
+    "references_passed": 4,
+    "total_reference_checks": 132
+  },
+  "added_regressions": [
+    "Independent real sandboxes produce byte-identical ordinary and full-time directory listings",
+    "Materialized task root, parent, nested directories and files have epoch-zero modification times",
+    "Replacing the task root with a symlink or creating sibling files or directories is rejected",
+    "The exported mount archive must contain a real task root and cannot escape its prefix"
+  ],
+  "owned_resources_remaining_after_tests_and_qualification": {
+    "containers": 0,
+    "volumes": 0
+  },
+  "default_reasoning_effort": "low",
+  "default_max_tokens_per_completion": 4096,
+  "prior_receipt": "CPU_QUALIFICATION_V2.json",
+  "live_model_qualification": "NOT_RUN",
+  "evidence_scope": "CPU and mock-provider evidence only. Directory metadata is normalized when snapshots are materialized; clocks, inode numbers and change times are not virtualized. Earlier 2048-token live results remain separate immutable evidence and cannot be compared as matched v3 runs."
+}

@@ -1,0 +1,820 @@
+{
+  "pins": {
+    "swift13-causal/causal01/summary.json": "d12dfa20b6a8224cb9243e11a291c6e07f76ef485a80dfedc5955a7be88a3992",
+    "swift13-causal/causal02/summary.json": "728c5b9c24257f82bfb801cb2ad1a34ddfe2e7d4aaa851d134ee1daf2bba88ac",
+    "swift13-scale/scale01/summary.json": "57f7da834944278decc2e341b3836b473e978e9f2895066c27f2de6cb4166850",
+    "swift13-prefetch/screen01/0-0/matched.private.json": "005302ee020542c101142b7fdeaa79df44bf73bba7573af7fffacc01fd6b17c7",
+    "swift13-prefetch/screen01/1-4/matched.private.json": "12dbba6a51245d1d858abec32ffcfa41a32d184c43e64d2f072c554036192756",
+    "swift13-prefetch/screen01/2-8/matched.private.json": "14f6793a04de246a6c2ce3453a99ac5a8c3ce5fb26d2197277051e94e500a024",
+    "swift13-prefetch/screen01/3-8/matched.private.json": "18598a1dfa0ca4a6a52308b6362fd60578641271ba88d1d6bb2a2cbefb8de537",
+    "swift13-prefetch/screen01/4-4/matched.private.json": "8663c5c2835ee7af74c878f2f07e99ee415be9b3ab6492ee622ff5f331ca366b",
+    "swift13-prefetch/screen01/5-0/matched.private.json": "8b31addf61216ae1ceeb8953f3d9cdc6c269fd7b34a3bd9423440de075134af4",
+    "swift13-rank/fanout01/0-8/aggregate.json": "ece853d84f9c448c78564a487073f2ce77d5a2f06bf0012a3751eed78337ade6",
+    "swift13-rank/fanout01/1-7/aggregate.json": "a5bd52def9d4bb6ac23676a20b6da47dbd8822cc0967fa8ba8568b3f84c2c99e",
+    "swift13-rank/fanout01/2-6/aggregate.json": "62eada7858cf7928c814e59669ea4bf63e6d9007448afa6a38107c73b84a18c8",
+    "swift13-rank/fanout01/3-4/aggregate.json": "7ca7f7efca5e3f92008654ce8d523d88709023aca2a1a0fea0719663066f9e2f",
+    "swift13-rank/fanout01/4-8/aggregate.json": "d4a40bb9884f75f4b3557b0c554d868a877fc79739295765e434e6e9a116df05",
+    "pp-screen-r1/rank13-6-basic/run/run.json": "11f69d003fde27bbeac997cb2bc1b36d38a10f844016f8c094bda1478e25485f",
+    "swift13-span/span01/0-00000/matched.private.json": "9f5ea89c51cead0ccd05af52790b058682954ce858419f895975db85ec74878d",
+    "swift13-span/span01/1-44444/matched.private.json": "c15197f52d0dc37266d3526447f36c4ff50b777ce37dbe17db6840ac0f9acf4c",
+    "swift13-span/span01/2-22222/matched.private.json": "4d8f6ff70e1cc4f8705b98c8a741aec7b6a979c84df166f6b247345f201303e6",
+    "swift13-span/span01/3-11111/matched.private.json": "b85c478e632ae15a401a8674048ac41ca50a64e18abda3838cc04ea80f842e16",
+    "swift13-span/span01/4-00211/matched.private.json": "30b501a50d554df370cb33faa2812417ca4b3e7baafc8b4cbb44ef48eb82d117",
+    "swift13-span/span01/5-00000/matched.private.json": "8b46d6fd0471dd8928a2b9cd3ade0118798f19c37828fd773c983d00fefa45e3",
+    "swift13-normal/base01/stats.json": "82411a4f38eec18f0546f6bf9d462cf276fc040320d6ab715a2ccc59dc268c71",
+    "swift13-normal-r1/normal01/stats.json": "0ce581aadf4e00d4a7a011e510e36b26a6d6c338e991f54a29f27af4d5f493ce",
+    "pp-screen-r1/swift13-wire01.json": "2ada4238d35704f08d132ecfb3ba48aa3365659dc306454851852929836bacdc",
+    "pp-screen-r1/swift13-wire02.json": "518944b809e9ab8c029421a7ebb2bb3e9d418346f6f0188c1688a178b0ebe3e7"
+  },
+  "matched_note": "Swift R12 native PP4 on four Vega20. 1235 generated after seed, 2761 fresh + 4126 reused. Diagnostic, adaptive widths. No TTCR inference.",
+  "causal": {
+    "causal/causal01": {
+      "cut": 5,
+      "source": "0a7ef2f6",
+      "clean": {
+        "tps": 171.9768283852281,
+        "accepted": 909,
+        "offered": 1252
+      },
+      "sham": {
+        "tps": 170.26732659617002,
+        "accepted": 909,
+        "offered": 1258,
+        "asks": 328,
+        "launched": 328,
+        "eligible": 325.0,
+        "hits": 74.0,
+        "used": 0.0,
+        "all_yield": 3.7560975609756095,
+        "hits_before_decision": 74.0,
+        "worker_off_cpu_p50_ms": 0.0007765000000001798,
+        "worker_cpu_ms": 3.3896628780487803,
+        "pp0_body_ms": 1.920520487804878,
+        "exposed_join_ms": 0.180483,
+        "T4": {
+          "cpu_p50": 3.830283,
+          "done_minus_decision_p50": -0.5298700000000025,
+          "n": 181,
+          "off_cpu_p50": 0.0007810000000003647,
+          "ready_before_tp4": 181.0,
+          "ready_to_done_p50": 3.830885,
+          "submit_cpu_p50": 0.488011,
+          "submit_wall_p50": 0.487562,
+          "tp4": 181,
+          "tp4_budget_p50": 3.911340000000001
+        },
+        "hit_not_consumed": 74.0
+      },
+      "use": {
+        "tps": 170.620173245099,
+        "accepted": 903,
+        "offered": 1235,
+        "asks": 333,
+        "launched": 333,
+        "eligible": 330.0,
+        "hits": 73.0,
+        "used": 51.0,
+        "all_yield": 3.6996996996997,
+        "hits_before_decision": 73.0,
+        "worker_off_cpu_p50_ms": 0.0007980000000000764,
+        "worker_cpu_ms": 2.42525487987988,
+        "pp0_body_ms": 1.9245237237237238,
+        "exposed_join_ms": 0.21138200000000001,
+        "T4": {
+          "cpu_p50": 2.38627,
+          "done_minus_decision_p50": -1.9817,
+          "n": 159,
+          "off_cpu_p50": 0.0008740000000000414,
+          "ready_before_tp4": 159.0,
+          "ready_to_done_p50": 2.389436,
+          "submit_cpu_p50": 0.476401,
+          "submit_wall_p50": 0.476555,
+          "tp4": 159,
+          "tp4_budget_p50": 3.912609999999999
+        },
+        "hit_not_consumed": 22.0,
+        "used_only_ms": 0.570157156862745,
+        "fresh_ms": 2.5314242616487457
+      }
+    },
+    "causal/causal02": {
+      "cut": 2,
+      "source": "0a7ef2f6",
+      "clean": {
+        "tps": 172.99099326245607,
+        "accepted": 911,
+        "offered": 1254
+      },
+      "sham": {
+        "tps": 171.09291661471536,
+        "accepted": 910,
+        "offered": 1259,
+        "asks": 327,
+        "launched": 327,
+        "eligible": 324.0,
+        "hits": 76.0,
+        "used": 0.0,
+        "all_yield": 3.767584097859327,
+        "hits_before_decision": 76.0,
+        "worker_off_cpu_p50_ms": 0.0006310000000000482,
+        "worker_cpu_ms": 3.007106489296636,
+        "pp0_body_ms": 0.7961536391437309,
+        "exposed_join_ms": 0.194408,
+        "T4": {
+          "cpu_p50": 3.8342995,
+          "done_minus_decision_p50": -0.5346049999999991,
+          "n": 180,
+          "off_cpu_p50": 0.0006099999999997774,
+          "ready_before_tp4": 180.0,
+          "ready_to_done_p50": 3.8348075,
+          "submit_cpu_p50": 0.281077,
+          "submit_wall_p50": 0.28116,
+          "tp4": 180,
+          "tp4_budget_p50": 3.91709
+        },
+        "hit_not_consumed": 76.0
+      },
+      "use": {
+        "tps": 169.83181836933952,
+        "accepted": 905,
+        "offered": 1268,
+        "asks": 331,
+        "launched": 331,
+        "eligible": 328.0,
+        "hits": 78.0,
+        "used": 78.0,
+        "all_yield": 3.7220543806646527,
+        "hits_before_decision": 78.0,
+        "worker_off_cpu_p50_ms": 0.0007820000000000604,
+        "worker_cpu_ms": 1.2523194652567975,
+        "pp0_body_ms": 0.7915364350453172,
+        "exposed_join_ms": 0.177528,
+        "T4": {
+          "cpu_p50": 1.216805,
+          "done_minus_decision_p50": -3.1502300000000005,
+          "n": 186,
+          "off_cpu_p50": 0.0008184999999999443,
+          "ready_before_tp4": 186.0,
+          "ready_to_done_p50": 1.217673,
+          "submit_cpu_p50": 0.2826535,
+          "submit_wall_p50": 0.282848,
+          "tp4": 186,
+          "tp4_budget_p50": 3.9154849999999994
+        },
+        "hit_not_consumed": 0.0,
+        "used_only_ms": 1.7713046923076923,
+        "fresh_ms": 2.509409532
+      }
+    },
+    "scale/scale01": {
+      "cut": 5,
+      "source": "67804155",
+      "clean": {
+        "tps": 172.28150938132106,
+        "accepted": 909,
+        "offered": 1254
+      },
+      "sham": {
+        "tps": 171.17117117117118,
+        "accepted": 911,
+        "offered": 1252,
+        "asks": 326,
+        "launched": 326,
+        "eligible": 323.0,
+        "hits": 76.0,
+        "used": 0.0,
+        "all_yield": 3.7791411042944785,
+        "hits_before_decision": 76.0,
+        "worker_off_cpu_p50_ms": 0.0005699999999999594,
+        "worker_cpu_ms": 3.489235,
+        "pp0_body_ms": 1.9315126380368097,
+        "exposed_join_ms": 0.217402,
+        "T4": {
+          "cpu_p50": 3.845491,
+          "done_minus_decision_p50": -0.5267150000000029,
+          "n": 178,
+          "off_cpu_p50": 0.0005569999999999187,
+          "ready_before_tp4": 178.0,
+          "ready_to_done_p50": 3.8460289999999997,
+          "submit_cpu_p50": 0.4765005,
+          "submit_wall_p50": 0.476051,
+          "tp4": 178,
+          "tp4_budget_p50": 3.91406
+        },
+        "hit_not_consumed": 76.0
+      },
+      "use": {
+        "tps": 168.39148634460943,
+        "accepted": 894,
+        "offered": 1247,
+        "asks": 342,
+        "launched": 342,
+        "eligible": 339.0,
+        "hits": 78.0,
+        "used": 78.0,
+        "all_yield": 3.6023391812865495,
+        "hits_before_decision": 78.0,
+        "worker_off_cpu_p50_ms": 0.000668000000000113,
+        "worker_cpu_ms": 2.438268239766082,
+        "pp0_body_ms": 1.9320617543859648,
+        "exposed_join_ms": 0.170043,
+        "T4": {
+          "cpu_p50": 2.396517,
+          "done_minus_decision_p50": -1.952519999999998,
+          "n": 171,
+          "off_cpu_p50": 0.0006639999999999979,
+          "ready_before_tp4": 171.0,
+          "ready_to_done_p50": 2.397713,
+          "submit_cpu_p50": 0.47745,
+          "submit_wall_p50": 0.477403,
+          "tp4": 171,
+          "tp4_budget_p50": 3.9025100000000013
+        },
+        "hit_not_consumed": 0.0,
+        "used_only_ms": 0.5652991794871794,
+        "fresh_ms": 2.516897172413793
+      }
+    }
+  },
+  "causal_scope": "Actual speculative PP0 prefix of 5 or 2 layers from private PP2 taps, fitted late channels from independent synthetic data. Validated boundary and token only. Sham never consumes. Scale divides FP16 residuals by 256, inverse on landing. Used-only vs fresh is selection-biased. All_yield excludes one initial generated token per request.",
+  "screen_columns": [
+    "warm_tps",
+    "accepted",
+    "offered",
+    "verify_commit_T2_ms",
+    "T4_ms",
+    "T6_ms",
+    "T8_ms"
+  ],
+  "prefetch_e5894d6e": {
+    "0-0": [
+      172.868,
+      909,
+      1260,
+      14.1478,
+      16.7364,
+      21.7481,
+      23.946
+    ],
+    "1-4": [
+      173.243,
+      912,
+      1253,
+      14.3002,
+      16.7783,
+      22.6184,
+      24.03
+    ],
+    "2-8": [
+      173.419,
+      910,
+      1257,
+      14.1251,
+      16.7073,
+      21.9443,
+      23.907
+    ],
+    "3-8": [
+      174.605,
+      913,
+      1260,
+      14.2333,
+      16.6967,
+      21.8516,
+      23.878
+    ],
+    "4-4": [
+      172.546,
+      910,
+      1260,
+      14.3157,
+      16.7744,
+      21.9761,
+      23.988
+    ],
+    "5-0": [
+      174.066,
+      913,
+      1260,
+      14.3414,
+      16.7351,
+      22.4886,
+      23.927
+    ]
+  },
+  "fanout_1d043757": {
+    "scope": "Changed target diagnostic. Original prefill and top8 normalization; omit late GU ranks, zero omitted Down contributions. Eight synthetic disjoint-domain prompts capped at 192 generated. LCP vs original full fanout. Not an accuracy or identical work comparison.",
+    "0-8": {
+      "lcp": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "generated": 1536,
+      "tps": 178.59842098531448,
+      "windows": 389,
+      "width_ms": [
+        13.68964705882353,
+        16.669984962406012,
+        20.51279746835443,
+        24.081999999999997
+      ]
+    },
+    "1-7": {
+      "lcp": [
+        49,
+        57,
+        7,
+        17,
+        16,
+        45,
+        80,
+        21
+      ],
+      "generated": 1536,
+      "tps": 183.25637997065033,
+      "windows": 383,
+      "width_ms": [
+        14.167857142857141,
+        16.043006622516558,
+        19.924696202531646,
+        23.196025862068964
+      ]
+    },
+    "2-6": {
+      "lcp": [
+        49,
+        44,
+        7,
+        158,
+        16,
+        2,
+        21,
+        21
+      ],
+      "generated": 1536,
+      "tps": 187.38105694627433,
+      "windows": 381,
+      "width_ms": [
+        13.192437499999999,
+        15.875612612612612,
+        19.478141304347826,
+        22.893401709401708
+      ]
+    },
+    "3-4": {
+      "lcp": [
+        12,
+        32,
+        7,
+        17,
+        25,
+        10,
+        21,
+        21
+      ],
+      "generated": 1536,
+      "tps": 186.80677174547577,
+      "windows": 398,
+      "width_ms": [
+        13.215814814814815,
+        15.241060606060607,
+        18.844134146341464,
+        22.132583333333333
+      ]
+    },
+    "4-8": {
+      "lcp": [
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192,
+        192
+      ],
+      "generated": 1536,
+      "tps": 178.43244310723372,
+      "windows": 388,
+      "width_ms": [
+        13.66104081632653,
+        16.707753846153846,
+        20.449870588235296,
+        24.16229357798165
+      ]
+    }
+  },
+  "rank6_basic": {
+    "identity": {
+      "config_sha256": "f04683aee34128dfbe1c2ef451e05963ce1e3352064b4356627edcaa1882f68b",
+      "elf_sha256": "c6031001046025a9c73dc31e71e41d28c66f27d66280052565e86f941fcd24c5",
+      "source_commit": "1d0437574d67636f9556e48ff36f181a86fa3c61"
+    },
+    "status": "PASS",
+    "ttcr_s": 76.01583529310301,
+    "tasks": {
+      "stream-usage": {
+        "engine_generated": 945,
+        "decode_ms": 5231.2,
+        "prefill_ms": 4302.5,
+        "fresh_tokens": 2192,
+        "reused_tokens": 7586
+      },
+      "admission": {
+        "engine_generated": 1281,
+        "decode_ms": 6450.6,
+        "prefill_ms": 2890.5,
+        "fresh_tokens": 1835,
+        "reused_tokens": 4864
+      },
+      "cache-audit": {
+        "engine_generated": 1516,
+        "decode_ms": 9016.9,
+        "prefill_ms": 4282.6,
+        "fresh_tokens": 2085,
+        "reused_tokens": 20322
+      },
+      "retry-debug": {
+        "engine_generated": 2999,
+        "decode_ms": 16541.5,
+        "prefill_ms": 4485.1,
+        "fresh_tokens": 2561,
+        "reused_tokens": 21304
+      }
+    },
+    "tps": 181.01406544540578
+  },
+  "span_db642595": {
+    "0-00000": [
+      171.994,
+      910,
+      1257,
+      14.1947,
+      16.9124,
+      21.9649,
+      24.189
+    ],
+    "1-44444": [
+      171.575,
+      910,
+      1257,
+      14.3795,
+      16.8922,
+      22.3955,
+      24.137
+    ],
+    "2-22222": [
+      167.22,
+      891,
+      1250,
+      13.8331,
+      16.8888,
+      21.8082,
+      24.148
+    ],
+    "3-11111": [
+      161.732,
+      874,
+      1279,
+      13.4818,
+      16.8852,
+      21.5023,
+      24.8155
+    ],
+    "4-00211": [
+      162.86,
+      878,
+      1242,
+      13.8072,
+      16.8854,
+      22.2923,
+      24.739
+    ],
+    "5-00000": [
+      172.556,
+      909,
+      1252,
+      14.0314,
+      16.8712,
+      21.7887,
+      24.094
+    ]
+  },
+  "span_fields": [
+    "windows",
+    "mean_ask_ms"
+  ],
+  "span_detail": {
+    "0-00000": [
+      330,
+      2.528348623853211
+    ],
+    "1-44444": [
+      330,
+      2.5111926605504586
+    ],
+    "2-22222": [
+      349,
+      2.3895375722543353
+    ],
+    "3-11111": [
+      365,
+      2.370497237569061
+    ],
+    "4-00211": [
+      362,
+      2.435208913649025
+    ],
+    "5-00000": [
+      331,
+      2.520121951219512
+    ]
+  },
+  "normalized_3a679036": {
+    "scope": "Synthetic train80 / validation16 only; normalized direction and log RMS, mapped adapter after reserve refusal of HBM. Not heldout. Exact token, finish and prefix checks.",
+    "clean": {
+      "accepted": 4512,
+      "asks": 1962,
+      "elf": "4282be1353dfc4fec81f486feb30e2a437c3400b6c5e19f10b2742c3859ed677",
+      "fresh": 3407,
+      "generated": 6466,
+      "length": 0,
+      "mode": "clean",
+      "offered": 7380,
+      "requests": 16,
+      "reused": 0,
+      "split": "train",
+      "windows": 1978,
+      "yield_": 3.268958543983822
+    },
+    "adapter": {
+      "accepted": 4420,
+      "asks": 2058,
+      "elf": "eb09a3eb3857db1b22276c5d5ce5cd40346027f21e19a9fa698b8e2a9bc54aac",
+      "fresh": 3407,
+      "generated": 6466,
+      "length": 0,
+      "mode": "normal",
+      "offered": 8256,
+      "requests": 16,
+      "reused": 0,
+      "split": "train",
+      "windows": 2074,
+      "yield_": 3.1176470588235294
+    }
+  },
+  "rerank_d3e0fd71": {
+    "scope": "80 fit + 16 validation synthetic, weights frozen before evaluation on disjoint 32. Matched frontier streak only, not adaptive timing. Oracle16 retrospective.",
+    "result": {
+      "native": {
+        "mean": 2.870126227208976,
+        "total": 10232,
+        "hist": [
+          773,
+          650,
+          498,
+          370,
+          278,
+          218,
+          172,
+          606
+        ]
+      },
+      "viterbi": {
+        "mean": 2.888078541374474,
+        "total": 10296,
+        "hist": [
+          779,
+          650,
+          492,
+          352,
+          282,
+          214,
+          164,
+          632
+        ]
+      },
+      "rank": {
+        "mean": 2.911360448807854,
+        "total": 10379,
+        "hist": [
+          760,
+          621,
+          520,
+          376,
+          278,
+          209,
+          174,
+          627
+        ]
+      },
+      "oracle16": {
+        "mean": 4.836465638148668,
+        "total": 17242,
+        "hist": [
+          105,
+          296,
+          366,
+          363,
+          354,
+          298,
+          262,
+          1521
+        ]
+      },
+      "asks": 3565,
+      "wins": 325,
+      "losses": 226,
+      "request_deltas": [
+        5,
+        7,
+        0,
+        7,
+        8,
+        -5,
+        21,
+        -24,
+        4,
+        -10,
+        53,
+        -11,
+        -8,
+        -3,
+        -6,
+        7,
+        -14,
+        5,
+        -11,
+        -16,
+        3,
+        14,
+        32,
+        -3,
+        7,
+        19,
+        -24,
+        -7,
+        -1,
+        11,
+        13,
+        10
+      ]
+    }
+  },
+  "installed": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "d8376f2e7fa328b88ad850aa6b739f8de3c3cc02a6a6aa2d85de04156e44d7af",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+    "config_sha256": "087d70c1d9307ae6c45347e4afe9517941c448d91244d7f72e70df68866f8d00",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ]
+  },
+  "real_select_691ce0d7": [
+    {
+      "mode": "clean",
+      "changed_requests": [],
+      "asks": 3552,
+      "windows": 3584,
+      "generated": 12511,
+      "yield_": 3.4907924107142856,
+      "widths": [
+        0,
+        735,
+        4,
+        1393,
+        4,
+        740,
+        0,
+        676
+      ],
+      "accept": 8968,
+      "offered": 13370,
+      "decode_tps": 169.6167591282043,
+      "mean_ask_ms_rounded": 2.3584318693693693,
+      "copy_us": 0.0,
+      "cpu_us": 0.0
+    },
+    {
+      "mode": "viterbi",
+      "changed_requests": [],
+      "asks": 3549,
+      "windows": 3581,
+      "generated": 12511,
+      "yield_": 3.4937168388718236,
+      "widths": [
+        0,
+        468,
+        4,
+        1669,
+        4,
+        723,
+        0,
+        681
+      ],
+      "accept": 8976,
+      "offered": 13881,
+      "decode_tps": 166.82445496366424,
+      "mean_ask_ms_rounded": 2.410115525500141,
+      "copy_us": 32.834611439842206,
+      "cpu_us": 13.028063679909833
+    },
+    {
+      "mode": "rank",
+      "changed_requests": [],
+      "asks": 3483,
+      "windows": 3515,
+      "generated": 12511,
+      "yield_": 3.559317211948791,
+      "widths": [
+        0,
+        439,
+        4,
+        1621,
+        4,
+        722,
+        0,
+        693
+      ],
+      "accept": 9038,
+      "offered": 13787,
+      "decode_tps": 168.49786263201986,
+      "mean_ask_ms_rounded": 2.522121734137238,
+      "copy_us": 32.88969221935114,
+      "cpu_us": 126.53404909560723
+    }
+  ],
+  "audits": [
+    "viterbi asks 3549 max_abs 7.62939453125e-06 different_tokens 0",
+    "rank asks 3481 max_abs 7.62939453125e-06 different_tokens 0"
+  ],
+  "restored": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "3b64fc61b4d0aba389e01ee3e5121620f2bff7650744dc34527bd1cb720f8fc5",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "4af286d21080970617e63cf20f01c1937ed723ef9886d16b2f61ff92facf416f",
+    "config_sha256": "087d70c1d9307ae6c45347e4afe9517941c448d91244d7f72e70df68866f8d00",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ]
+  }
+}

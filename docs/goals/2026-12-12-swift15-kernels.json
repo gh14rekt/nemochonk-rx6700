@@ -1,0 +1,1082 @@
+{
+  "scope": "amude Vega20 x4, Swift PP4 cache6. Component timings and warm diagnostic arms are not live TTCR or throughput.",
+  "release": "8a59613e3af319da0b4d33f9ce250667a7d6e160",
+  "pins": {
+    "swift15-expert/mixed01/0-0/matched.private.json": "4cb94152d9b76a561dcd7727423914fcec0d764a7aa4f8f14e2dbeae1ce3709b",
+    "swift15-expert/mixed01/1-1/matched.private.json": "8f834543a44154502e3f7be36462eebc05218baccb165123253cc1d1a3c9525c",
+    "swift15-expert/mixed01/2-2/matched.private.json": "5fc6f456ec65c59d125b7a66e962d62c619847428698327e138afa9024f0a102",
+    "swift15-expert/mixed01/3-2/matched.private.json": "b23f9ef119c5ffce1bf765b318b40e9ff4a4dddbe4de87b73ad582e4034e7d51",
+    "swift15-expert/mixed01/4-1/matched.private.json": "fe618f5add0516f2eb68eefd7287aa78cefff1bc7bddf3b22a0782a5a855024a",
+    "swift15-expert/mixed01/5-0/matched.private.json": "f05c83ae8884da2aa677d1cccae924ef131bc8616f30b5e306a3bcad891874ce",
+    "swift15-compose/clean02/0-0/matched.private.json": "c9f23961f3edc10e06222d7481b3b714e8794d4714ab1d980b41166e0e9856b8",
+    "swift15-compose/clean02/1-2/matched.private.json": "8357c02edec79547d5ac52a1e28a3eda632a8643e8a87728219cf906d200a4ad",
+    "swift15-compose/clean02/2-2/matched.private.json": "581217ec562d04909d454f447ac3c3bc0270312bc0a27207137c2e01a248af03",
+    "swift15-compose/clean02/3-0/matched.private.json": "ab36546f459bb075f1003ccfc1f6fda79735315034162962ebef3d1605d96638",
+    "swift15-dppcheck/hardware.jsonl": "98edf18938a92a89961506c4f089b0f6257406cc62601e5c43174e6222d4de63",
+    "swift15-inject-all/sweep01/attn.result.json": "e08e8bd8da043e98637f513e09d748769bf583d222dc9e63f3b38e2627dc6475",
+    "swift15-inject-all/sweep01/ffn.result.json": "8558e34aa119425e56afc48308e2b7dbd50f59d7f60715d63785e305d9a49205",
+    "swift15-inject/eval.log": "df44b2e75f32116f848d9206ecf069241040aa784a4b65c5098731b670f4e4cf",
+    "swift15-prefill/aggregate.json": "3aeee27e34424023f91b284144802b2d1c0acb8b7c7536577094e7dcd0c4b6f8"
+  },
+  "swift15-expert": [
+    {
+      "arm": "0-0",
+      "elf": "08bd903067869fb01bbdf5e3601aef8d4816147348c859279c11cd8058571993",
+      "adaptive_counter_deltas": 0,
+      "routes": [],
+      "warm": {
+        "accepted": 910,
+        "generated": 1235,
+        "offered": 1253,
+        "pooled_pp_tps": 829.2038321770731,
+        "pooled_tg_tps": 175.46850802040265,
+        "pp_ms": 3329.7,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 7038.3,
+        "wall_ms": 10373.380657
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          39,
+          13.772743589743591
+        ],
+        "3": [
+          4,
+          18.425
+        ],
+        "4": [
+          179,
+          16.5308156424581
+        ],
+        "5": [
+          4,
+          30.042
+        ],
+        "6": [
+          27,
+          21.35525925925926
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          74,
+          23.685
+        ]
+      }
+    },
+    {
+      "arm": "1-1",
+      "elf": "08bd903067869fb01bbdf5e3601aef8d4816147348c859279c11cd8058571993",
+      "adaptive_counter_deltas": 2,
+      "routes": [
+        [
+          0,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          23,
+          13,
+          0,
+          1
+        ],
+        [
+          1,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          2,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          13,
+          14,
+          0,
+          1
+        ]
+      ],
+      "warm": {
+        "accepted": 911,
+        "generated": 1235,
+        "offered": 1251,
+        "pooled_pp_tps": 829.8767658551247,
+        "pooled_tg_tps": 176.49160414433726,
+        "pp_ms": 3327.0,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6997.5,
+        "wall_ms": 10329.34132
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          36,
+          13.918944444444445
+        ],
+        "3": [
+          3,
+          18.307333333333332
+        ],
+        "4": [
+          188,
+          16.38798404255319
+        ],
+        "5": [
+          4,
+          31.798
+        ],
+        "6": [
+          18,
+          22.78355555555556
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          77,
+          23.537
+        ]
+      }
+    },
+    {
+      "arm": "2-2",
+      "elf": "08bd903067869fb01bbdf5e3601aef8d4816147348c859279c11cd8058571993",
+      "adaptive_counter_deltas": 2,
+      "routes": [
+        [
+          0,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          23,
+          13,
+          1,
+          1
+        ],
+        [
+          1,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          2,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          13,
+          14,
+          1,
+          1
+        ]
+      ],
+      "warm": {
+        "accepted": 912,
+        "generated": 1235,
+        "offered": 1255,
+        "pooled_pp_tps": 828.9299867899604,
+        "pooled_tg_tps": 177.54201348456752,
+        "pp_ms": 3330.8,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6956.099999999999,
+        "wall_ms": 10292.954785
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          34,
+          13.824529411764706
+        ],
+        "3": [
+          4,
+          18.35975
+        ],
+        "4": [
+          184,
+          16.36446195652174
+        ],
+        "5": [
+          4,
+          30.468
+        ],
+        "6": [
+          24,
+          21.427416666666662
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          75,
+          23.471
+        ]
+      }
+    },
+    {
+      "arm": "3-2",
+      "elf": "08bd903067869fb01bbdf5e3601aef8d4816147348c859279c11cd8058571993",
+      "adaptive_counter_deltas": 2,
+      "routes": [
+        [
+          0,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          23,
+          13,
+          1,
+          1
+        ],
+        [
+          1,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          2,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          13,
+          14,
+          1,
+          1
+        ]
+      ],
+      "warm": {
+        "accepted": 912,
+        "generated": 1235,
+        "offered": 1251,
+        "pooled_pp_tps": 829.1789296654454,
+        "pooled_tg_tps": 176.93409742120343,
+        "pp_ms": 3329.8,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6980.0,
+        "wall_ms": 10316.076177
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          37,
+          13.945459459459459
+        ],
+        "3": [
+          4,
+          18.31075
+        ],
+        "4": [
+          180,
+          16.361361111111112
+        ],
+        "5": [
+          4,
+          32.398
+        ],
+        "6": [
+          25,
+          21.6468
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          75,
+          23.527
+        ]
+      }
+    },
+    {
+      "arm": "4-1",
+      "elf": "08bd903067869fb01bbdf5e3601aef8d4816147348c859279c11cd8058571993",
+      "adaptive_counter_deltas": 2,
+      "routes": [
+        [
+          0,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          23,
+          13,
+          0,
+          1
+        ],
+        [
+          1,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          2,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          13,
+          14,
+          0,
+          1
+        ]
+      ],
+      "warm": {
+        "accepted": 912,
+        "generated": 1235,
+        "offered": 1255,
+        "pooled_pp_tps": 826.3992816522,
+        "pooled_tg_tps": 176.85555125946928,
+        "pp_ms": 3341.0,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6983.1,
+        "wall_ms": 10330.634589
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          34,
+          13.981411764705882
+        ],
+        "3": [
+          4,
+          18.408749999999998
+        ],
+        "4": [
+          184,
+          16.387565217391305
+        ],
+        "5": [
+          4,
+          32.684
+        ],
+        "6": [
+          24,
+          21.62783333333333
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          75,
+          23.473
+        ]
+      }
+    },
+    {
+      "arm": "5-0",
+      "elf": "08bd903067869fb01bbdf5e3601aef8d4816147348c859279c11cd8058571993",
+      "adaptive_counter_deltas": 2,
+      "routes": [],
+      "warm": {
+        "accepted": 912,
+        "generated": 1235,
+        "offered": 1251,
+        "pooled_pp_tps": 829.2785486874511,
+        "pooled_tg_tps": 175.96853938988073,
+        "pp_ms": 3329.4,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 7018.3,
+        "wall_ms": 10354.222924
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          36,
+          13.867583333333334
+        ],
+        "3": [
+          4,
+          18.472
+        ],
+        "4": [
+          183,
+          16.544049180327868
+        ],
+        "5": [
+          4,
+          30.488
+        ],
+        "6": [
+          22,
+          21.788272727272727
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          76,
+          23.723
+        ]
+      }
+    }
+  ],
+  "swift15-compose": [
+    {
+      "arm": "0-0",
+      "elf": "c8b3f13738e9b247679b904f2cc7191c824b0452e54e39ff66eff0102022ade4",
+      "adaptive_counter_deltas": 0,
+      "routes": [],
+      "warm": {
+        "accepted": 913,
+        "generated": 1235,
+        "offered": 1260,
+        "pooled_pp_tps": 821.2862157177702,
+        "pooled_tg_tps": 177.22863211067101,
+        "pp_ms": 3361.8,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6968.400000000001,
+        "wall_ms": 10337.224015
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          30,
+          13.858666666666668
+        ],
+        "3": [
+          4,
+          18.418
+        ],
+        "4": [
+          188,
+          16.416191489361704
+        ],
+        "5": [
+          4,
+          30.218
+        ],
+        "6": [
+          22,
+          22.010272727272728
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          76,
+          23.545
+        ]
+      }
+    },
+    {
+      "arm": "1-2",
+      "elf": "fb28e20c8b3eb98a7e6576b3ac0d644d8916a70d74082ec7dcb0be52deeb7389",
+      "adaptive_counter_deltas": 2,
+      "routes": [
+        [
+          0,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          23,
+          13,
+          1,
+          1
+        ],
+        [
+          1,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          2,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          13,
+          14,
+          1,
+          1
+        ]
+      ],
+      "warm": {
+        "accepted": 913,
+        "generated": 1235,
+        "offered": 1255,
+        "pooled_pp_tps": 860.071023612236,
+        "pooled_tg_tps": 176.89861632337355,
+        "pp_ms": 3210.2,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6981.4,
+        "wall_ms": 10198.500365
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          34,
+          14.048529411764704
+        ],
+        "3": [
+          3,
+          18.319000000000003
+        ],
+        "4": [
+          184,
+          16.351853260869564
+        ],
+        "5": [
+          4,
+          33.742
+        ],
+        "6": [
+          23,
+          22.578043478260867
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          76,
+          23.461
+        ]
+      }
+    },
+    {
+      "arm": "2-2",
+      "elf": "fb28e20c8b3eb98a7e6576b3ac0d644d8916a70d74082ec7dcb0be52deeb7389",
+      "adaptive_counter_deltas": 2,
+      "routes": [
+        [
+          0,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          0,
+          23,
+          13,
+          1,
+          1
+        ],
+        [
+          1,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          2,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          12,
+          13,
+          0,
+          1
+        ],
+        [
+          3,
+          13,
+          14,
+          1,
+          1
+        ]
+      ],
+      "warm": {
+        "accepted": 909,
+        "generated": 1235,
+        "offered": 1254,
+        "pooled_pp_tps": 859.990655661112,
+        "pooled_tg_tps": 176.58245042108123,
+        "pp_ms": 3210.5,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6993.9,
+        "wall_ms": 10210.535193
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          40,
+          13.649799999999999
+        ],
+        "3": [
+          4,
+          18.285
+        ],
+        "4": [
+          179,
+          16.337212290502794
+        ],
+        "5": [
+          4,
+          32.295
+        ],
+        "6": [
+          27,
+          21.211777777777776
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          74,
+          23.44
+        ]
+      }
+    },
+    {
+      "arm": "3-0",
+      "elf": "c8b3f13738e9b247679b904f2cc7191c824b0452e54e39ff66eff0102022ade4",
+      "adaptive_counter_deltas": 2,
+      "routes": [],
+      "warm": {
+        "accepted": 912,
+        "generated": 1235,
+        "offered": 1256,
+        "pooled_pp_tps": 830.1512372590878,
+        "pooled_tg_tps": 176.48403784046414,
+        "pp_ms": 3325.9,
+        "read_n": 2761,
+        "requests": 3,
+        "reused": 4126,
+        "tg_ms": 6997.8,
+        "wall_ms": 10329.884191000001
+      },
+      "noninitial": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          34,
+          14.043117647058823
+        ],
+        "3": [
+          3,
+          18.424000000000003
+        ],
+        "4": [
+          185,
+          16.441043243243243
+        ],
+        "5": [
+          4,
+          32.023
+        ],
+        "6": [
+          24,
+          21.75966666666667
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          75,
+          23.581
+        ]
+      }
+    }
+  ],
+  "mixed": {
+    "probe": "e500b87e",
+    "layers": [
+      0,
+      8,
+      32
+    ],
+    "widths": [
+      4,
+      1,
+      3,
+      2,
+      2,
+      4,
+      3,
+      1
+    ],
+    "arms": [
+      "base",
+      "down",
+      "both"
+    ],
+    "cases": 72,
+    "exact_and_slot_guards": true,
+    "scope": "Swift banks, historical captured inputs, same HQ, Down and ordered combine"
+  },
+  "sweep": {
+    "attn": {
+      "device": {
+        "arch": "gfx906:sramecc+:xnack-",
+        "device": 0,
+        "kind": "device",
+        "wave_size": 64
+      },
+      "down_words": 74297344,
+      "identity": {
+        "K": 8192,
+        "N": 256,
+        "T": 768,
+        "activation_fnv64": "65067b534bbbeaee",
+        "actual_activation": true,
+        "actual_prefix_replay": true,
+        "actual_weight": true,
+        "bench": 0,
+        "device": 0,
+        "down_weight_fnv64": "ad06d24583ff41f0",
+        "hpa": 0,
+        "inject_weight_fnv64": "87565a679e844a7b",
+        "kind": "identity",
+        "mode": 1,
+        "protocol": 3,
+        "reps": 8,
+        "rounds": 2,
+        "runtime_small_chunk_capture": false,
+        "small": 0,
+        "source_activation_fnv64": "3e0a78fcabec8a2b",
+        "source_rows": 4096,
+        "witnesses": 0
+      },
+      "inject_words": 1160896,
+      "kind": "SHORT_INJECT_SWEEP_PASS",
+      "runtime_qualified": false,
+      "scope": "stream prefix parity only",
+      "shapes": 672,
+      "status": "PASS",
+      "timing_records": 0
+    },
+    "ffn": {
+      "device": {
+        "arch": "gfx906:sramecc+:xnack-",
+        "device": 0,
+        "kind": "device",
+        "wave_size": 64
+      },
+      "down_words": 74297344,
+      "identity": {
+        "K": 8192,
+        "N": 256,
+        "T": 768,
+        "activation_fnv64": "c2900b8acc4a2964",
+        "actual_activation": true,
+        "actual_prefix_replay": true,
+        "actual_weight": true,
+        "bench": 0,
+        "device": 0,
+        "down_weight_fnv64": "4d42e16fe95a7a7a",
+        "hpa": 0,
+        "inject_weight_fnv64": "d9262e733101fcc4",
+        "kind": "identity",
+        "mode": 1,
+        "protocol": 3,
+        "reps": 8,
+        "rounds": 2,
+        "runtime_small_chunk_capture": false,
+        "small": 0,
+        "source_activation_fnv64": "4375d0340a52c361",
+        "source_rows": 4096,
+        "witnesses": 0
+      },
+      "inject_words": 1160896,
+      "kind": "SHORT_INJECT_SWEEP_PASS",
+      "runtime_qualified": false,
+      "scope": "stream prefix parity only",
+      "shapes": 672,
+      "status": "PASS",
+      "timing_records": 0
+    }
+  },
+  "sweep_scope": "e08bceca; T96..768 excluding T512. Each fixture prefix: independent full-word library vs short Inject. Guarded stream, no sweep graph or speed claim.",
+  "parity01_means_ms": {
+    "96": {
+      "hipblas_pair": 2.4754,
+      "short_inject_pair": 1.9072,
+      "hipblas_inject_only": 0.7018,
+      "short_inject_only": 0.1606
+    },
+    "97": {
+      "hipblas_pair": 2.3642,
+      "short_inject_pair": 1.8327,
+      "hipblas_inject_only": 0.6998,
+      "short_inject_only": 0.1615
+    },
+    "110": {
+      "hipblas_pair": 2.4172,
+      "short_inject_pair": 1.8581,
+      "hipblas_inject_only": 0.7007,
+      "short_inject_only": 0.1614
+    },
+    "163": {
+      "hipblas_pair": 2.4561,
+      "short_inject_pair": 1.9002,
+      "hipblas_inject_only": 0.7086,
+      "short_inject_only": 0.1704
+    },
+    "210": {
+      "hipblas_pair": 2.446,
+      "short_inject_pair": 1.9171,
+      "hipblas_inject_only": 0.7163,
+      "short_inject_only": 0.1778
+    },
+    "220": {
+      "hipblas_pair": 2.4557,
+      "short_inject_pair": 1.9201,
+      "hipblas_inject_only": 0.7187,
+      "short_inject_only": 0.1783
+    },
+    "267": {
+      "hipblas_pair": 2.4586,
+      "short_inject_pair": 1.9344,
+      "hipblas_inject_only": 0.7153,
+      "short_inject_only": 0.1826
+    },
+    "291": {
+      "hipblas_pair": 2.5104,
+      "short_inject_pair": 1.9728,
+      "hipblas_inject_only": 0.7173,
+      "short_inject_only": 0.1832
+    },
+    "305": {
+      "hipblas_pair": 2.4993,
+      "short_inject_pair": 1.9655,
+      "hipblas_inject_only": 0.7176,
+      "short_inject_only": 0.1843
+    },
+    "325": {
+      "hipblas_pair": 2.5495,
+      "short_inject_pair": 2.0183,
+      "hipblas_inject_only": 0.718,
+      "short_inject_only": 0.1877
+    },
+    "361": {
+      "hipblas_pair": 2.5535,
+      "short_inject_pair": 2.0119,
+      "hipblas_inject_only": 0.7184,
+      "short_inject_only": 0.1914
+    },
+    "478": {
+      "hipblas_pair": 2.6352,
+      "short_inject_pair": 2.0946,
+      "hipblas_inject_only": 0.7225,
+      "short_inject_only": 0.1907
+    },
+    "583": {
+      "hipblas_pair": 2.8341,
+      "short_inject_pair": 2.3398,
+      "hipblas_inject_only": 0.7248,
+      "short_inject_only": 0.2099
+    },
+    "623": {
+      "hipblas_pair": 2.9888,
+      "short_inject_pair": 2.449,
+      "hipblas_inject_only": 0.7257,
+      "short_inject_only": 0.2121
+    },
+    "651": {
+      "hipblas_pair": 3.2633,
+      "short_inject_pair": 2.3831,
+      "hipblas_inject_only": 1.0409,
+      "short_inject_only": 0.215
+    },
+    "674": {
+      "hipblas_pair": 3.3566,
+      "short_inject_pair": 2.5449,
+      "hipblas_inject_only": 1.0394,
+      "short_inject_only": 0.2136
+    },
+    "701": {
+      "hipblas_pair": 3.2062,
+      "short_inject_pair": 2.368,
+      "hipblas_inject_only": 1.0435,
+      "short_inject_only": 0.2184
+    },
+    "708": {
+      "hipblas_pair": 3.3815,
+      "short_inject_pair": 2.5228,
+      "hipblas_inject_only": 1.04,
+      "short_inject_only": 0.2155
+    },
+    "726": {
+      "hipblas_pair": 3.4245,
+      "short_inject_pair": 2.5799,
+      "hipblas_inject_only": 1.0413,
+      "short_inject_only": 0.2148
+    }
+  },
+  "prefill_observer": {
+    "scope": "R13 3b26e32d, warm single-segment, owner idle is PP slot time not CU occupancy.",
+    "ms": {
+      "timeline": 8883,
+      "embed+steps": 66,
+      "hc read": 3059,
+      "gdn": 1214,
+      "qsa proj": 539,
+      "qsa indexer": 0,
+      "qsa select": 22,
+      "qsa attn": 529,
+      "router+shared": 738,
+      "host grouping": 62,
+      "gather": 12,
+      "gemm gate/up": 1157,
+      "gemm down": 672,
+      "combine": 64,
+      "ple": 58,
+      "gdn conv+gates": 46,
+      "gdn recurrence": 232,
+      "gdn out proj": 415,
+      "hc_admit": 0,
+      "hc_decline": 1040,
+      "parts": 13,
+      "wall_ms": 8960.489
+    },
+    "geometry": {
+      "routes": 1340160,
+      "active": 89873,
+      "layers": 520,
+      "gu": 2163864,
+      "down": 2163864,
+      "requests": 13,
+      "wall_us": 8851299,
+      "service_us": 8838039,
+      "gpu0_us": 2228887,
+      "gpu1_us": 2196984,
+      "gpu2_us": 2161231,
+      "gpu3_us": 2250937,
+      "owner_idle_pct": 75.04,
+      "gu_fill_pct": 61.93,
+      "down_fill_pct": 61.93
+    }
+  }
+}

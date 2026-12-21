@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "kind": "agentops-public-cpu-test-receipt",
+  "date": "2026-12-12",
+  "source_commit": "27831a14c322ff1f51701c6bf80d6dc609f1cd6f",
+  "implementation_sha256": "401d2158fec0664ab19c87a30ef27ddcd1e2399ae685ec320f5c901e78b43b76",
+  "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+  "status": "PASS",
+  "unit_and_integration_tests": {
+    "total": 40,
+    "passed": 40,
+    "wall_s": 37.991,
+    "command": "cd tools/agentops && AGENTOPS_TEST_IMAGE=sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5 python3 -B -m unittest test_agentops test_feedback"
+  },
+  "oracle_qualification": {
+    "initial_variants_rejected": 8,
+    "references_passed": 8,
+    "total_reference_checks": 401,
+    "advanced_checks": 269
+  },
+  "scope": "Eight tasks in isolated CPU sandboxes on amude. No live model inference. This receipt is not a replacement for a fresh local qualification."
+}

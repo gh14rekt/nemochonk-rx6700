@@ -1,0 +1,91 @@
+{
+  "state": {
+    "status": "WARM_OWN_TARGET_STATE_AND_ROLLBACK_PASS",
+    "requests": {
+      "t1": 13,
+      "dflash": 13,
+      "fresh-replay": 13,
+      "forced-reject": 2
+    },
+    "full_GDN_comparisons": {
+      "t1": 2,
+      "dflash": 13,
+      "fresh-replay": 24,
+      "forced-reject": 2
+    },
+    "forced_rejections": {
+      "cold_rejected_windows": 42,
+      "drafter_ask_arithmetic_tested": false,
+      "payload_sha256": "46beeb2ea63de84b07ab9746da237251bc4167b48f498a68fbca858cd9d65376",
+      "warm_rejected_windows": 1
+    },
+    "scope": "Target state exact at actual warm prefill boundaries; live carry witnessed when enabled; no checkpoint tap restoration claim"
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "7ec3ef7077e6dfc6f10658ce4ce0ea91a8f04d29d51150b8a1b4dd3d80178948",
+    "committed_result_finish_usage_prefix_generated_exact": 25,
+    "all_counters_exact": 19,
+    "varying_fields": {
+      "draft_offered": 6,
+      "draft_accepted": 2
+    }
+  },
+  "pins": {
+    "pp-screen-r1/swift12-b0/run/run.json": "6c5f8799a3b17a44c1b61035cfe0c68a4903aa9ad75309a04d767ffa5f4a85d8",
+    "pp-screen-r1/swift12-replay0/run/run.json": "3948fde12fc92d2d66c07c60c033f78a3dff6689fd1a144bca66586fe59bf8b3",
+    "pp-screen-r1/swift12-b0/run/private/replay.json": "3dd0367571150315773ebc3cf2d60e3e21032fcb9b1c09831161ef762fb237ee",
+    "pp-screen-r1/swift12-b0/identity.json": "d1229e3df8a80b8e0ccb55e00298ea2e9ce552993334542abfd931f59e108c34",
+    "pp10-compose/qual-swift12/swift/state-output/summary.private.json": "7c1e8ac2fce153b649b565bcd47ffacc0bfaa7b869a393893c5dbbf3401dea90",
+    "pp10-compose/qual-swift12/swift/capacity-output/summary.private.json": "6d35c3131cc1f04bbe8cdf9add5962697dfc0cff7110e5dd17297762c145b1f8"
+  },
+  "capacity": {
+    "status": "WARM_FILLED_CAPACITY_OWN_REPLAY_PASS",
+    "arms": [
+      {
+        "arm": "first",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "reused": 0,
+            "read_n": 349000,
+            "generated": 16,
+            "pp_ms": 144633.7,
+            "tg_ms": 492.8
+          },
+          {
+            "prompt": 349016,
+            "reused": 349015,
+            "read_n": 1,
+            "generated": 16,
+            "pp_ms": 2.1,
+            "tg_ms": 342.8
+          }
+        ]
+      },
+      {
+        "arm": "fresh-replay",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "reused": 0,
+            "read_n": 349000,
+            "generated": 16,
+            "pp_ms": 144664.9,
+            "tg_ms": 485.8
+          },
+          {
+            "prompt": 349016,
+            "reused": 349015,
+            "read_n": 1,
+            "generated": 16,
+            "pp_ms": 1.7,
+            "tg_ms": 334.7
+          }
+        ]
+      }
+    ]
+  }
+}

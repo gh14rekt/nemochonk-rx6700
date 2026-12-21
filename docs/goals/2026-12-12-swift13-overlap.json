@@ -1,0 +1,1279 @@
+{
+  "scope": "amude; Swift R12 PP4 four gfx906, HIP segment scheduling=2. Matched frozen continuations on Swift output IDs, not AgentOps runs. Same seed then 1235 generated tokens; 2761 fresh and 4126 reused. Varying adaptive widths unless explicitly matched. No TTCR or deployment claim.",
+  "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+  "arm_fields": [
+    "warm_tps",
+    "accepted",
+    "offered",
+    "verify_commit_T2_ms",
+    "T4_ms",
+    "T6_ms",
+    "T8_ms"
+  ],
+  "P2": {
+    "gdn-r1/abba01": {
+      "source": "01f4961a",
+      "note": "A=original B=26/30 striped banks [8,7,8,3]. Full placement rejected by checkpoint admission.",
+      "arms": {
+        "00-A": [
+          172.761,
+          909,
+          1252,
+          14.0468,
+          16.8295,
+          21.7097,
+          24.045
+        ],
+        "01-B": [
+          172.722,
+          910,
+          1259,
+          14.323,
+          16.7673,
+          21.9497,
+          23.995
+        ],
+        "02-B": [
+          172.984,
+          910,
+          1259,
+          14.1946,
+          16.7744,
+          21.7907,
+          24.002
+        ],
+        "03-A": [
+          172.193,
+          909,
+          1258,
+          14.1121,
+          16.8725,
+          21.7456,
+          24.123
+        ]
+      }
+    },
+    "route/matrix01": {
+      "source": "f15345c8",
+      "note": "0=original 1=paired BF16 2=DPP 3=both. Standalone T2 8.484 to 6.674 us, 65536 rows.",
+      "arms": {
+        "0-0": [
+          172.135,
+          909,
+          1250,
+          14.1615,
+          16.8834,
+          21.8449,
+          24.134
+        ],
+        "1-1": [
+          172.469,
+          909,
+          1253,
+          14.0459,
+          16.8564,
+          21.8444,
+          24.103
+        ],
+        "2-2": [
+          172.684,
+          910,
+          1261,
+          14.116,
+          16.8338,
+          21.6753,
+          24.08
+        ],
+        "3-3": [
+          173.587,
+          912,
+          1259,
+          14.0984,
+          16.8342,
+          21.9377,
+          24.076
+        ],
+        "4-0": [
+          170.75,
+          909,
+          1254,
+          14.1623,
+          17.0953,
+          22.1344,
+          24.267
+        ]
+      }
+    },
+    "combine/matrix01": {
+      "source": "b280741c",
+      "note": "0=original 3=HC forward+direct. p=plus deferred combine FAILED generated IDs on seed, no time credited.",
+      "arms": {
+        "0-0": [
+          173.141,
+          913,
+          1262,
+          14.456,
+          16.8455,
+          22.2332,
+          24.131
+        ],
+        "1-3": [
+          173.472,
+          911,
+          1256,
+          14.196,
+          16.7636,
+          22.0088,
+          24.006
+        ]
+      }
+    },
+    "att/matrix01": {
+      "source": "9aecc762",
+      "note": "Draft only, 0=original 1=FDOT2 probabilities 2=merge prefetch 3=both. First control slow, no clean improvement over closing control.",
+      "arms": {
+        "0-0": [
+          166.509,
+          909,
+          1260,
+          14.1201,
+          16.8531,
+          29.8786,
+          24.165
+        ],
+        "1-2": [
+          171.238,
+          909,
+          1253,
+          14.1889,
+          16.8727,
+          22.3258,
+          24.239
+        ],
+        "2-1": [
+          170.693,
+          907,
+          1236,
+          14.2249,
+          16.8741,
+          23.6422,
+          24.202
+        ],
+        "3-3": [
+          171.2,
+          907,
+          1240,
+          14.0784,
+          16.9221,
+          22.4107,
+          24.174
+        ],
+        "4-0": [
+          172.053,
+          909,
+          1252,
+          14.0322,
+          16.8749,
+          21.6817,
+          24.123
+        ]
+      }
+    },
+    "combine-r1/matrix01": {
+      "source": "dd798e02",
+      "note": "Ordered fmaf repair. check01 c seven-array live shadow passed (instrumentation changes widths); 3=HC forward+direct p=add deferred combine.",
+      "arms": {
+        "0-3": [
+          173.006,
+          909,
+          1256,
+          14.0539,
+          16.7784,
+          21.6673,
+          24.015
+        ],
+        "1-p": [
+          172.964,
+          911,
+          1254,
+          14.1122,
+          16.8724,
+          21.9992,
+          24.135
+        ],
+        "2-p": [
+          172.025,
+          909,
+          1252,
+          14.2362,
+          16.836,
+          22.0267,
+          24.11
+        ],
+        "3-3": [
+          173.565,
+          912,
+          1257,
+          14.25,
+          16.8091,
+          22.1404,
+          24.026
+        ]
+      }
+    }
+  },
+  "delay": {
+    "source": "32a16796",
+    "note": "r: add embedding delta to anchor, o: full extra reference ask replaces only the anchor row at cut. Original context. No speed claim.",
+    "fields": [
+      "windows",
+      "tokens_per_window",
+      "accepted",
+      "offered",
+      "first_hit",
+      "first_offered"
+    ],
+    "metrics": {
+      "0-clean": [
+        330,
+        3.7424,
+        910,
+        1257,
+        263,
+        327
+      ],
+      "1-r0": [
+        327,
+        3.7768,
+        913,
+        1292,
+        262,
+        324
+      ],
+      "2-o0": [
+        328,
+        3.7652,
+        912,
+        1293,
+        262,
+        325
+      ],
+      "3-r1": [
+        774,
+        1.5956,
+        461,
+        1210,
+        272,
+        771
+      ],
+      "4-o1": [
+        470,
+        2.6277,
+        765,
+        1349,
+        267,
+        467
+      ],
+      "5-r2": [
+        776,
+        1.5915,
+        459,
+        1220,
+        270,
+        773
+      ],
+      "6-o2": [
+        501,
+        2.4651,
+        734,
+        1311,
+        284,
+        498
+      ],
+      "7-r3": [
+        778,
+        1.5874,
+        457,
+        1209,
+        273,
+        775
+      ],
+      "8-o3": [
+        550,
+        2.2455,
+        685,
+        1285,
+        285,
+        543
+      ],
+      "9-r4": [
+        776,
+        1.5915,
+        459,
+        1213,
+        271,
+        773
+      ],
+      "10-o4": [
+        671,
+        1.8405,
+        564,
+        1192,
+        295,
+        668
+      ]
+    }
+  },
+  "K8": {
+    "source": "afd5e1dc",
+    "scope": "Old original target frame captures, not Swift live. Full GU/HQ through Down+combine. Per width: frames, pooled median sidecar and K8 us.",
+    "smoke5": {
+      "1": [
+        6,
+        69.201,
+        67.52
+      ],
+      "2": [
+        6,
+        96.32,
+        97.44
+      ],
+      "3": [
+        6,
+        122.72,
+        126.72
+      ],
+      "8": [
+        6,
+        258.959,
+        280.56
+      ]
+    },
+    "smoke56": {
+      "1": [
+        4,
+        82.56,
+        82.0
+      ],
+      "2": [
+        4,
+        105.44,
+        107.52
+      ],
+      "3": [
+        4,
+        153.2,
+        159.52
+      ],
+      "4": [
+        4,
+        176.64,
+        186.88
+      ]
+    }
+  },
+  "offload/off01": {
+    "source": "0b434c6e",
+    "scope": "Same actual recorded widths, current anchor replay on PP0. No next-anchor knowledge or TP head. Host replay end minus verify for positive tail. Times ms. In queue arm submission is NOT GPU start. Compare against both clean and sham; shams not interchangeable.",
+    "arms": {
+      "0-clean": [
+        172.855,
+        909,
+        1250,
+        14.0046,
+        16.8505,
+        21.7507,
+        24.079
+      ],
+      "1-sham": [
+        153.695,
+        909,
+        1250,
+        15.9046,
+        18.6587,
+        23.8702,
+        29.234
+      ],
+      "2-body": [
+        157.075,
+        909,
+        1250,
+        16.244,
+        18.8371,
+        24.5214,
+        25.835
+      ],
+      "3-wire": [
+        157.753,
+        909,
+        1250,
+        16.0901,
+        18.7534,
+        24.0763,
+        25.965
+      ],
+      "4-loop": [
+        159.751,
+        909,
+        1250,
+        15.8708,
+        18.4464,
+        23.6319,
+        25.82
+      ],
+      "5-four": [
+        153.281,
+        909,
+        1250,
+        17.3517,
+        19.3188,
+        24.7142,
+        26.93
+      ],
+      "6-latesham": [
+        170.34,
+        909,
+        1250,
+        14.4002,
+        16.9237,
+        22.3973,
+        24.245
+      ],
+      "7-latebody": [
+        159.734,
+        909,
+        1250,
+        14.8433,
+        19.4011,
+        22.7102,
+        24.394
+      ]
+    },
+    "observations": {
+      "1-sham-T0": [
+        328,
+        21.0416,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "1-sham-T4": [
+        179,
+        18.4049,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "2-body-T0": [
+        328,
+        20.4845,
+        -0.5568,
+        2.1223,
+        0,
+        0
+      ],
+      "2-body-T4": [
+        179,
+        18.5724,
+        0.1678,
+        1.9151,
+        0,
+        0
+      ],
+      "3-wire-T0": [
+        328,
+        20.3798,
+        -0.6615,
+        2.2668,
+        0,
+        0
+      ],
+      "3-wire-T4": [
+        179,
+        18.4773,
+        0.0726,
+        1.9398,
+        0,
+        0
+      ],
+      "4-loop-T0": [
+        328,
+        20.1163,
+        -0.9254,
+        2.6147,
+        0,
+        0
+      ],
+      "4-loop-T4": [
+        179,
+        18.1874,
+        -0.2177,
+        2.2869,
+        0,
+        0
+      ],
+      "5-four-T0": [
+        328,
+        20.962,
+        0.0186,
+        7.9558,
+        0.0833,
+        168
+      ],
+      "5-four-T4": [
+        179,
+        18.9223,
+        0.608,
+        7.7202,
+        0.0797,
+        63
+      ],
+      "6-latesham-T0": [
+        328,
+        18.6165,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "6-latesham-T4": [
+        179,
+        16.6652,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "7-latebody-T0": [
+        328,
+        20.0548,
+        1.4613,
+        3.2679,
+        0.0073,
+        170
+      ],
+      "7-latebody-T4": [
+        179,
+        19.0892,
+        2.4594,
+        4.3222,
+        0.0115,
+        148
+      ]
+    },
+    "fields": [
+      "n",
+      "verify",
+      "joined_vs_paired_sham",
+      "body",
+      "mean_positive_tail",
+      "late_count"
+    ],
+    "mirror_sham_ms": {
+      "chunks": 326,
+      "rows": 1227.0,
+      "pack": 0.02007,
+      "submit_incl_pack": 0.09372,
+      "h2d": 0.07056,
+      "unpack_encode": 0.18251,
+      "wait_after_primary": 0.01562,
+      "wall": 0.29822
+    }
+  },
+  "queue/queue01": {
+    "source": "0f657d1a",
+    "scope": "Same actual recorded widths, current anchor replay on PP0. No next-anchor knowledge or TP head. Host replay end minus verify for positive tail. Times ms. In queue arm submission is NOT GPU start. Compare against both clean and sham; shams not interchangeable.",
+    "arms": {
+      "0-clean": [
+        171.857,
+        910,
+        1255,
+        14.3782,
+        16.8678,
+        22.1933,
+        24.128
+      ],
+      "1-sham": [
+        171.449,
+        910,
+        1255,
+        14.3908,
+        16.8893,
+        22.1273,
+        24.126
+      ],
+      "2-body": [
+        160.344,
+        910,
+        1255,
+        15.6862,
+        18.4282,
+        23.8093,
+        25.719
+      ],
+      "3-wire": [
+        159.513,
+        910,
+        1255,
+        15.8166,
+        18.6256,
+        23.4063,
+        25.673
+      ],
+      "4-four": [
+        151.393,
+        910,
+        1255,
+        17.2381,
+        19.6193,
+        24.6929,
+        27.601
+      ]
+    },
+    "observations": {
+      "1-sham-T0": [
+        327,
+        18.5803,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "1-sham-T4": [
+        180,
+        16.6232,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "2-body-T0": [
+        327,
+        20.1192,
+        1.5388,
+        2.4833,
+        0,
+        0
+      ],
+      "2-body-T4": [
+        180,
+        18.163,
+        1.5397,
+        2.0388,
+        0,
+        0
+      ],
+      "3-wire-T0": [
+        327,
+        20.1934,
+        1.6132,
+        2.7525,
+        0,
+        0
+      ],
+      "3-wire-T4": [
+        180,
+        18.3617,
+        1.7387,
+        2.2458,
+        0,
+        0
+      ],
+      "4-four-T0": [
+        327,
+        21.2964,
+        2.8431,
+        8.728,
+        0.1024,
+        189
+      ],
+      "4-four-T4": [
+        180,
+        19.1689,
+        2.697,
+        7.9849,
+        0.1336,
+        73
+      ]
+    },
+    "fields": [
+      "n",
+      "verify",
+      "joined_vs_paired_sham",
+      "body",
+      "mean_positive_tail",
+      "late_count"
+    ],
+    "mirror_sham_ms": {
+      "chunks": 325,
+      "rows": 1227.0,
+      "pack": 0.01965,
+      "submit_incl_pack": 0.07637,
+      "h2d": 0.06498,
+      "unpack_encode": 0.18124,
+      "wait_after_primary": 0.01808,
+      "wall": 0.28478
+    }
+  },
+  "defer/async01": {
+    "source": "9cb5955d",
+    "scope": "Same actual recorded widths, current anchor replay on PP0. No next-anchor knowledge or TP head. Host replay end minus verify for positive tail. Times ms. In queue arm submission is NOT GPU start. Compare against both clean and sham; shams not interchangeable.",
+    "arms": {
+      "0-clean": [
+        172.669,
+        912,
+        1251,
+        14.4328,
+        16.8857,
+        22.2894,
+        24.167
+      ],
+      "1-sham": [
+        171.54,
+        912,
+        1251,
+        14.4317,
+        16.8657,
+        23.0492,
+        24.138
+      ],
+      "2-body": [
+        171.487,
+        912,
+        1251,
+        14.3302,
+        16.9721,
+        22.3326,
+        24.287
+      ],
+      "3-loop": [
+        171.304,
+        912,
+        1251,
+        14.3256,
+        17.0125,
+        22.3375,
+        24.314
+      ]
+    },
+    "observations": {
+      "1-sham-T0": [
+        325,
+        18.6822,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "1-sham-T4": [
+        181,
+        16.6095,
+        0.0,
+        0.0,
+        0,
+        0
+      ],
+      "2-body-T0": [
+        325,
+        18.672,
+        0.0171,
+        1.9121,
+        0,
+        0
+      ],
+      "2-body-T4": [
+        181,
+        16.7021,
+        0.1176,
+        1.8889,
+        0,
+        0
+      ],
+      "3-loop-T0": [
+        325,
+        18.6813,
+        0.028,
+        2.2867,
+        0,
+        0
+      ],
+      "3-loop-T4": [
+        181,
+        16.7289,
+        0.1457,
+        2.2581,
+        0,
+        0
+      ]
+    },
+    "fields": [
+      "n",
+      "verify",
+      "joined_vs_paired_sham",
+      "body",
+      "mean_positive_tail",
+      "late_count"
+    ],
+    "mirror_sham_ms": {
+      "chunks": 323,
+      "rows": 1227.0,
+      "pack": 0.02104,
+      "submit_incl_pack": 0.08879,
+      "h2d": 0.06802,
+      "unpack_encode": 0.18196,
+      "wait_after_primary": 0.01452,
+      "wall": 0.29556
+    },
+    "note": "First pinned embedding sync removed on private body, completion queried after verifier, then drained. Already complete censored at verify. GPU start not measured. DEFER13 counts include seed.",
+    "2-body_ready_total": [
+      338,
+      338
+    ],
+    "3-loop_ready_total": [
+      338,
+      338
+    ]
+  },
+  "taps": {
+    "source": "ff79c6b2",
+    "note": "Native observer replaces tap copies with timestamped kernels. Includes seed, excludes first window per request. 40 ns clock tick; all differences local to one card or host. Last kept group identified after the decision. Observed readiness, NOT publication or valid commit.",
+    "windows": {
+      "4": 192,
+      "8": 75,
+      "6": 26,
+      "2": 40,
+      "5": 4,
+      "3": 4
+    },
+    "fields": [
+      "n",
+      "p10_us",
+      "p50_us",
+      "p90_us",
+      "mean_us"
+    ],
+    "us": {
+      "T2/host/merge_to_accept": [
+        40,
+        14.15,
+        14.99,
+        25.52,
+        16.37
+      ],
+      "T2/host/run_to_accept": [
+        40,
+        13134.71,
+        13222.16,
+        13382.4,
+        13848.46
+      ],
+      "T2/host/seen_to_merge": [
+        40,
+        327.82,
+        350.54,
+        381.87,
+        353.65
+      ],
+      "T2/pp2/last_kept_group/L20_to_stage_end": [
+        40,
+        3003.68,
+        3019.04,
+        3102.24,
+        3042.12
+      ],
+      "T2/pp2/last_kept_group/L24_to_stage_end": [
+        40,
+        1769.92,
+        1780.0,
+        1830.08,
+        1795.89
+      ],
+      "T2/pp2/last_kept_group/L28_to_local_pick": [
+        40,
+        4116.0,
+        4156.64,
+        4209.76,
+        4164.17
+      ],
+      "T2/pp2/last_kept_group/L28_to_stage_end": [
+        40,
+        538.24,
+        542.4,
+        546.72,
+        546.2
+      ],
+      "T2/pp3/last_kept_group/L32_to_stage_end": [
+        40,
+        2530.88,
+        2547.52,
+        2572.0,
+        2549.1
+      ],
+      "T2/pp3/last_kept_group/L36_to_local_pick": [
+        40,
+        1463.84,
+        1477.12,
+        1514.88,
+        1485.36
+      ],
+      "T2/pp3/last_kept_group/L36_to_stage_end": [
+        40,
+        1265.92,
+        1274.24,
+        1284.64,
+        1276.1
+      ],
+      "T4/host/merge_to_accept": [
+        192,
+        14.23,
+        15.13,
+        25.89,
+        16.78
+      ],
+      "T4/host/run_to_accept": [
+        192,
+        16463.25,
+        16606.45,
+        16742.44,
+        16732.91
+      ],
+      "T4/host/seen_to_merge": [
+        192,
+        423.11,
+        436.16,
+        453.42,
+        438.13
+      ],
+      "T4/pp2/last_kept_group/L20_to_stage_end": [
+        192,
+        3025.12,
+        3125.92,
+        6336.8,
+        4565.74
+      ],
+      "T4/pp2/last_kept_group/L24_to_stage_end": [
+        192,
+        1784.64,
+        1845.6,
+        5077.76,
+        3315.32
+      ],
+      "T4/pp2/last_kept_group/L28_to_local_pick": [
+        192,
+        4269.76,
+        4401.44,
+        7589.44,
+        5834.13
+      ],
+      "T4/pp2/last_kept_group/L28_to_stage_end": [
+        192,
+        546.56,
+        596.96,
+        3839.04,
+        2068.7
+      ],
+      "T4/pp3/last_kept_group/L32_to_stage_end": [
+        192,
+        2568.0,
+        2606.88,
+        5890.88,
+        4114.39
+      ],
+      "T4/pp3/last_kept_group/L36_to_local_pick": [
+        192,
+        1575.84,
+        1599.2,
+        4903.84,
+        3122.9
+      ],
+      "T4/pp3/last_kept_group/L36_to_stage_end": [
+        192,
+        1293.12,
+        1316.96,
+        4620.32,
+        2839.79
+      ],
+      "T6/host/merge_to_accept": [
+        26,
+        14.49,
+        15.0,
+        17.82,
+        16.2
+      ],
+      "T6/host/run_to_accept": [
+        26,
+        19998.62,
+        20054.04,
+        20208.64,
+        21499.02
+      ],
+      "T6/host/seen_to_merge": [
+        26,
+        548.56,
+        561.11,
+        572.38,
+        562.46
+      ],
+      "T6/pp2/last_kept_group/L20_to_stage_end": [
+        26,
+        3057.76,
+        3128.96,
+        9568.32,
+        5208.04
+      ],
+      "T6/pp2/last_kept_group/L24_to_stage_end": [
+        26,
+        1807.84,
+        1868.48,
+        8336.0,
+        3956.5
+      ],
+      "T6/pp2/last_kept_group/L28_to_local_pick": [
+        26,
+        4473.12,
+        4586.4,
+        11044.96,
+        6667.37
+      ],
+      "T6/pp2/last_kept_group/L28_to_stage_end": [
+        26,
+        554.88,
+        608.64,
+        7067.68,
+        2694.04
+      ],
+      "T6/pp3/last_kept_group/L32_to_stage_end": [
+        26,
+        2629.92,
+        2666.88,
+        9192.32,
+        4794.58
+      ],
+      "T6/pp3/last_kept_group/L36_to_local_pick": [
+        26,
+        1748.32,
+        1771.2,
+        8326.08,
+        3914.42
+      ],
+      "T6/pp3/last_kept_group/L36_to_stage_end": [
+        26,
+        1343.84,
+        1365.28,
+        7920.8,
+        3509.29
+      ],
+      "T8/host/merge_to_accept": [
+        75,
+        14.45,
+        15.14,
+        26.68,
+        17.5
+      ],
+      "T8/host/run_to_accept": [
+        75,
+        23646.72,
+        23766.14,
+        23913.83,
+        24317.49
+      ],
+      "T8/host/seen_to_merge": [
+        75,
+        757.79,
+        773.43,
+        793.45,
+        775.0
+      ],
+      "T8/pp2/last_kept_group/L20_to_stage_end": [
+        75,
+        3095.68,
+        3115.2,
+        3308.0,
+        3525.37
+      ],
+      "T8/pp2/last_kept_group/L24_to_stage_end": [
+        75,
+        1829.76,
+        1838.08,
+        2041.76,
+        2250.15
+      ],
+      "T8/pp2/last_kept_group/L28_to_local_pick": [
+        75,
+        4760.32,
+        4822.56,
+        4991.52,
+        5219.47
+      ],
+      "T8/pp2/last_kept_group/L28_to_stage_end": [
+        75,
+        563.52,
+        566.72,
+        666.4,
+        968.25
+      ],
+      "T8/pp3/last_kept_group/L32_to_stage_end": [
+        75,
+        2695.68,
+        2715.04,
+        2748.48,
+        3107.37
+      ],
+      "T8/pp3/last_kept_group/L36_to_local_pick": [
+        75,
+        1999.04,
+        2007.84,
+        2019.84,
+        2405.27
+      ],
+      "T8/pp3/last_kept_group/L36_to_stage_end": [
+        75,
+        1388.16,
+        1396.8,
+        1408.0,
+        1794.34
+      ]
+    }
+  },
+  "depthmask": {
+    "source": "cbdcecc2",
+    "note": "Known true bonus and length. For this branch only, first digit = taps kept, second = early layers affected, z=zero suffix, r=repeat latest. Restore complete history after ask. Adaptive; includes extra compute, not a speed test.",
+    "fields": [
+      "windows",
+      "tokens_per_window",
+      "accepted",
+      "offered",
+      "first_hit",
+      "first_offered"
+    ],
+    "arms": {
+      "0-clean": [
+        328,
+        3.7652,
+        912,
+        1253,
+        262,
+        325
+      ],
+      "1-55z": [
+        330,
+        3.7424,
+        910,
+        1259,
+        263,
+        327
+      ],
+      "2-35z": [
+        417,
+        2.9616,
+        820,
+        1238,
+        280,
+        414
+      ],
+      "3-31z": [
+        370,
+        3.3378,
+        867,
+        1257,
+        277,
+        367
+      ],
+      "4-32z": [
+        379,
+        3.2586,
+        858,
+        1280,
+        278,
+        376
+      ],
+      "5-32r": [
+        361,
+        3.4211,
+        876,
+        1254,
+        265,
+        358
+      ],
+      "6-45z": [
+        366,
+        3.3743,
+        874,
+        1267,
+        268,
+        363
+      ]
+    }
+  },
+  "sha256_relative_to_strata_rd": {
+    "swift13-gdn-r1/abba01/00-A/matched.private.json": "491378acbe1e482d4730a1a788f7b5594d99a981d3e89564812e8663c5a77e73",
+    "swift13-gdn-r1/abba01/01-B/matched.private.json": "014a9025db0e5609d6ee907839ceba6ef11f24f7c5b75888db232d852b49f336",
+    "swift13-gdn-r1/abba01/02-B/matched.private.json": "00f4ad9ea81735c08baefc2e333c646aa34aa9e4eec3e03c07fe28e3070eecd8",
+    "swift13-gdn-r1/abba01/03-A/matched.private.json": "c3e93d1dcbbbdba3e0c9a24d92701399e64e1e69b7cc1d51f0aac76c715ad3df",
+    "swift13-gdn-r1/build/strata": "5cc5206689867178e7918160c9ba184540099a537f4b63724787140ec51842b8",
+    "swift13-route/matrix01/0-0/matched.private.json": "1b8b91bbfa0a8096ab5a76949afb7f440c5277243c02b1413ad1a1983e4b08fd",
+    "swift13-route/matrix01/1-1/matched.private.json": "ae718bb78f3ee302c6de28d20a2e87c874e582dc6f44ebef58500c6fb9add13d",
+    "swift13-route/matrix01/2-2/matched.private.json": "4f1af849480974a3022305e54cb824e3ca4f63d7807824d59357d323563d5342",
+    "swift13-route/matrix01/3-3/matched.private.json": "15fb84f1aa70fffb80eeab285b1bd1d2897a4e5486e91619dc2272aa744e1f82",
+    "swift13-route/matrix01/4-0/matched.private.json": "9a4ef43c441b6976d23e93ffd5122f6dbbb5f9be1317dd9c497ca656b216c238",
+    "swift13-route/build/strata": "5398b8e308690f79a43247673ed799f571461b30b8af268b3f21d791d296b823",
+    "swift13-combine/matrix01/0-0/matched.private.json": "067e7f57d7493b23e5c0ce13944bf251a4f7e04c52743ad01adafa09f3e53c63",
+    "swift13-combine/matrix01/1-3/matched.private.json": "33ba6ebdfb9d89ce6b6a2e781adb444366fbb961cb73fbf34f8ea594c78c98c4",
+    "swift13-combine/build/strata": "f919a3d008eeef12e5a1a9ac6c6560ad5922414f35481b05cadfb62069ffd354",
+    "swift13-att/matrix01/0-0/matched.private.json": "260617164bf8f31d220465fc7241211c902cca7655c90998b44476fab3566ff9",
+    "swift13-att/matrix01/1-2/matched.private.json": "5a1b14093d854cc179af70f3a59d20cce62be5aaa5f46ad8c303073d35b5851f",
+    "swift13-att/matrix01/2-1/matched.private.json": "4355c877d183872b1f7aeab0a8e41b9e75369830e83e6cffb9aa1435443b7090",
+    "swift13-att/matrix01/3-3/matched.private.json": "5b171bd8389493cfcb87ad3bab650a7edbf2949e9401e9a830afd82edf09dc4b",
+    "swift13-att/matrix01/4-0/matched.private.json": "924917a76645685f5647beaa7879facce806bc41d48f542f516e440f2506098e",
+    "swift13-att/build/strata": "4abb99b807f629fec5315ee6f3cc6317d3028fe0dcab4e3ea810eff125953397",
+    "swift13-route/router01.log": "8e4e2ab807679cb520513cc6c288d2f344f7103555d0b0b15ab7374df7abc5c4",
+    "swift13-delay/delay01/yield.json": "40b2e77260dcf8bcfa4034bd6445fc846aef704b5d282dddfb09eed0f8885662",
+    "swift13-delay/build/strata": "df4b19442bda07762cd07c684bae972b1cde82a570bf5911fb631eff1202abf1",
+    "swift13-k8/smoke5.jsonl": "eea2b9b2d06829ffbe5c88cb1a7a7287ddd60c0fcb9584b81e58c712fc18f3d8",
+    "swift13-k8/smoke56.jsonl": "f7c89f642c475438f2c1d839d8c8e444d346d4707be5b088d1d7bd8353d67f8c",
+    "swift13-offload/off01/prices.json": "c1df9e90539f22e1eba7768dc141eb5401c8643ef6e662fe9660b1402648e6f6",
+    "swift13-offload/off01/0-clean/matched.private.json": "7fa3ce3b591aa37451c9f1dfbc99194976d9cb7d15bb1629268ee63c2212e0fa",
+    "swift13-offload/off01/1-sham/matched.private.json": "d5773c480040ccf1cc8a6565fb33cc127ebfda98425f944b451f1e5129328508",
+    "swift13-offload/off01/2-body/matched.private.json": "10352fabf47beac406b5c0c990a3a284650d85508c326293fe4e1f0f0c62cf75",
+    "swift13-offload/off01/3-wire/matched.private.json": "f4f7a4db7b3ead4c571c04d2da56947298f161f70c293a32527e7e4bbb08a4c6",
+    "swift13-offload/off01/4-loop/matched.private.json": "e8889fb03ac2269fca050147e6cfbcd3bfbd602f5c0391c6596eb9457ba9352f",
+    "swift13-offload/off01/5-four/matched.private.json": "c8b8d11bb42adf4932b53ef33115ea561704a6e4740f9d92f342b3481e7af275",
+    "swift13-offload/off01/6-latesham/matched.private.json": "1556950db8d19f9ac961357f679182774791e7ac93afa81dd15af5a7fe832312",
+    "swift13-offload/off01/7-latebody/matched.private.json": "9b81cfcf5fd2ef700e3273d9c5fbfaca0856a6297cb6ab8f5e44a5602e607d93",
+    "swift13-offload/build/strata": "401606ddc024816eb39da6107f633a8c60b87a4eef15db1cd0c9e502769d5709",
+    "swift13-queue/queue01/prices.json": "0baf3beb4d2640d5bc7bb009ef4d4a6b8f41699fb86974ac1fcd8463eed80492",
+    "swift13-queue/queue01/0-clean/matched.private.json": "bfb26a429fbe6832a9d94b45367f452e719cc998302d54cc20a5339c30dbc705",
+    "swift13-queue/queue01/1-sham/matched.private.json": "334ee8277a5e3ff710c3cb8aec62006f3d9cce225d366d78d3c99add52cb1ebf",
+    "swift13-queue/queue01/2-body/matched.private.json": "dd69f58a45cdb0f57367133473c8a10fce029cc46a175c69a872a9e5eba62053",
+    "swift13-queue/queue01/3-wire/matched.private.json": "85da540ccd1273a4b6279bdbc096d70d22894e7810a77727f0df9fbf7fd634b5",
+    "swift13-queue/queue01/4-four/matched.private.json": "98f33f69cffd7b86fefe92f34814461c7dfeba3b1a7542f6f9e86199e0462b31",
+    "swift13-queue/build/strata": "2cd38b52d85ecd990bf54bf902f1d3f674746b3289b5d9380a7a0f7b295c4d67",
+    "swift13-defer/async01/prices.json": "7ffd6835dba3046fc56cfed088b843cbc9b01f805a69c22a5ea8f2f1a7a21019",
+    "swift13-defer/async01/0-clean/matched.private.json": "7c6a701b233a49702525030ec303cd9390535b691a1b79db7ff05290251eaeb4",
+    "swift13-defer/async01/1-sham/matched.private.json": "235675747bef1f35dd737ff2f33e86f0e5312c4187ed2b599576dda5f234413d",
+    "swift13-defer/async01/2-body/matched.private.json": "427b95a444a90129c132d0348169ce304f324fd6a43f8e5268c783c1e4ec4c64",
+    "swift13-defer/async01/3-loop/matched.private.json": "15e48b2a5e76be1eb2f0c1003cfa0eb972faa96f09600c9fe04d4b7ac30d2c2c",
+    "swift13-defer/build/strata": "2363a24a8aad70038a29c8daa9fcf19a76a4eadb00931881120c6703fdb5d12c",
+    "swift13-defer/async01/2-body/native.private.log": "b7f9711a8c3ee313cf75e1bef63c1b4f43e0fa7360cb36b6d1842b879bf9da19",
+    "swift13-defer/async01/3-loop/native.private.log": "b572ee0a6291eb91b9a3a53f5731fef206421b03aa0c4221a78cb96fa9694054",
+    "swift13-taps/sample01/summary.json": "028b49d93ffaf4f35c736721d59055931a024763cd039eecef7d48b8f52550c5",
+    "swift13-taps/build/strata": "8f8004b217114480438e27302d496f3e9e51a60005d47b1ef90175c5e9b4dd44",
+    "swift13-taps/reduce.py": "0d557649367ea3b833acf530e0aa3ef4a4f73957c317ecd6b86fe6d90a974351",
+    "swift13-depthmask/build/strata": "c673474bac330c62cd4587ba74211912779e1b2e060943d210f9f55113d85b27",
+    "swift13-depthmask/dm01/0-clean/matched.private.json": "3941f3d0bd00a740733efc08d6b922bb8a6890060dd3996cf7df1a92b95a2be9",
+    "swift13-depthmask/dm01/1-55z/matched.private.json": "32ce6a36adfba712eb41fa27e6432aa2802827499b149d76cabb03d20d23c8a0",
+    "swift13-depthmask/dm01/2-35z/matched.private.json": "d5e1a24576f81f55fe39112d0b70f81fb42a0b0317f50abdc165afc420b88da2",
+    "swift13-depthmask/dm01/3-31z/matched.private.json": "57cec3141b60c38f3629fbc6ecc49636dab105b760c1fe1dcb84ea2adb15bf3b",
+    "swift13-depthmask/dm01/4-32z/matched.private.json": "ed48455444e376dedbea3e1a1967af3f1615fc4ad30c8daf9a5477f6e8eb8c0a",
+    "swift13-depthmask/dm01/5-32r/matched.private.json": "ba6379d8d7f8e6c0afa52b6a2e5c1345acc4c81c5e4d9f72b197acfc77fb9f9f",
+    "swift13-depthmask/dm01/6-45z/matched.private.json": "9d312f062ec24699d31cfe42455a0db433125621ca8a5d5a3c7fc97a2f8ec6dd",
+    "swift13-combine-r1/matrix01/0-3/matched.private.json": "061be5ca355d84d777dccb5330952c099691e9dd7b8d9050ef275259f5ef4fd1",
+    "swift13-combine-r1/matrix01/1-p/matched.private.json": "c15830ab4106dcba5cbd22c79dfe3270b091b3196771f118cc594c69191ca717",
+    "swift13-combine-r1/matrix01/2-p/matched.private.json": "19f329a818f534e02f289c033658f2806983ac1fee6bd21e1dd43b980560e4c6",
+    "swift13-combine-r1/matrix01/3-3/matched.private.json": "586682958b1bd0a15a30e0320928248e26cc7d8f75a3473fa0848755961a4037",
+    "swift13-combine-r1/build/strata": "e9a533e08d3a659d779d4944f37ff3629ad099ac8826a397763b33403c071c4e",
+    "swift13-combine-r1/check01/0-c/matched.private.json": "0fd5e9c6480f29579257f7189737cdbfd86c36c8b971d076c52d4919c1f5adb1"
+  }
+}

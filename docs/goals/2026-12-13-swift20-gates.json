@@ -1,0 +1,560 @@
+{
+  "pins": {
+    "pp-screen-r1/r20final-b0/run/private/replay.json": "27de1b1cc1971bcb65ba3c0fb403e18eff5d07496db637f3a6e49d745d7b565e",
+    "pp-screen-r1/r20final-replay/run/run.json": "6da881d9ecc3d5420dc8ccd281d243d7faba9c5f09897ec78ac49fcb0c104530",
+    "pp-screen-r1/r20final-b0/run/run.json": "163b82be105dd5c55870a81271a404ebc910adc7cc070e4ba779531e6787470c",
+    "swift20-final-qual/qual/r20final/state-output/summary.private.json": "b32a311429b9618833a0c894c6b551b9b7156005697f028d5893960d7fc48a38",
+    "swift20-final-qual/qual/r20final/capacity-output/summary.private.json": "333e5eb420f85a4e38e7f9cfbd045751a26c0d413f5b494c62f16e040245df9a"
+  },
+  "identity": {
+    "config_sha256": "208f735668eba1828559c69980c83b4714a24d70d2134eaf7bcbc20c392fe3e6",
+    "elf_sha256": "5a099b224a556e388c4a7bab6b947547392b6518b70244991290c312cbfe6465",
+    "source_commit": "580762ca8cd46e09fb1b1d00a5f28e40e88cd90c"
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "d60884daecde7f1e281a7d30f952b1c010f7f24899dd475ad4a893b7adab3258",
+    "committed_result_finish_usage_prefix_generated_exact": 25,
+    "all_counters_exact": 22,
+    "varying_fields": {
+      "draft_offered": 3
+    }
+  },
+  "state": {
+    "status": "WARM_OWN_TARGET_STATE_AND_ROLLBACK_PASS",
+    "requests": {
+      "t1": 13,
+      "dflash": 13,
+      "fresh-replay": 13,
+      "forced-reject": 2
+    },
+    "full_GDN_comparisons": {
+      "t1": 2,
+      "dflash": 14,
+      "fresh-replay": 25,
+      "forced-reject": 2
+    },
+    "forced_rejections": {
+      "cold_rejected_windows": 42,
+      "drafter_ask_arithmetic_tested": false,
+      "payload_sha256": "46beeb2ea63de84b07ab9746da237251bc4167b48f498a68fbca858cd9d65376",
+      "warm_rejected_windows": 1
+    }
+  },
+  "capacity": {
+    "status": "WARM_FILLED_CAPACITY_OWN_REPLAY_PASS",
+    "arms": [
+      {
+        "arm": "first",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144467.4,
+            "tg_ms": 456.3
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.7,
+            "tg_ms": 255.7
+          }
+        ]
+      },
+      {
+        "arm": "fresh-replay",
+        "no_expert_streaming": true,
+        "rows": [
+          {
+            "prompt": 349000,
+            "read_n": 349000,
+            "reused": 0,
+            "generated": 16,
+            "pp_ms": 144223.5,
+            "tg_ms": 455.6
+          },
+          {
+            "prompt": 349016,
+            "read_n": 1,
+            "reused": 349015,
+            "generated": 16,
+            "pp_ms": 1.8,
+            "tg_ms": 262.6
+          }
+        ]
+      }
+    ]
+  },
+  "fixed_v8": {
+    "elf": "2a6bc42ae6a7bffc80fe53ad9eb07f2fee800e2b0c36b94c3190974a65c6e462",
+    "source": "580762ca8cd46e09fb1b1d00a5f28e40e88cd90c",
+    "release_elf": "5a099b224a556e388c4a7bab6b947547392b6518b70244991290c312cbfe6465",
+    "config": "208f735668eba1828559c69980c83b4714a24d70d2134eaf7bcbc20c392fe3e6",
+    "candidate_trace": "a32d2def694fca79d47d98cdd895d8bb00fad9278dccddcdf3970c8c619c366a",
+    "arms": {
+      "0-clean": {
+        "candidate": {
+          "T2_verify_commit_ms": 12.463685714285715,
+          "T4_verify_commit_ms": 15.730530303030301,
+          "T6_verify_commit_ms": 22.06007142857143,
+          "T8_verify_commit_ms": 22.496053191489366,
+          "tps": 195.71797594332892
+        },
+        "delta": {
+          "T2_verify_commit_ms": -0.22257142857142753,
+          "T4_verify_commit_ms": -0.26996969696969764,
+          "T6_verify_commit_ms": 0.4326428571428593,
+          "T8_verify_commit_ms": -0.3605212765957404,
+          "tps": 3.248443792345512
+        },
+        "r19": {
+          "T2_verify_commit_ms": 12.686257142857142,
+          "T4_verify_commit_ms": 16.0005,
+          "T6_verify_commit_ms": 21.62742857142857,
+          "T8_verify_commit_ms": 22.856574468085107,
+          "tps": 192.4695321509834
+        }
+      },
+      "1-phase": {
+        "candidate": {
+          "T2_verify_commit_ms": 14.557685714285714,
+          "T4_verify_commit_ms": 18.14469696969697,
+          "T6_verify_commit_ms": 26.902214285714283,
+          "T8_verify_commit_ms": 25.937542553191495,
+          "tps": 172.435458873794
+        },
+        "delta": {
+          "T2_verify_commit_ms": -0.18654285714285734,
+          "T4_verify_commit_ms": -0.2379242424242456,
+          "T6_verify_commit_ms": -0.41878571428571476,
+          "T8_verify_commit_ms": -0.3484680851063793,
+          "tps": 2.853166835236351
+        },
+        "r19": {
+          "T2_verify_commit_ms": 14.744228571428572,
+          "T4_verify_commit_ms": 18.382621212121215,
+          "T6_verify_commit_ms": 27.320999999999998,
+          "T8_verify_commit_ms": 26.286010638297874,
+          "tps": 169.58229203855765
+        }
+      },
+      "2-clean": {
+        "candidate": {
+          "T2_verify_commit_ms": 12.497085714285715,
+          "T4_verify_commit_ms": 15.784848484848487,
+          "T6_verify_commit_ms": 21.470000000000002,
+          "T8_verify_commit_ms": 22.535744680851064,
+          "tps": 195.43922394011804
+        },
+        "delta": {
+          "T2_verify_commit_ms": -0.1795428571428559,
+          "T4_verify_commit_ms": -0.22246969696969465,
+          "T6_verify_commit_ms": -0.27357142857142946,
+          "T8_verify_commit_ms": -0.38769148936169984,
+          "tps": 3.2661904070907326
+        },
+        "r19": {
+          "T2_verify_commit_ms": 12.676628571428571,
+          "T4_verify_commit_ms": 16.00731818181818,
+          "T6_verify_commit_ms": 21.743571428571432,
+          "T8_verify_commit_ms": 22.923436170212764,
+          "tps": 192.1730335330273
+        }
+      }
+    },
+    "topk_scope": "MID-capable kernel selection, not evidence of mid-context row execution",
+    "scope": "Matched R19 fixed01 schedule. 1235 warm tokens. Marked subsets overlap; bounds describe clocks, not confidence intervals.",
+    "carry_by_arm": {
+      "0-clean": {
+        "ask_ms_estimate": 607.41,
+        "ask_reuse_fraction": 0.19682539682539682,
+        "carry_fraction": 1.0,
+        "carry_opportunities": 62,
+        "fresh_bodies": 253,
+        "last_pair": 3,
+        "launches": 62,
+        "logical_asks": 315,
+        "missed_carries": 0,
+        "not_ready": 0,
+        "pairs": 240,
+        "ready": 62,
+        "ready_fraction": 1.0,
+        "ready_unused": 0,
+        "reject1": 31,
+        "reject2": 31,
+        "rejects": 62,
+        "reused_bodies": 62,
+        "row1": 31,
+        "row2": 31,
+        "used": 62
+      },
+      "1-phase": {
+        "ask_ms_estimate": 608.85,
+        "ask_reuse_fraction": 0.19365079365079366,
+        "carry_fraction": 0.9838709677419355,
+        "carry_opportunities": 62,
+        "fresh_bodies": 254,
+        "last_pair": 3,
+        "launches": 62,
+        "logical_asks": 315,
+        "missed_carries": 1,
+        "not_ready": 1,
+        "pairs": 240,
+        "ready": 61,
+        "ready_fraction": 0.9838709677419355,
+        "ready_unused": 0,
+        "reject1": 31,
+        "reject2": 31,
+        "rejects": 62,
+        "reused_bodies": 61,
+        "row1": 31,
+        "row2": 30,
+        "used": 61
+      },
+      "2-clean": {
+        "ask_ms_estimate": 611.7900000000001,
+        "ask_reuse_fraction": 0.19047619047619047,
+        "carry_fraction": 0.967741935483871,
+        "carry_opportunities": 62,
+        "fresh_bodies": 255,
+        "last_pair": 3,
+        "launches": 62,
+        "logical_asks": 315,
+        "missed_carries": 2,
+        "not_ready": 2,
+        "pairs": 240,
+        "ready": 60,
+        "ready_fraction": 0.967741935483871,
+        "ready_unused": 0,
+        "reject1": 31,
+        "reject2": 31,
+        "rejects": 62,
+        "reused_bodies": 60,
+        "row1": 30,
+        "row2": 30,
+        "used": 60
+      }
+    },
+    "clean_bracket": {
+      "confidence_interval": false,
+      "pure_observer_overhead_claim": false,
+      "reason": "Two clean controls bound observed drift, not all system variability; adaptive work may differ",
+      "scopes": {
+        "all": {
+          "decode_ms_bounds": {
+            "clean_after": [
+              6667.6,
+              6668.0
+            ],
+            "clean_before": [
+              6677.8,
+              6678.2
+            ],
+            "observed": [
+              7585.9,
+              7586.299999999999
+            ]
+          },
+          "observed_ratio_to_clean_range": [
+            1.135919858644545,
+            1.1377857100005997
+          ]
+        },
+        "warm": {
+          "decode_ms_bounds": {
+            "clean_after": [
+              6318.950000000001,
+              6319.25
+            ],
+            "clean_before": [
+              6309.950000000001,
+              6310.25
+            ],
+            "observed": [
+              7161.95,
+              7162.249999999999
+            ]
+          },
+          "observed_ratio_to_clean_range": [
+            1.1333544328836491,
+            1.1350723856765899
+          ]
+        }
+      }
+    },
+    "schedule_sha256": [
+      "e5362b4ccc0747e9521f6b7236fdd07127e8d1a8c98cf4603fcc8196c1d4a106",
+      "b48254f92141d96348a6f1b72431881d4a87e829b92edfc70591ec3455505fbf",
+      "4370fe854067c7a9c136b6a4b00eaf0032a56f5a7c7edeb17d7eaaee6753071d",
+      "5e7bcd8ee275922d6caf074d8e4d1c4eb0631ae40ec76584594f5ed4520706ac"
+    ],
+    "exact_r19_schedule": true,
+    "T4_samples": 20,
+    "T4_ms": {
+      "combine": [
+        0.7131807990468186,
+        0.7131809995791503
+      ],
+      "exact_down5": [
+        1.9540550113393045,
+        1.954055568464448
+      ],
+      "exact_gu_hq": [
+        3.4115687735207274,
+        3.411569728325516
+      ],
+      "exact_tail56": [
+        0.46806210835170736,
+        0.46806223267712666
+      ],
+      "gdn_recurrence_subset": [
+        1.399801697740212,
+        1.399802092178288
+      ],
+      "hc_attn": [
+        3.4989602948447596,
+        3.4989612784532973
+      ],
+      "hc_ffn": [
+        3.4813923727340272,
+        3.4813933516376077
+      ],
+      "head_hc": [
+        0.059031761426253646,
+        0.059031777106114
+      ],
+      "head_input_quantize": [
+        0.006927972000967023,
+        0.006927973841156623
+      ],
+      "head_input_to_host_merge_critical": [
+        0.4578871164667054,
+        0.45992078004490533
+      ],
+      "head_local_matrix": [
+        0.2690309127257737,
+        0.2690309841850532
+      ],
+      "head_local_pick": [
+        0.01974392020598916,
+        0.019743925450317026
+      ],
+      "head_publish": [
+        0.008743964661728587,
+        0.008743966984277356
+      ],
+      "layer_other": [
+        2.0300467199524,
+        2.030047304988711
+      ],
+      "layer_total": [
+        28.790510774043135,
+        28.790518875740666
+      ],
+      "mixer_including_state": [
+        10.121978654233946,
+        10.12198149643988
+      ],
+      "qsa_attention_subset": [
+        1.1386589348438392,
+        1.1386592529233932
+      ],
+      "qsa_front_index_pair_subset": [
+        0.3161505940866053,
+        0.31615068236469296
+      ],
+      "qsa_front_qkv_subset": [
+        0.7315807457649164,
+        0.7315809501106548
+      ],
+      "qsa_fused_q_k_indexq_rope2_and_kv_rotation_subset": [
+        0.21185505695300164,
+        0.21185511624275274
+      ],
+      "qsa_gate_q8_subset": [
+        0.20163110253239677,
+        0.20163115890644603
+      ],
+      "qsa_index_query_ready_tail_subset": [
+        0.05631174952579837,
+        0.056311765250543745
+      ],
+      "qsa_input_ready_subset": [
+        0.059367736052161904,
+        0.059367752626168155
+      ],
+      "qsa_kv_resolve_subset": [
+        0.05765574339004995,
+        0.057655759511961835
+      ],
+      "qsa_output_projection_subset": [
+        0.4660859266530492,
+        0.46608605689188476
+      ],
+      "qsa_query_rotation_tail_subset": [
+        0.057919742354482974,
+        0.05791975852990246
+      ],
+      "qsa_scores_topk_subset": [
+        0.42185412342825684,
+        0.42185424129679444
+      ],
+      "qsa_state_append_subset": [
+        0.36325438473837124,
+        0.3632544861951219
+      ],
+      "routed_down": [
+        2.422117119691012,
+        2.4221178011415745
+      ],
+      "routed_gu": [
+        3.4115687735207274,
+        3.411569728325516
+      ],
+      "routed_hidden_quantize": [
+        0.2459508956389361,
+        0.24595096486565113
+      ],
+      "routed_input_quantize": [
+        0.2352709443910294,
+        0.23527101050827842
+      ],
+      "router_and_resident_plan": [
+        1.8685036170850395,
+        1.8685041428074762
+      ],
+      "shared_dispatch_on_main": [
+        0.2799747439182241,
+        0.279974822608568
+      ],
+      "shared_expert_elapsed_subset": [
+        3.732879380711568,
+        3.732880422517482
+      ],
+      "shared_join": [
+        0.48156583898621064,
+        0.4815659743849512
+      ],
+      "shared_routed_envelope_intersection_subset": [
+        1.4170337728378903,
+        1.4170341632241237
+      ]
+    },
+    "T4_groups": [
+      [
+        0,
+        [
+          3.6349099264394873,
+          3.6349110966307423
+        ]
+      ],
+      [
+        0,
+        [
+          3.636549918285092,
+          3.6365510890043113
+        ]
+      ],
+      [
+        1,
+        [
+          3.600135671467855,
+          3.6001366748566164
+        ]
+      ],
+      [
+        1,
+        [
+          3.60530364802833,
+          3.6053046528574506
+        ]
+      ],
+      [
+        2,
+        [
+          3.4591767481101954,
+          3.459177642229194
+        ]
+      ],
+      [
+        2,
+        [
+          3.456056761866557,
+          3.4560576551791096
+        ]
+      ],
+      [
+        3,
+        [
+          3.702097038170327,
+          3.7020980215115515
+        ]
+      ],
+      [
+        3,
+        [
+          3.696281061675289,
+          3.696282043471689
+        ]
+      ]
+    ]
+  },
+  "installed": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "7087e2341837102c5c2d046b4808eda30d00818887d36f52e7f0a70f8f948c40",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "5a099b224a556e388c4a7bab6b947547392b6518b70244991290c312cbfe6465",
+    "config_sha256": "208f735668eba1828559c69980c83b4714a24d70d2134eaf7bcbc20c392fe3e6",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ]
+  },
+  "capacity_fresh-replay": [
+    3857973248,
+    4136894464,
+    4518576128,
+    540540928
+  ],
+  "capacity_first": [
+    3857973248,
+    4136894464,
+    4518576128,
+    540540928
+  ],
+  "capacity_units": "Minimum logged post-graph free bytes minus checkpoint floor, PP0..3, per fill.",
+  "compose_sha256": "aeca7ef1a09ea68e8066ca2f06f8df237f5d394c4d60150d1655356bead0655c",
+  "observer_commit": "ab85958b",
+  "source_archive_sha256": "230a39d8f60d96d418411201b47c034a30ba9432d2b908ad86f3e06aaafffcb9",
+  "host": "77 decode, individual Python tests and 28 HC passed. Both binaries linked. R20 exact B8 11 positions x8, QSA guarded replay and 108 short cases passed."
+}

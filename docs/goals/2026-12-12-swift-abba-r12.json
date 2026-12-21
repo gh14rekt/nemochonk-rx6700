@@ -1,0 +1,419 @@
+{
+  "date": "2026-12-12 UTC",
+  "scope": "amude 4x Vega20 gfx906, R12, isolated live loopback ABBA with a fresh process per arm, no boot time in TTCR. Same API alias, PLE shard, tokenizer, DFlash2, expert order and cache policy. B uses a separate Swift pack and target including DFlash target. Generated/decode pooled over all observations, TTCR only on correct tasks.",
+  "swift": {
+    "source_sha256": "0ff258f1acaa79f95d713c1e2b9fdb20bbe8d149ec5928cb4d30a5882916961a",
+    "trunk_sha256": "6de969e35ca78079256815cef10c6f49f63f6b1807551bd0f40ee4f004956abf",
+    "template_sha256": "ddf9620184778d9e286c97176ef8d0954dd29808e16755de722da8078fb12cbc",
+    "verified": 1021,
+    "changed_tensors": 291
+  },
+  "controls": {
+    "limits": {
+      "max_output_tokens": 16384,
+      "max_tokens": 4096,
+      "max_tools": 24,
+      "max_turns": 12,
+      "request_timeout": 180.0,
+      "task_timeout": 300.0,
+      "tool_timeout": 20.0
+    },
+    "sampling": {
+      "frequency_penalty": 0.0,
+      "min_p": 0.0,
+      "presence_penalty": 0.0,
+      "reasoning_effort": "low",
+      "repetition_penalty": 1.0,
+      "seed": 1234,
+      "temperature": 0.0,
+      "top_k": 1,
+      "top_p": 1.0
+    },
+    "implementation_sha256": "e150e1061d784b864427d60529e98bd36e8b856857bf331d3708186bec3665d4",
+    "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+    "tasks": {
+      "admission": "18477c8b446f6c8f4d1c105607781452b42774d1acc9265e44e69e7ed6c024b7",
+      "cache-audit": "eeb4d1157a94edf3405310c7341dbc5ff881fe767b892a48c8a5f270e6d0e40f",
+      "retry-debug": "9677a75ac368c0825cf62dfca0b60a7dfa17442ea873ac6426e43635a6b862cd",
+      "stream-usage": "6bfd96b93297cbafb341620e4fd289739e1028fde31f4cdae47c0a5e4e57c43c"
+    }
+  },
+  "runs": {
+    "a0": {
+      "run_sha256": "5908907b03654152de3260388c7e8331feb3bd7886fcd92b9d1faf43fca546ab",
+      "status": "PASS",
+      "ttcr_s": 108.61571119003929,
+      "identity": {
+        "config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+        "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+        "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+      },
+      "tasks": {
+        "stream-usage": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 17.656390437972732,
+          "wall_s": 17.65705179097131,
+          "turns": 4,
+          "tool_calls": 4,
+          "tool_s": 3.919302527792752,
+          "engine_generated": 1607,
+          "decode_ms": 9873.1,
+          "prefill_ms": 3803.2,
+          "fresh_tokens": 2002,
+          "reused_tokens": 5590,
+          "draft_accepted": 1157,
+          "draft_offered": 1674,
+          "tg_tps": 162.7654941203877
+        },
+        "admission": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 23.178993758047,
+          "wall_s": 23.180045893066563,
+          "turns": 7,
+          "tool_calls": 8,
+          "tool_s": 7.970274266088381,
+          "engine_generated": 1856,
+          "decode_ms": 10618.2,
+          "prefill_ms": 4480.7,
+          "fresh_tokens": 2420,
+          "reused_tokens": 15116,
+          "draft_accepted": 1380,
+          "draft_offered": 1943,
+          "tg_tps": 174.79422124277184
+        },
+        "cache-audit": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 30.612096871016547,
+          "wall_s": 30.61300752905663,
+          "turns": 11,
+          "tool_calls": 11,
+          "tool_s": 7.137520759017207,
+          "engine_generated": 2510,
+          "decode_ms": 17759.4,
+          "prefill_ms": 5533.1,
+          "fresh_tokens": 2584,
+          "reused_tokens": 32672,
+          "draft_accepted": 1657,
+          "draft_offered": 2752,
+          "tg_tps": 141.33360361273466
+        },
+        "retry-debug": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 37.16823012300301,
+          "wall_s": 37.168845547013916,
+          "turns": 6,
+          "tool_calls": 7,
+          "tool_s": 6.376131136901677,
+          "engine_generated": 4540,
+          "decode_ms": 26321.8,
+          "prefill_ms": 4375.2,
+          "fresh_tokens": 2634,
+          "reused_tokens": 17821,
+          "draft_accepted": 3328,
+          "draft_offered": 4749,
+          "tg_tps": 172.48060542971984
+        }
+      }
+    },
+    "b0": {
+      "run_sha256": "6c5f8799a3b17a44c1b61035cfe0c68a4903aa9ad75309a04d767ffa5f4a85d8",
+      "status": "PASS",
+      "ttcr_s": 70.73984262102749,
+      "identity": {
+        "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+        "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+        "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+      },
+      "tasks": {
+        "stream-usage": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 12.796043956070207,
+          "wall_s": 12.79665787704289,
+          "turns": 4,
+          "tool_calls": 4,
+          "tool_s": 3.825484644039534,
+          "engine_generated": 932,
+          "decode_ms": 5082.6,
+          "prefill_ms": 3828.9,
+          "fresh_tokens": 1994,
+          "reused_tokens": 4976,
+          "draft_accepted": 728,
+          "draft_offered": 925,
+          "tg_tps": 183.37071577539052
+        },
+        "admission": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 18.580141352955252,
+          "wall_s": 18.580785810016096,
+          "turns": 5,
+          "tool_calls": 6,
+          "tool_s": 5.950092293671332,
+          "engine_generated": 1610,
+          "decode_ms": 8535.5,
+          "prefill_ms": 4020.3999999999996,
+          "fresh_tokens": 2266,
+          "reused_tokens": 8657,
+          "draft_accepted": 1241,
+          "draft_offered": 1660,
+          "tg_tps": 188.62398219202154
+        },
+        "cache-audit": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 20.219708457007073,
+          "wall_s": 20.220604269066826,
+          "turns": 10,
+          "tool_calls": 10,
+          "tool_s": 7.171863397816196,
+          "engine_generated": 1187,
+          "decode_ms": 7626.3,
+          "prefill_ms": 5267.599999999999,
+          "fresh_tokens": 2430,
+          "reused_tokens": 19650,
+          "draft_accepted": 845,
+          "draft_offered": 1262,
+          "tg_tps": 155.64559484940273
+        },
+        "retry-debug": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 19.14394885499496,
+          "wall_s": 19.144600137951784,
+          "turns": 6,
+          "tool_calls": 7,
+          "tool_s": 6.6800929309101775,
+          "engine_generated": 1628,
+          "decode_ms": 8598.5,
+          "prefill_ms": 3773.9,
+          "fresh_tokens": 2258,
+          "reused_tokens": 12889,
+          "draft_accepted": 1257,
+          "draft_offered": 1653,
+          "tg_tps": 189.335349188812
+        }
+      }
+    },
+    "b1": {
+      "run_sha256": "b9c783d9e8d9730d96b40db83b488053a5d9f23e35440e14250832a32e92ff96",
+      "status": "PASS",
+      "ttcr_s": 70.68156915099826,
+      "identity": {
+        "config_sha256": "f6832c5e7d92b07b1ad0ecb29b986b70db33738240c3f329e3d57f8fc7c901e2",
+        "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+        "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+      },
+      "tasks": {
+        "stream-usage": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 12.904557044967078,
+          "wall_s": 12.905012950999662,
+          "turns": 4,
+          "tool_calls": 4,
+          "tool_s": 3.8908803389640525,
+          "engine_generated": 932,
+          "decode_ms": 5142.1,
+          "prefill_ms": 3816.7000000000003,
+          "fresh_tokens": 1994,
+          "reused_tokens": 4976,
+          "draft_accepted": 728,
+          "draft_offered": 927,
+          "tg_tps": 181.24890608895197
+        },
+        "admission": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 18.462754474952817,
+          "wall_s": 18.46341320790816,
+          "turns": 5,
+          "tool_calls": 6,
+          "tool_s": 5.78532789205201,
+          "engine_generated": 1610,
+          "decode_ms": 8581.8,
+          "prefill_ms": 4020.6,
+          "fresh_tokens": 2266,
+          "reused_tokens": 8657,
+          "draft_accepted": 1240,
+          "draft_offered": 1657,
+          "tg_tps": 187.6063296744273
+        },
+        "cache-audit": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 20.07583267299924,
+          "wall_s": 20.07673472398892,
+          "turns": 10,
+          "tool_calls": 10,
+          "tool_s": 6.993391258874908,
+          "engine_generated": 1187,
+          "decode_ms": 7662.5,
+          "prefill_ms": 5268.5,
+          "fresh_tokens": 2430,
+          "reused_tokens": 19650,
+          "draft_accepted": 845,
+          "draft_offered": 1266,
+          "tg_tps": 154.91027732463294
+        },
+        "retry-debug": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 19.238424958079122,
+          "wall_s": 19.239000632078387,
+          "turns": 6,
+          "tool_calls": 7,
+          "tool_s": 6.749406466959044,
+          "engine_generated": 1628,
+          "decode_ms": 8615.0,
+          "prefill_ms": 3781.5,
+          "fresh_tokens": 2258,
+          "reused_tokens": 12889,
+          "draft_accepted": 1256,
+          "draft_offered": 1646,
+          "tg_tps": 188.9727219965177
+        }
+      }
+    },
+    "a1": {
+      "run_sha256": "e4095d6fbdd65eef650b2de987c48e73a60b3077457c2b32dbe7a9660048c0e5",
+      "status": "PASS",
+      "ttcr_s": 109.8427013088949,
+      "identity": {
+        "config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+        "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+        "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b"
+      },
+      "tasks": {
+        "stream-usage": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 18.824735006899573,
+          "wall_s": 18.825402689981274,
+          "turns": 4,
+          "tool_calls": 4,
+          "tool_s": 4.0788180528907105,
+          "engine_generated": 1607,
+          "decode_ms": 10032.4,
+          "prefill_ms": 4653.5,
+          "fresh_tokens": 2002,
+          "reused_tokens": 5590,
+          "draft_accepted": 1153,
+          "draft_offered": 1681,
+          "tg_tps": 160.18101351620749
+        },
+        "admission": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 23.189481701003388,
+          "wall_s": 23.190560346003622,
+          "turns": 7,
+          "tool_calls": 8,
+          "tool_s": 8.007268435205333,
+          "engine_generated": 1856,
+          "decode_ms": 10596.9,
+          "prefill_ms": 4475.5,
+          "fresh_tokens": 2420,
+          "reused_tokens": 15116,
+          "draft_accepted": 1381,
+          "draft_offered": 1946,
+          "tg_tps": 175.14556143777898
+        },
+        "cache-audit": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 30.65890847297851,
+          "wall_s": 30.659810820012353,
+          "turns": 11,
+          "tool_calls": 11,
+          "tool_s": 7.145492859999649,
+          "engine_generated": 2510,
+          "decode_ms": 17792.7,
+          "prefill_ms": 5532.3,
+          "fresh_tokens": 2584,
+          "reused_tokens": 32672,
+          "draft_accepted": 1657,
+          "draft_offered": 2770,
+          "tg_tps": 141.06909013247005
+        },
+        "retry-debug": {
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 37.16957612801343,
+          "wall_s": 37.17023726797197,
+          "turns": 6,
+          "tool_calls": 7,
+          "tool_s": 6.462268783943728,
+          "engine_generated": 4540,
+          "decode_ms": 26220.5,
+          "prefill_ms": 4383.400000000001,
+          "fresh_tokens": 2634,
+          "reused_tokens": 17821,
+          "draft_accepted": 3332,
+          "draft_offered": 4739,
+          "tg_tps": 173.14696516084743
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "labels": [
+        "a0",
+        "b0"
+      ],
+      "same_policy": true,
+      "complete": true,
+      "same_trajectories": 0,
+      "same_final_artifacts": 1
+    },
+    {
+      "labels": [
+        "a1",
+        "b1"
+      ],
+      "same_policy": true,
+      "complete": true,
+      "same_trajectories": 0,
+      "same_final_artifacts": 1
+    },
+    {
+      "labels": [
+        "a0",
+        "a1"
+      ],
+      "same_policy": true,
+      "complete": true,
+      "same_trajectories": 4,
+      "same_final_artifacts": 4
+    },
+    {
+      "labels": [
+        "b0",
+        "b1"
+      ],
+      "same_policy": true,
+      "complete": true,
+      "same_trajectories": 4,
+      "same_final_artifacts": 4
+    }
+  ],
+  "a": {
+    "successes": 8,
+    "generated": 21026,
+    "decode_ms": 129215.0,
+    "pooled_tps": 162.7210463181519,
+    "ttcr_s": 218.4584124989342
+  },
+  "b": {
+    "successes": 8,
+    "generated": 10714,
+    "decode_ms": 59844.3,
+    "pooled_tps": 179.03125276759857,
+    "ttcr_s": 141.42141177202575
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "scope": "R19 Swift on amude, four Vega20. Component and modeled results are not AgentOps throughput. Raw data under ~/strata-rd/swift20-*. Research branches archive/swift20-*.",
+  "width_model": {
+    "method": "swift19-census teacher positions, Dymoo FFNQ4 with full draft vocabulary. R19 observed price for each even width; model 0.55 ms next ask after rejecting either of first two offers on T>=4, fresh mean by subtracting that estimate from billed asks. No initial, residual, tail restriction or extra branch cost. Static margin buckets not adaptive acceptance. Oracle chooses width at every position after seeing true tokens; not executable.",
+    "widths": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "basic": {
+      "positions": 5332,
+      "ms": [
+        12.7586,
+        16.0438,
+        19.4359,
+        22.9376
+      ],
+      "fresh_ms": 2.47055
+    },
+    "advanced": {
+      "positions": 28065,
+      "ms": [
+        12.9894,
+        16.3622,
+        19.8671,
+        23.545
+      ],
+      "fresh_ms": 2.45769
+    },
+    "modeled_ms_basic_advanced": {
+      "ratio": [
+        23827,
+        161244
+      ],
+      "expected_credit": [
+        23796,
+        161442
+      ],
+      "five_ms_value": [
+        24028,
+        163096
+      ],
+      "value_plus_credit": [
+        23849,
+        161455
+      ],
+      "hindsight_width": [
+        21739,
+        143066
+      ],
+      "sibling_leaves": [
+        23919,
+        159878
+      ],
+      "hindsight_width_and_free_best_alternative_leaf": [
+        20906,
+        133624
+      ],
+      "extend_all_T8_to_T16_perfect_additional_tokens": [
+        21376,
+        153047
+      ],
+      "extend_only_if_T8_is_correct_and_perfect_additional_tokens": [
+        20672,
+        149685
+      ]
+    },
+    "assumptions": "Sibling leaves use spare slots in the same row budget at greedy unary runner-up choices along the line (residual probability divided by rival softmax mass). Optimistically bill same early credit even on rescued rejections. Hindsight leaf grants free verification at first mismatch if best alternative is correct. T16 charges linear T4..8 marginal slope beyond 8; free eight extra perfect proposals after full acceptance, no change to widths below T8. No fitting. Not a bound on a different architecture."
+  },
+  "refine": {
+    "commit": "44c0267c",
+    "method": "Shadow second causal pass with own d1 at fixed position and same history; preserve d1 metadata, independently verify suffix walk and exact unconditioned sham. Score on actual shadow anchors only; no extra target publication.",
+    "asks": 318,
+    "changed": 194,
+    "sham_ms": 2.40033,
+    "second_pass_ms": 2.41527,
+    "offered_progress": [
+      1232,
+      1199
+    ],
+    "b8_progress": [
+      1322,
+      1280
+    ],
+    "break_even_extra_tokens": 146.28
+  },
+  "hc": {
+    "commit": "f7560aa4",
+    "scope": "E12 archived T2 body inputs with actual Swift BF16 matrices. Eight alternating pairs; exact XN, Q8 and alias checks. Same reduction, 3 waves/SIMD.",
+    "rows_prefetched": [
+      64,
+      96,
+      128
+    ],
+    "vgpr": [
+      84,
+      73,
+      82
+    ],
+    "scratch_bytes_per_lane": [
+      8,
+      0,
+      0
+    ],
+    "mean_p50_us": [
+      40.0971,
+      40.2872,
+      40.3306
+    ]
+  },
+  "draft": {
+    "fixture": "Historical agentops tap stem p4919, full 2048 ring, Dymoo FFN Q4. Single GPU B8 five-layer body only; no head or selector included. Isolated rocprofv3 on LDS control: median QKV 46.32 us, GU 87.76, attention partial 71.2, RMS quant 15.2. Not coupled PP4.",
+    "direct_without_LDS_ms": {
+      "commit": "884e3d4b",
+      "control": [
+        1.97936,
+        1.97888
+      ],
+      "GU_separate_R124": [
+        2.26024,
+        2.1888,
+        2.26016
+      ],
+      "Down_R12": [
+        2.23512,
+        2.1732
+      ]
+    },
+    "tile_ms": {
+      "commit": "f1362278",
+      "scope": "70 reps, median. Control / tiled 128 threads, 512 channels, two LDS planes and fixed-load RMS / control. Same XOR8 and accumulation order.",
+      "body": [
+        2.02,
+        1.83832,
+        2.02264
+      ]
+    },
+    "native_ABBA": {
+      "commit": "efaa497d",
+      "ELF": "bbccd5d8bad2dcb8f4721a5bc1ac9ed902d01f662e64b3eedde8426982995dfc",
+      "scope": "Same ELF, 1235 generated, 2761 fresh and 4126 reused per arm after seed, R19 HEAD4 compact both, complete committed output equality. A off B on. Not a paired-width test.",
+      "tps": [
+        191.8447,
+        192.176,
+        191.7464,
+        191.9043
+      ],
+      "pooled_A_B": {
+        "asks": [
+          633,
+          636
+        ],
+        "mean_ask_ms": [
+          2.04989,
+          1.95881
+        ],
+        "verify_through_emit_ms": [
+          11200.495,
+          11242.734
+        ],
+        "decode_ms": [
+          12873.0,
+          12867.2
+        ],
+        "wall_ms": [
+          19313.55,
+          19314.71
+        ]
+      }
+    },
+    "first_live_abba": {
+      "commit": "efaa497d",
+      "outcomes": [
+        8,
+        8
+      ],
+      "same_trajectories": 8,
+      "basic_tps": [
+        210.047,
+        210.882
+      ],
+      "ttcr_s": [
+        131.955,
+        132.289
+      ],
+      "decision": "Reject. Net TTCR loss and RMS bit mismatch."
+    },
+    "corrected": {
+      "commit": "e31b2bd1",
+      "cause": "At p25, input identical but final RMS snapshot 68 diverged starting at word 10240. Unrolled ISA rounded the second square before contracting the first; changing only division did not help. Explicit fmaf restored ordered accumulation.",
+      "positions": 11,
+      "asks_per_arm": 8,
+      "scratch_snapshots_per_position": 72,
+      "native_tps": [
+        191.221,
+        191.581
+      ],
+      "mean_ask_ms": [
+        2.05853,
+        1.95027
+      ],
+      "wall_ms": [
+        19337.933,
+        19333.935
+      ]
+    }
+  },
+  "sha256": {
+    "value/value.py": "4568928ebc0514cbfd88a6230d7032b71e0a7c43f7b2d6bf8c6a54e5874691ba",
+    "value/tree.py": "a10a2c005163cd7bf2a23bf60c8f584f9c1bccb72c9b443b3ff3be8dfdb0b4fd",
+    "value/length.py": "3b1149fd65304608340408f834a0a6d6934ca80f485010acb804a4988aaf8dc8",
+    "hcup/timing.jsonl": "681017e1256be23aeed4cf53918b7ca7e5a5ca5ab1c9b9b606a2212b0ec68d39",
+    "refine/warm01/summary.json": "ae007b5e57822bb6a0c1294246c4a77714b5c2593529020bce553cd91103d1cd",
+    "lds/trace/amude/2279713_kernel_trace.csv": "3c67ee7a904e18dffe4fc29ad82a281c2b10519de7a694b6d9a5da8d205f45b5",
+    "tiles/abba01/prices.json": "45eed58000db0322491f2b21cf20dc365c93e49ccff1b8958ca24159101b1dd9",
+    "exact/parity.log": "9681928e6e9e1e652e2995055bb09be1228ca5a725cc4bdabe786e22f853222f",
+    "exact/warm01/prices.json": "0f54accbaf752810c9aeddd76d8bd3aeea67dcccb14897a472bb02e2ec8701a6",
+    "rope-r1/guard01/0-guard/guard.json": "a9d464b0c4dd7d5c1ab700fac20e0b5f3f56550c93048d11aaf07f95c4a16588",
+    "rope-r1/warm01/prices.json": "cb1e0dc843db77454090e8e042dfd0a3a62dfb67b51d3ece95579c257c9e4d5b",
+    "wide/price.log": "b088384458a428eeda7757992524e6aa99d579da887b4fd8c9f913b0823bc712",
+    "wide/guard.log": "a9e03cc013533e94ad80617a5825ef482b1038ef1d385dd2f8a6b3ea3863c049",
+    "wide/short.log": "746a446041845b4418aea17e54c3d919e85c489c5acb523305a886da98960952",
+    "inject/sweep02/attn.result.json": "84404f4528a1e40bc26e209765f63b5078f9371599149f3b920ee48f8d6ef5bf",
+    "inject/sweep02/ffn.result.json": "1b0afb70da45594692c0bc7a252384516bfad3a66c4a6ec6e63626ba7d697f82",
+    "long/long01/matched.json": "f58e44f30c0ebf5f3614b4d4d495694fd3778dca03f952401966ee0842297d0b",
+    "qual/live20.json": "bbc76c5a8bf1401d21ad86bcb5f10dca3c316390dfe7c55b7d46ac1fe4495bb3"
+  },
+  "qsa_front": {
+    "diagnostic": "f80a9a30",
+    "release": "6f2ecf18",
+    "first_attempt": "783a6671 guard trap, queue exception and aborted window. Do not retry.",
+    "fix": "Original rounds the square before the first XOR and contracts the cosine products. R1 guard uses diagnostic page checked after PP synchronization, never traps.",
+    "checked_pairs": 7730,
+    "checked_fp32_words_q_k_i": [
+      63324160,
+      7915520,
+      7915520
+    ],
+    "native_tps": [
+      191.409,
+      193.624
+    ],
+    "wall_ms": [
+      19317.38,
+      19199.107
+    ],
+    "release_code_sha256": "00a0b822adc9c513450528f2942be7f567bd80ed51d47cf0bad86cdd70c3b027"
+  },
+  "qsa_selector": {
+    "commit": "888b9175",
+    "cases": 108,
+    "scope": "Same ELF off/on/on/off, capacity 350000. 16 keys/lane through 65536 live cells; above, cooperative digits, early termination, ballot-compacted weighted ties. All nonfinites and partial tail checks plus captured mixed grow/restore.",
+    "T2_context": [
+      8192,
+      16384,
+      16957,
+      32768,
+      44116,
+      65536,
+      65537,
+      349000
+    ],
+    "T2_baseline_us": [
+      11.904,
+      15.139,
+      62.721,
+      78.844,
+      93.933,
+      110.157,
+      112.22,
+      350.381
+    ],
+    "T2_candidate_us": [
+      11.961,
+      15.189,
+      24.376,
+      27.334,
+      32.202,
+      40.064,
+      60.704,
+      245.077
+    ],
+    "native_matched": [
+      {
+        "scope": "original recorded warm request stopped naturally",
+        "n": 44120,
+        "reuse": 43506,
+        "generated": 98,
+        "tg_ms_ABBA": [
+          602.1,
+          582.7,
+          584.2,
+          603.9
+        ],
+        "pp_ms_ABBA": [
+          983.2,
+          983.3,
+          983.7,
+          983.9
+        ]
+      },
+      {
+        "scope": "synthetic extension with complete turns, capped",
+        "n": 69810,
+        "reuse": 68281,
+        "generated": 512,
+        "tg_ms_ABBA": [
+          3926.9,
+          3796.3,
+          3801.1,
+          3925.1
+        ],
+        "pp_ms_ABBA": [
+          1506.3,
+          1503.1,
+          1500.0,
+          1483.3
+        ]
+      }
+    ]
+  },
+  "prefill": {
+    "commit": "9f4a35c2",
+    "extensions_per_fixture": 767,
+    "fixtures": 2,
+    "scope": "T769..1536 excluding previously handled T1024. Unchanged library Down. Successful advanced R19 actually encountered T1280 x9 + 1045,842,769; basic zero. Initial negative probe incorrectly excluded T769 for Inject as well as Down; separated negative controls and reran.",
+    "T1280_injection_only_ms_attn": [
+      1.04965,
+      0.265
+    ],
+    "T1280_injection_only_ms_ffn": [
+      1.05047,
+      0.26385
+    ]
+  }
+}

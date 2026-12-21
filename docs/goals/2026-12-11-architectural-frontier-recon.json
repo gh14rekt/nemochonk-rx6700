@@ -1,0 +1,2412 @@
+{
+  "date": "2026-12-11",
+  "scope": "architectural-frontier-recon-components; no new model or production claim",
+  "production_selection": "retain-e12",
+  "baseline": {
+    "source_commit": "e12e899feb9d40353267c149f2876946aa184e56",
+    "elf_sha256": "ae46a9d6372bee221386f938dc46f307a98de05d9615572ee2b55b408291d0b2",
+    "config_sha256": "126a3c6ef576835c3968434f589e2ce8fd6747b7966cb38f3979432fb410b761",
+    "corpus_sha256": "41fd6753d362972684d2b3ef12f4835f9ca9a3dcf6359062d89e1f572a784eb7",
+    "status": "PASS_NATIVE_DIAGNOSTIC",
+    "arms": [
+      {
+        "arm": "00-clean",
+        "all_tps": 113.88843610695733,
+        "warm_tps": 115.44225661418841,
+        "warm_generated": 1556,
+        "warm_pp_tps": 555.0800308140032
+      },
+      {
+        "arm": "01-timing",
+        "all_tps": 111.8169736356868,
+        "warm_tps": 113.01815117993564,
+        "warm_generated": 1556,
+        "warm_pp_tps": 554.2971921877003
+      },
+      {
+        "arm": "02-clean",
+        "all_tps": 112.0422790529046,
+        "warm_tps": 113.78594202474625,
+        "warm_generated": 1556,
+        "warm_pp_tps": 537.6165803108809
+      }
+    ],
+    "summary_sha256": "e2036f793df304a6d1d3ce2db194effc0544748e45149a43cf3a448679f0ca8f",
+    "warm_timing": {
+      "windows": 518,
+      "tokens": 1556,
+      "tokens_per_window": 3.003861003861004,
+      "verify_ms": 22.634884,
+      "draft_ms": 3.10473,
+      "commit_emit_ms": 0.842452,
+      "stage_ms": 0.116178
+    },
+    "limitations": [
+      "CPU build overlapped this diagnostic baseline",
+      "Warm native replay is not a new AgentOps task qualification"
+    ]
+  },
+  "pcie": {
+    "negotiated_links_only": true,
+    "cards": [
+      {
+        "card": "card1",
+        "pcie_chain": [
+          {
+            "bdf": "0000:05:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:04:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:03:00.0",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          },
+          {
+            "bdf": "0000:00:02.0",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          }
+        ]
+      },
+      {
+        "card": "card2",
+        "pcie_chain": [
+          {
+            "bdf": "0000:08:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:07:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:06:00.0",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          },
+          {
+            "bdf": "0000:00:02.2",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          }
+        ]
+      },
+      {
+        "card": "card3",
+        "pcie_chain": [
+          {
+            "bdf": "0000:0b:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:0a:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:09:00.0",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          },
+          {
+            "bdf": "0000:00:03.0",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          }
+        ]
+      },
+      {
+        "card": "card4",
+        "pcie_chain": [
+          {
+            "bdf": "0000:0e:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:0d:00.0",
+            "speed": "16.0 GT/s PCIe",
+            "width": "16"
+          },
+          {
+            "bdf": "0000:0c:00.0",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          },
+          {
+            "bdf": "0000:00:03.2",
+            "speed": "8.0 GT/s PCIe",
+            "width": "8"
+          }
+        ]
+      }
+    ],
+    "source_artifact_sha256": "7ff84c6f1d5f3ed3e1d65e4e76f54a03240ae6112b9e69321109a65d60957408"
+  },
+  "transport": [
+    {
+      "artifact": "transport-2048-c8-r0.jsonl",
+      "sha256": "2c02337fe9fa674963317c952ea762963779c2a0086e7c7d8bacbd051e363fdc",
+      "identity": {
+        "kind": "identity",
+        "phases": 80,
+        "row_width": 2048,
+        "chunks": 8,
+        "threads": 256,
+        "all4_barrier": true,
+        "qsa_mask6_phases": 10,
+        "two_slots": true,
+        "separate_kernel_each_phase": true,
+        "full_model_claim": false,
+        "production_dispatch_changed": false
+      },
+      "costs": [
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3566.956997,
+          "body_p95_us": 3655.675888,
+          "host_p50_us": 3675.762,
+          "host_p95_us": 3760.707
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 2868.15691,
+          "body_p95_us": 2883.038044,
+          "host_p50_us": 3027.605,
+          "host_p95_us": 3047.813
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3650.319099,
+          "body_p95_us": 3719.91992,
+          "host_p50_us": 3810.774,
+          "host_p95_us": 3879.32
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4993.276119,
+          "body_p95_us": 5093.278885,
+          "host_p50_us": 5112.914,
+          "host_p95_us": 5213.15
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3647.836924,
+          "body_p95_us": 3688.956976,
+          "host_p50_us": 3808.618,
+          "host_p95_us": 3853.998
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4768.639088,
+          "body_p95_us": 4893.277168,
+          "host_p50_us": 4925.314,
+          "host_p95_us": 5066.74
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 12559.19075,
+          "body_p95_us": 12763.670921,
+          "host_p50_us": 12670.159,
+          "host_p95_us": 12883.393
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7466.713905,
+          "body_p95_us": 7492.996216,
+          "host_p50_us": 7626.496,
+          "host_p95_us": 7647.996
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10248.152733,
+          "body_p95_us": 10355.193138,
+          "host_p50_us": 10401.663,
+          "host_p95_us": 10501.752
+        }
+      ],
+      "faults": [
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201534.732
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10647.458
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201723.942
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10595.966
+        }
+      ],
+      "closure": {
+        "kind": "closure",
+        "status": "PASS_TRANSPORT_FRONTIER",
+        "model_compute": false,
+        "AgentOps_qualified": false
+      },
+      "elf_sha256": "9e65b3ea16e39798bb951d85be4618f71a1b1c08e8559ed81591852aa7521579",
+      "probe_source_sha256": "10afbd3c274d437074cf7245954a97be6d3955e04b6b9319b14e5a64ced6c32a"
+    },
+    {
+      "artifact": "transport-2048-c1-r1.jsonl",
+      "sha256": "b606659e3c14c640fc7a0e38551c2943134af2ee7e3e0e5d639a23542eba945a",
+      "identity": {
+        "kind": "identity",
+        "phases": 80,
+        "row_width": 2048,
+        "chunks": 1,
+        "threads": 256,
+        "all4_barrier": true,
+        "qsa_mask6_phases": 10,
+        "two_slots": true,
+        "separate_kernel_each_phase": true,
+        "full_model_claim": false,
+        "production_dispatch_changed": false
+      },
+      "costs": [
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3288.795948,
+          "body_p95_us": 3483.036995,
+          "host_p50_us": 3400.309,
+          "host_p95_us": 3598.153
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 7279.191971,
+          "body_p95_us": 7312.150955,
+          "host_p50_us": 7390.513,
+          "host_p95_us": 7418.276
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 8108.631134,
+          "body_p95_us": 8145.431519,
+          "host_p50_us": 8218.053,
+          "host_p95_us": 8250.481
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 5259.515762,
+          "body_p95_us": 5378.075123,
+          "host_p50_us": 5370.394,
+          "host_p95_us": 5487.603
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 10328.632355,
+          "body_p95_us": 10363.032341,
+          "host_p50_us": 10451.055,
+          "host_p95_us": 10477.167
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 11653.909683,
+          "body_p95_us": 11709.429741,
+          "host_p50_us": 11765.213,
+          "host_p95_us": 11821.743
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 11421.112061,
+          "body_p95_us": 11492.152214,
+          "host_p50_us": 11547.101,
+          "host_p95_us": 11608.335
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 25887.500763,
+          "body_p95_us": 26026.699066,
+          "host_p50_us": 26003.436,
+          "host_p95_us": 26142.612
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 29422.218323,
+          "body_p95_us": 29473.415375,
+          "host_p50_us": 29553.456,
+          "host_p95_us": 29593.84
+        }
+      ],
+      "faults": [
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 203049.829
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10627.739
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 203414.965
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10573.335
+        }
+      ],
+      "closure": {
+        "kind": "closure",
+        "status": "PASS_TRANSPORT_FRONTIER",
+        "model_compute": false,
+        "AgentOps_qualified": false
+      },
+      "elf_sha256": "8e3b5cf464eab648775dcb2846080fca4575e906e07ecea332995e3aa8684f0e",
+      "probe_source_sha256": "deb1f3d7ee96eabe2332caa0dd38243c78e0fe9a63501e0e1165f4f88a6c6546"
+    },
+    {
+      "artifact": "transport-2048-c4-r1.jsonl",
+      "sha256": "66cb7e7f2a495f8bf13b698f304dd87c417016ae200ce93d45f9f51896ea878b",
+      "identity": {
+        "kind": "identity",
+        "phases": 80,
+        "row_width": 2048,
+        "chunks": 4,
+        "threads": 256,
+        "all4_barrier": true,
+        "qsa_mask6_phases": 10,
+        "two_slots": true,
+        "separate_kernel_each_phase": true,
+        "full_model_claim": false,
+        "production_dispatch_changed": false
+      },
+      "costs": [
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3438.396931,
+          "body_p95_us": 3568.156004,
+          "host_p50_us": 3538.181,
+          "host_p95_us": 3672.468
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3031.997919,
+          "body_p95_us": 3045.917034,
+          "host_p50_us": 3135.068,
+          "host_p95_us": 3149.553
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3724.956036,
+          "body_p95_us": 3742.876053,
+          "host_p50_us": 3830.432,
+          "host_p95_us": 3849.386
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4294.716835,
+          "body_p95_us": 4921.435833,
+          "host_p50_us": 4425.123,
+          "host_p95_us": 5037.149
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3975.357056,
+          "body_p95_us": 4004.958153,
+          "host_p50_us": 4090.845,
+          "host_p95_us": 4119.548
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4971.356869,
+          "body_p95_us": 5026.717186,
+          "host_p50_us": 5091.038,
+          "host_p95_us": 5159.215
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 11411.19194,
+          "body_p95_us": 11539.191246,
+          "host_p50_us": 11525.494,
+          "host_p95_us": 11649.301
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 8534.553528,
+          "body_p95_us": 8567.832947,
+          "host_p50_us": 8644.396,
+          "host_p95_us": 8682.679
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 11071.352005,
+          "body_p95_us": 11197.756767,
+          "host_p50_us": 11196.461,
+          "host_p95_us": 11312.559
+        }
+      ],
+      "faults": [
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201419.975
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10615.522
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201647.807
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10499.144
+        }
+      ],
+      "closure": {
+        "kind": "closure",
+        "status": "PASS_TRANSPORT_FRONTIER",
+        "model_compute": false,
+        "AgentOps_qualified": false
+      },
+      "elf_sha256": "8e3b5cf464eab648775dcb2846080fca4575e906e07ecea332995e3aa8684f0e",
+      "probe_source_sha256": "deb1f3d7ee96eabe2332caa0dd38243c78e0fe9a63501e0e1165f4f88a6c6546"
+    },
+    {
+      "artifact": "transport-2048-c16-r1.jsonl",
+      "sha256": "9a6274ed79c40badeed6593412c591dd048a41f9c31024d7f728176e1d160801",
+      "identity": {
+        "kind": "identity",
+        "phases": 80,
+        "row_width": 2048,
+        "chunks": 16,
+        "threads": 256,
+        "all4_barrier": true,
+        "qsa_mask6_phases": 10,
+        "two_slots": true,
+        "separate_kernel_each_phase": true,
+        "full_model_claim": false,
+        "production_dispatch_changed": false
+      },
+      "costs": [
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3113.437891,
+          "body_p95_us": 3388.797998,
+          "host_p50_us": 3233.962,
+          "host_p95_us": 3494.134
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3339.998007,
+          "body_p95_us": 3398.237944,
+          "host_p50_us": 3447.375,
+          "host_p95_us": 3526.582
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 4508.316994,
+          "body_p95_us": 4565.278053,
+          "host_p50_us": 4618.283,
+          "host_p95_us": 4673.177
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4295.09306,
+          "body_p95_us": 4379.518032,
+          "host_p50_us": 4415.826,
+          "host_p95_us": 4491.626
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4070.077896,
+          "body_p95_us": 4114.55822,
+          "host_p50_us": 4179.387,
+          "host_p95_us": 4221.562
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 5702.557087,
+          "body_p95_us": 5783.995152,
+          "host_p50_us": 5812.383,
+          "host_p95_us": 5895.408
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10789.75296,
+          "body_p95_us": 10920.473099,
+          "host_p50_us": 10913.795,
+          "host_p95_us": 11027.988
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7332.154751,
+          "body_p95_us": 7354.876041,
+          "host_p50_us": 7448.367,
+          "host_p95_us": 7471.124
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10838.393211,
+          "body_p95_us": 10941.112518,
+          "host_p50_us": 10943.357,
+          "host_p95_us": 11068.15
+        }
+      ],
+      "faults": [
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201503.477
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10737.937
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201872.821
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10689.726
+        }
+      ],
+      "closure": {
+        "kind": "closure",
+        "status": "PASS_TRANSPORT_FRONTIER",
+        "model_compute": false,
+        "AgentOps_qualified": false
+      },
+      "elf_sha256": "8e3b5cf464eab648775dcb2846080fca4575e906e07ecea332995e3aa8684f0e",
+      "probe_source_sha256": "deb1f3d7ee96eabe2332caa0dd38243c78e0fe9a63501e0e1165f4f88a6c6546"
+    },
+    {
+      "artifact": "transport-2048-c8-r2.jsonl",
+      "sha256": "1a15d27c6b9992c2aeead26c96d95543b236363f8dfacdc318bc640508d34be8",
+      "identity": {
+        "kind": "identity",
+        "phases": 80,
+        "row_width": 2048,
+        "chunks": 8,
+        "threads": 256,
+        "all4_barrier": true,
+        "qsa_mask6_phases": 10,
+        "two_slots": true,
+        "separate_kernel_each_phase": true,
+        "full_model_claim": false,
+        "production_dispatch_changed": false
+      },
+      "costs": [
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3439.198017,
+          "body_p95_us": 3616.157055,
+          "host_p50_us": 3534.871,
+          "host_p95_us": 3718.407
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 2829.917908,
+          "body_p95_us": 2858.55794,
+          "host_p50_us": 2935.585,
+          "host_p95_us": 2972.395
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3606.077909,
+          "body_p95_us": 3660.157919,
+          "host_p50_us": 3701.939,
+          "host_p95_us": 3769.965
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 2,
+          "samples": 16,
+          "body_p50_us": 3119.517088,
+          "body_p95_us": 3266.876936,
+          "host_p50_us": 3231.574,
+          "host_p95_us": 3371.785
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 5087.99696,
+          "body_p95_us": 5156.157017,
+          "host_p50_us": 5198.981,
+          "host_p95_us": 5273.918
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3635.837078,
+          "body_p95_us": 3658.556938,
+          "host_p50_us": 3744.018,
+          "host_p95_us": 3774.695
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 4747.837067,
+          "body_p95_us": 4800.476074,
+          "host_p50_us": 4865.024,
+          "host_p95_us": 4917.681
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 3,
+          "samples": 16,
+          "body_p50_us": 3789.757967,
+          "body_p95_us": 3876.317024,
+          "host_p50_us": 3907.625,
+          "host_p95_us": 3992.114
+        },
+        {
+          "kind": "cost",
+          "mode": "current-four-node",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 11439.671516,
+          "body_p95_us": 12997.26963,
+          "host_p50_us": 11558.831,
+          "host_p95_us": 13116.394
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-push",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 7467.834949,
+          "body_p95_us": 7481.434822,
+          "host_p50_us": 7580.247,
+          "host_p95_us": 7601.617
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-pull",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 10160.952568,
+          "body_p95_us": 10282.072067,
+          "host_p50_us": 10282.159,
+          "host_p95_us": 10389.721
+        },
+        {
+          "kind": "cost",
+          "mode": "chunk-reduce-scatter",
+          "T": 8,
+          "samples": 16,
+          "body_p50_us": 6294.075966,
+          "body_p95_us": 6355.995178,
+          "host_p50_us": 6410.905,
+          "host_p95_us": 6472.162
+        }
+      ],
+      "faults": [
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201432.731
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-push",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10662.329
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201610.285
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-pull",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10617.468
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": false,
+          "common_drain_before_free": true,
+          "complete_host_us": 201383.511
+        },
+        {
+          "kind": "fault_gate",
+          "mode": "chunk-reduce-scatter",
+          "rank": 3,
+          "phase": 20,
+          "cancel": true,
+          "common_drain_before_free": true,
+          "complete_host_us": 10574.71
+        }
+      ],
+      "closure": {
+        "kind": "closure",
+        "status": "PASS_TRANSPORT_FRONTIER",
+        "model_compute": false,
+        "AgentOps_qualified": false
+      },
+      "elf_sha256": "fc8bf39eb4a902f34db1eab9a2aa9ffe03bf0cbddc0e2d0748f46bbc7a4abb00",
+      "probe_source_sha256": "7e4bcf1e2ea8dd061639ada765225d1ac7a66b0003b5870f810b02ab026c585d"
+    }
+  ],
+  "neuron_r1": {
+    "source_commit": "4664bf04f72c37e290f5b2828945b080cabc8318",
+    "elf_sha256": "a98ad59ed57ababbffa40c995a4741fee34389ad7b719d33c8fa8f742629f85a",
+    "raw_sha256": "8badc8785577ca5afa6105620c154612f8d3bd0303708e3797ff1a1e56a310b8",
+    "timings": [
+      {
+        "T": 2,
+        "pair": "original_owner",
+        "scope": "full_one_output_reduce",
+        "arm": "original_owner",
+        "n": 16,
+        "gpu_p50_us": 167.7595,
+        "host_p50_us": 178.941,
+        "ranks_p50_us": [
+          167.7595,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "T": 2,
+        "pair": "original_owner",
+        "scope": "full_one_output_reduce",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 150.1595,
+        "host_p50_us": 241.644,
+        "ranks_p50_us": [
+          150.1595,
+          143.2,
+          136.56,
+          132.56
+        ]
+      },
+      {
+        "T": 2,
+        "pair": "modulo_ep4",
+        "scope": "full_one_output_reduce",
+        "arm": "modulo_ep4",
+        "n": 16,
+        "gpu_p50_us": 142.8,
+        "host_p50_us": 226.14999999999998,
+        "ranks_p50_us": [
+          142.8,
+          139.36,
+          128.07999999999998,
+          124.0
+        ]
+      },
+      {
+        "T": 2,
+        "pair": "modulo_ep4",
+        "scope": "full_one_output_reduce",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 145.12,
+        "host_p50_us": 226.031,
+        "ranks_p50_us": [
+          145.12,
+          140.07999999999998,
+          135.12,
+          133.04000000000002
+        ]
+      },
+      {
+        "T": 2,
+        "pair": "original_owner",
+        "scope": "local_compute",
+        "arm": "original_owner",
+        "n": 16,
+        "gpu_p50_us": 168.0,
+        "host_p50_us": 179.00549999999998,
+        "ranks_p50_us": [
+          168.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "T": 2,
+        "pair": "original_owner",
+        "scope": "local_compute",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 97.68,
+        "host_p50_us": 132.148,
+        "ranks_p50_us": [
+          97.5995,
+          97.03999999999999,
+          96.48,
+          96.72
+        ]
+      },
+      {
+        "T": 2,
+        "pair": "modulo_ep4",
+        "scope": "local_compute",
+        "arm": "modulo_ep4",
+        "n": 16,
+        "gpu_p50_us": 101.6,
+        "host_p50_us": 121.274,
+        "ranks_p50_us": [
+          81.28,
+          101.6,
+          80.08,
+          58.16
+        ]
+      },
+      {
+        "T": 2,
+        "pair": "modulo_ep4",
+        "scope": "local_compute",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 97.36,
+        "host_p50_us": 124.663,
+        "ranks_p50_us": [
+          97.0395,
+          97.03999999999999,
+          96.6395,
+          96.64
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "original_owner",
+        "scope": "full_one_output_reduce",
+        "arm": "original_owner",
+        "n": 16,
+        "gpu_p50_us": 254.4,
+        "host_p50_us": 269.87699999999995,
+        "ranks_p50_us": [
+          254.4,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "original_owner",
+        "scope": "full_one_output_reduce",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 216.64,
+        "host_p50_us": 326.6095,
+        "ranks_p50_us": [
+          216.15949999999998,
+          211.36,
+          206.96,
+          202.72
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "modulo_ep4",
+        "scope": "full_one_output_reduce",
+        "arm": "modulo_ep4",
+        "n": 16,
+        "gpu_p50_us": 184.16,
+        "host_p50_us": 274.79499999999996,
+        "ranks_p50_us": [
+          184.16,
+          176.72,
+          173.28,
+          165.28
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "modulo_ep4",
+        "scope": "full_one_output_reduce",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 223.11950000000002,
+        "host_p50_us": 325.882,
+        "ranks_p50_us": [
+          216.24,
+          219.44,
+          211.84,
+          207.68
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "original_owner",
+        "scope": "local_compute",
+        "arm": "original_owner",
+        "n": 16,
+        "gpu_p50_us": 254.8795,
+        "host_p50_us": 270.92499999999995,
+        "ranks_p50_us": [
+          254.8795,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "original_owner",
+        "scope": "local_compute",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 153.27949999999998,
+        "host_p50_us": 181.7395,
+        "ranks_p50_us": [
+          148.88,
+          148.88,
+          148.96,
+          149.76
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "modulo_ep4",
+        "scope": "local_compute",
+        "arm": "modulo_ep4",
+        "n": 16,
+        "gpu_p50_us": 126.48,
+        "host_p50_us": 147.71800000000002,
+        "ranks_p50_us": [
+          120.88,
+          126.48,
+          122.24,
+          83.2
+        ]
+      },
+      {
+        "T": 3,
+        "pair": "modulo_ep4",
+        "scope": "local_compute",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 149.51999999999998,
+        "host_p50_us": 177.597,
+        "ranks_p50_us": [
+          148.24,
+          148.72,
+          149.36,
+          149.2
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "original_owner",
+        "scope": "full_one_output_reduce",
+        "arm": "original_owner",
+        "n": 16,
+        "gpu_p50_us": 902.0795,
+        "host_p50_us": 916.7705000000001,
+        "ranks_p50_us": [
+          902.0795,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "original_owner",
+        "scope": "full_one_output_reduce",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 779.76,
+        "host_p50_us": 886.3685,
+        "ranks_p50_us": [
+          779.76,
+          764.56,
+          758.24,
+          747.44
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "modulo_ep4",
+        "scope": "full_one_output_reduce",
+        "arm": "modulo_ep4",
+        "n": 16,
+        "gpu_p50_us": 525.1990000000001,
+        "host_p50_us": 632.3865000000001,
+        "ranks_p50_us": [
+          525.1990000000001,
+          524.1600000000001,
+          513.8399999999999,
+          509.36
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "modulo_ep4",
+        "scope": "full_one_output_reduce",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 763.7595,
+        "host_p50_us": 867.7665,
+        "ranks_p50_us": [
+          762.9590000000001,
+          762.64,
+          760.72,
+          755.0395
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "original_owner",
+        "scope": "local_compute",
+        "arm": "original_owner",
+        "n": 16,
+        "gpu_p50_us": 901.9995,
+        "host_p50_us": 922.8085,
+        "ranks_p50_us": [
+          901.9995,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "original_owner",
+        "scope": "local_compute",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 625.28,
+        "host_p50_us": 675.86,
+        "ranks_p50_us": [
+          622.239,
+          621.04,
+          621.9200000000001,
+          622.24
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "modulo_ep4",
+        "scope": "local_compute",
+        "arm": "modulo_ep4",
+        "n": 16,
+        "gpu_p50_us": 421.68,
+        "host_p50_us": 463.211,
+        "ranks_p50_us": [
+          336.5595,
+          421.68,
+          362.24,
+          187.68
+        ]
+      },
+      {
+        "T": 8,
+        "pair": "modulo_ep4",
+        "scope": "local_compute",
+        "arm": "neuron128_tp4",
+        "n": 16,
+        "gpu_p50_us": 626.7995,
+        "host_p50_us": 662.488,
+        "ranks_p50_us": [
+          621.919,
+          622.0,
+          623.6800000000001,
+          624.1600000000001
+        ]
+      }
+    ],
+    "fixtures": [
+      {
+        "actual_tokens": 2,
+        "x_hash": "3bd71cad70543942",
+        "route_hash": "b91458a32703b64d",
+        "original_gu_row_bytes": 1152,
+        "original_down_row_bytes": 352,
+        "input_placement": "already_replicated",
+        "timed": "quantize_plan_gu_silu_q8_down_weighted_ranktree_shared",
+        "not_included": "upstream_input_replication_shared_expert_matmul",
+        "capture_sha256": "5886dbb60fbef67863f64729768c116d01428a245a4a14e02b6ae85f5975d5cf"
+      },
+      {
+        "actual_tokens": 3,
+        "x_hash": "d35575709c7b737e",
+        "route_hash": "22fbfdb5339a8679",
+        "original_gu_row_bytes": 1152,
+        "original_down_row_bytes": 352,
+        "input_placement": "already_replicated",
+        "timed": "quantize_plan_gu_silu_q8_down_weighted_ranktree_shared",
+        "not_included": "upstream_input_replication_shared_expert_matmul",
+        "capture_sha256": "76a2a3c1d2e9b03234c133ca1f501ba44552ec5998ef161713673b3a0571c552"
+      },
+      {
+        "actual_tokens": 8,
+        "x_hash": "802f38e07e531942",
+        "route_hash": "dddee81d5a0e69f0",
+        "original_gu_row_bytes": 1152,
+        "original_down_row_bytes": 352,
+        "input_placement": "already_replicated",
+        "timed": "quantize_plan_gu_silu_q8_down_weighted_ranktree_shared",
+        "not_included": "upstream_input_replication_shared_expert_matmul",
+        "capture_sha256": "14f93531b4d4ec448003644977a9e66f895967c55f4f7a61f0bf911b133ed966"
+      }
+    ],
+    "closure": {
+      "kind": "pass",
+      "scope": "actual_weight_component_only"
+    },
+    "limitations": [
+      "Actual layer10 Q4_K GU and Q5_K down only",
+      "New deterministic FP32 down/rank reduction; not full-model quality",
+      "Serial O(entries squared) prototype planner included; r2 isolates this bias",
+      "Per-layer host graph/witness/drain cost must not be multiplied by forty"
+    ]
+  },
+  "rocprof": {
+    "attempts": [
+      {
+        "mode": "runtime-trace",
+        "result": "handoff timeout at 30 seconds; incomplete"
+      },
+      {
+        "mode": "kernel-trace plus memory-copy-trace",
+        "result": "handoff timeout at 30 seconds; incomplete"
+      }
+    ],
+    "decision": "closed for this coupled PP4 graph; isolated components remain testable",
+    "complete_decode_timeline": false
+  },
+  "neuron_r2": {
+    "source_commit": "d7b44b14fde3f6728b8678c6bd04dc9c81a4ddb8",
+    "elf_sha256": "0ce0692722b2e44d24671e8ba10c68cc37b28c99df2d99637d59e0c0507c53d6",
+    "clean": [
+      {
+        "artifact": "p1-neuron-r2-base-clean.jsonl",
+        "sha256": "29ae1ad9a9f6f8fb8423ebced9cb5aacb8a2e6892215885c4fd22097b2e2626d",
+        "configuration": {
+          "kind": "configuration",
+          "variant": "base",
+          "timing_mode": "clean",
+          "phase_graph_instrumented": false
+        },
+        "costs": [
+          {
+            "T": 2,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 146.56,
+            "host_p50_us": 231.753,
+            "rank_gpu_p50_us": [
+              146.56,
+              143.84,
+              133.36,
+              126.72
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 145.76,
+            "host_p50_us": 227.4135,
+            "rank_gpu_p50_us": [
+              145.76,
+              139.36,
+              135.60000000000002,
+              132.16
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 101.28,
+            "host_p50_us": 122.257,
+            "rank_gpu_p50_us": [
+              81.12,
+              101.28,
+              80.48,
+              58.32
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 97.2,
+            "host_p50_us": 126.405,
+            "rank_gpu_p50_us": [
+              96.8,
+              96.8,
+              96.72,
+              96.56
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 187.92000000000002,
+            "host_p50_us": 281.63250000000005,
+            "rank_gpu_p50_us": [
+              187.44,
+              180.96,
+              178.24,
+              168.95999999999998
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 226.0795,
+            "host_p50_us": 326.724,
+            "rank_gpu_p50_us": [
+              224.2395,
+              220.0,
+              215.51999999999998,
+              211.12
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 126.08,
+            "host_p50_us": 146.98149999999998,
+            "rank_gpu_p50_us": [
+              120.64,
+              126.08,
+              122.24,
+              83.36
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 148.96,
+            "host_p50_us": 175.9545,
+            "rank_gpu_p50_us": [
+              148.8,
+              148.56,
+              148.32,
+              148.56
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 515.7595,
+            "host_p50_us": 613.716,
+            "rank_gpu_p50_us": [
+              515.7595,
+              512.96,
+              505.68,
+              499.36
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 770.6395,
+            "host_p50_us": 868.4235,
+            "rank_gpu_p50_us": [
+              770.6395,
+              765.2,
+              761.6,
+              757.44
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 421.28,
+            "host_p50_us": 456.88300000000004,
+            "rank_gpu_p50_us": [
+              336.5595,
+              421.28,
+              362.8,
+              188.0
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 627.52,
+            "host_p50_us": 661.5930000000001,
+            "rank_gpu_p50_us": [
+              622.6395,
+              624.8,
+              623.8399999999999,
+              621.8399999999999
+            ]
+          }
+        ],
+        "closure": {
+          "kind": "pass",
+          "scope": "actual_weight_component_only"
+        }
+      },
+      {
+        "artifact": "p1-neuron-r2-plan64-clean.jsonl",
+        "sha256": "ad0edc5ddb61353f7d414defc09c0b48e8b71d90bff0d1311a67334883c5aaea",
+        "configuration": {
+          "kind": "configuration",
+          "variant": "plan64",
+          "timing_mode": "clean",
+          "phase_graph_instrumented": false
+        },
+        "costs": [
+          {
+            "T": 2,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 124.56,
+            "host_p50_us": 207.6845,
+            "rank_gpu_p50_us": [
+              124.4,
+              121.52,
+              111.68,
+              106.24
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 106.72,
+            "host_p50_us": 187.80849999999998,
+            "rank_gpu_p50_us": [
+              106.72,
+              104.4,
+              97.92,
+              96.96000000000001
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 85.6,
+            "host_p50_us": 104.816,
+            "rank_gpu_p50_us": [
+              71.2,
+              85.6,
+              70.8,
+              54.72
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 57.44,
+            "host_p50_us": 85.53,
+            "rank_gpu_p50_us": [
+              57.12,
+              57.12,
+              57.28,
+              56.96
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 160.15949999999998,
+            "host_p50_us": 243.555,
+            "rank_gpu_p50_us": [
+              160.0,
+              158.72,
+              152.96050000000002,
+              143.68
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 132.64,
+            "host_p50_us": 209.637,
+            "rank_gpu_p50_us": [
+              132.64,
+              128.07999999999998,
+              123.28,
+              120.32
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 101.44,
+            "host_p50_us": 120.924,
+            "rank_gpu_p50_us": [
+              97.44,
+              101.44,
+              97.2005,
+              75.52
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 67.76,
+            "host_p50_us": 93.81450000000001,
+            "rank_gpu_p50_us": [
+              67.2,
+              67.5995,
+              67.5205,
+              67.52
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 348.6395,
+            "host_p50_us": 452.90049999999997,
+            "rank_gpu_p50_us": [
+              348.6395,
+              343.3605,
+              332.55999999999995,
+              326.4
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 300.24,
+            "host_p50_us": 406.4705,
+            "rank_gpu_p50_us": [
+              296.24,
+              297.6,
+              291.68,
+              289.2
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 239.68,
+            "host_p50_us": 272.17949999999996,
+            "rank_gpu_p50_us": [
+              199.12,
+              239.68,
+              214.08,
+              145.92
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 122.4,
+            "host_p50_us": 152.1515,
+            "rank_gpu_p50_us": [
+              121.7595,
+              121.9205,
+              121.6,
+              121.68
+            ]
+          }
+        ],
+        "closure": {
+          "kind": "pass",
+          "scope": "actual_weight_component_only"
+        }
+      },
+      {
+        "artifact": "p1-neuron-r2-plan64_grid8-clean.jsonl",
+        "sha256": "d3ba75747e36bf59f18325e6db9e0d610dc89e3ed9d98ecbd3b059b4f3d42d0c",
+        "configuration": {
+          "kind": "configuration",
+          "variant": "plan64_grid8",
+          "timing_mode": "clean",
+          "phase_graph_instrumented": false
+        },
+        "costs": [
+          {
+            "T": 2,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 117.2,
+            "host_p50_us": 201.7985,
+            "rank_gpu_p50_us": [
+              116.56,
+              113.84,
+              103.43950000000001,
+              96.96000000000001
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 106.56,
+            "host_p50_us": 186.55450000000002,
+            "rank_gpu_p50_us": [
+              106.56,
+              102.7995,
+              97.6,
+              95.44
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 76.96,
+            "host_p50_us": 96.17949999999999,
+            "rank_gpu_p50_us": [
+              61.44,
+              76.96,
+              61.76,
+              45.76
+            ]
+          },
+          {
+            "T": 2,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 59.68,
+            "host_p50_us": 87.85249999999999,
+            "rank_gpu_p50_us": [
+              58.88,
+              59.28,
+              59.44,
+              59.36
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 140.24,
+            "host_p50_us": 221.34699999999998,
+            "rank_gpu_p50_us": [
+              139.0395,
+              135.28,
+              130.16000000000003,
+              122.24000000000001
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 134.24,
+            "host_p50_us": 213.9325,
+            "rank_gpu_p50_us": [
+              133.76,
+              130.32,
+              123.76,
+              122.08000000000001
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 80.4,
+            "host_p50_us": 100.274,
+            "rank_gpu_p50_us": [
+              77.44,
+              80.32,
+              77.28,
+              53.6
+            ]
+          },
+          {
+            "T": 3,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 72.72,
+            "host_p50_us": 99.05099999999999,
+            "rank_gpu_p50_us": [
+              72.0,
+              71.92,
+              72.0,
+              72.48
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "full_one_output_reduce",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 270.8,
+            "host_p50_us": 373.204,
+            "rank_gpu_p50_us": [
+              269.20000000000005,
+              264.79999999999995,
+              256.4,
+              250.88
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "full_one_output_reduce",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 314.64,
+            "host_p50_us": 411.7655,
+            "rank_gpu_p50_us": [
+              309.44,
+              312.56,
+              306.0,
+              302.0
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "local_compute",
+            "arm": "modulo_ep4",
+            "n": 16,
+            "gpu_p50_us": 164.96,
+            "host_p50_us": 183.99200000000002,
+            "rank_gpu_p50_us": [
+              126.4,
+              164.96,
+              139.76,
+              71.36
+            ]
+          },
+          {
+            "T": 8,
+            "scope": "local_compute",
+            "arm": "neuron128_tp4",
+            "n": 16,
+            "gpu_p50_us": 136.96,
+            "host_p50_us": 164.503,
+            "rank_gpu_p50_us": [
+              136.64,
+              136.0,
+              136.0,
+              135.92000000000002
+            ]
+          }
+        ],
+        "closure": {
+          "kind": "pass",
+          "scope": "actual_weight_component_only"
+        }
+      }
+    ],
+    "phases": [
+      {
+        "artifact": "p1-neuron-r2-base-phases.jsonl",
+        "sha256": "9546059ae4c14fbfecb0e0c99a2d6c80d38e65817fdd6d49ec9ef766b9bd1fb6",
+        "scope": "instrumented phase graph; event overhead included",
+        "medians": [
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 0,
+            "gpu_p50_us": 54.08
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 0,
+            "gpu_p50_us": 19.04
+          },
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 1,
+            "gpu_p50_us": 54.399
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 1,
+            "gpu_p50_us": 19.2
+          },
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 2,
+            "gpu_p50_us": 53.44
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 2,
+            "gpu_p50_us": 19.04
+          },
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 3,
+            "gpu_p50_us": 54.08
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 3,
+            "gpu_p50_us": 18.88
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 0,
+            "gpu_p50_us": 96.639
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 0,
+            "gpu_p50_us": 22.4
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 1,
+            "gpu_p50_us": 97.12
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 1,
+            "gpu_p50_us": 22.24
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 2,
+            "gpu_p50_us": 96.96
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 2,
+            "gpu_p50_us": 22.24
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 3,
+            "gpu_p50_us": 96.8
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 3,
+            "gpu_p50_us": 22.24
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 0,
+            "gpu_p50_us": 523.359
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 0,
+            "gpu_p50_us": 39.84
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 1,
+            "gpu_p50_us": 523.52
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 1,
+            "gpu_p50_us": 39.84
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 2,
+            "gpu_p50_us": 523.04
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 2,
+            "gpu_p50_us": 39.68
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 3,
+            "gpu_p50_us": 523.36
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 3,
+            "gpu_p50_us": 39.68
+          }
+        ],
+        "closure": {
+          "kind": "pass",
+          "scope": "actual_weight_component_only"
+        }
+      },
+      {
+        "artifact": "p1-neuron-r2-plan64-phases.jsonl",
+        "sha256": "2444d6a1fb399ca2a10c9b93a7e33e7d8e38c51c8a1ec9477f78d9a2ebcd5efb",
+        "scope": "instrumented phase graph; event overhead included",
+        "medians": [
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 0,
+            "gpu_p50_us": 14.08
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 0,
+            "gpu_p50_us": 19.04
+          },
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 1,
+            "gpu_p50_us": 14.08
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 1,
+            "gpu_p50_us": 19.04
+          },
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 2,
+            "gpu_p50_us": 14.08
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 2,
+            "gpu_p50_us": 18.88
+          },
+          {
+            "T": 2,
+            "phase": "route_plan",
+            "rank": 3,
+            "gpu_p50_us": 14.24
+          },
+          {
+            "T": 2,
+            "phase": "down",
+            "rank": 3,
+            "gpu_p50_us": 18.88
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 0,
+            "gpu_p50_us": 18.88
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 0,
+            "gpu_p50_us": 22.24
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 1,
+            "gpu_p50_us": 18.88
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 1,
+            "gpu_p50_us": 22.24
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 2,
+            "gpu_p50_us": 15.52
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 2,
+            "gpu_p50_us": 22.08
+          },
+          {
+            "T": 3,
+            "phase": "route_plan",
+            "rank": 3,
+            "gpu_p50_us": 15.68
+          },
+          {
+            "T": 3,
+            "phase": "down",
+            "rank": 3,
+            "gpu_p50_us": 22.08
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 0,
+            "gpu_p50_us": 24.0
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 0,
+            "gpu_p50_us": 39.68
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 1,
+            "gpu_p50_us": 24.0
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 1,
+            "gpu_p50_us": 39.84
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 2,
+            "gpu_p50_us": 23.84
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 2,
+            "gpu_p50_us": 39.68
+          },
+          {
+            "T": 8,
+            "phase": "route_plan",
+            "rank": 3,
+            "gpu_p50_us": 23.84
+          },
+          {
+            "T": 8,
+            "phase": "down",
+            "rank": 3,
+            "gpu_p50_us": 39.68
+          }
+        ],
+        "closure": {
+          "kind": "pass",
+          "scope": "actual_weight_component_only"
+        }
+      }
+    ],
+    "decision": "plan64 corrects a prototype bias; best modulo grid8 narrows T3 benefit and wins full T8, while neuron local compute wins. Whole-graph composition/arrival effects unresolved."
+  },
+  "hc_v2": {
+    "source_commit": "2b91fe46865e0ef99892756c1a74ccc0a09a6955",
+    "elf_sha256": "fc686992cb1433b7c76189dbfc88cc6ebb1d791331919cf30ba1abeadb3317ba",
+    "probe_source_sha256": "14ee9489b9a011ad821cece3d81fac41f3c4206529d0efc5deb97cf17c700064",
+    "runs": [
+      {
+        "artifact": "hc-w64-v2-t2.jsonl",
+        "sha256": "32912e5afacf9a59d0b249c492df62bc8d2b37820684f4e2c890e504d892c016",
+        "costs": [
+          {
+            "kind": "cost",
+            "T": 2,
+            "samples_per_arm": 16,
+            "selected_p50_us": 38.279969,
+            "native_p50_us": 66.004969,
+            "selected_p95_us": 38.484968,
+            "native_p95_us": 66.229969,
+            "ratio": 1.724269128,
+            "own_ABA_eager_graph": true,
+            "actual_width": true
+          }
+        ],
+        "closure": {
+          "kind": "closure",
+          "status": "PASS_REAL_HC_WAVE64_SCREEN",
+          "runtime_dispatch_changed": false,
+          "AgentOps_qualified": false
+        }
+      },
+      {
+        "artifact": "hc-w64-v2-t3.jsonl",
+        "sha256": "44b1c632e540c49c1a4daf87e3c351f21f909fbc9417d537b1fa534b9e0d12a2",
+        "costs": [
+          {
+            "kind": "cost",
+            "T": 3,
+            "samples_per_arm": 16,
+            "selected_p50_us": 44.64997,
+            "native_p50_us": 95.224969,
+            "selected_p95_us": 44.864967,
+            "native_p95_us": 95.449939,
+            "ratio": 2.132699519,
+            "own_ABA_eager_graph": true,
+            "actual_width": true
+          }
+        ],
+        "closure": {
+          "kind": "closure",
+          "status": "PASS_REAL_HC_WAVE64_SCREEN",
+          "runtime_dispatch_changed": false,
+          "AgentOps_qualified": false
+        }
+      },
+      {
+        "artifact": "hc-w64-v2-t8.jsonl",
+        "sha256": "40cc530ae73b7fd658b2f3e29bf200b982a272633778568a662ad2717dbb89c3",
+        "costs": [
+          {
+            "kind": "cost",
+            "T": 2,
+            "samples_per_arm": 16,
+            "selected_p50_us": 38.269967,
+            "native_p50_us": 65.859966,
+            "selected_p95_us": 38.374968,
+            "native_p95_us": 66.39497,
+            "ratio": 1.720930835,
+            "own_ABA_eager_graph": true,
+            "actual_width": false
+          },
+          {
+            "kind": "cost",
+            "T": 3,
+            "samples_per_arm": 16,
+            "selected_p50_us": 44.764969,
+            "native_p50_us": 95.324941,
+            "selected_p95_us": 45.059968,
+            "native_p95_us": 95.589936,
+            "ratio": 2.129453947,
+            "own_ABA_eager_graph": true,
+            "actual_width": false
+          },
+          {
+            "kind": "cost",
+            "T": 8,
+            "samples_per_arm": 16,
+            "selected_p50_us": 108.839907,
+            "native_p50_us": 350.81479,
+            "selected_p95_us": 109.154902,
+            "native_p95_us": 352.149725,
+            "ratio": 3.223218395,
+            "own_ABA_eager_graph": true,
+            "actual_width": true
+          }
+        ],
+        "closure": {
+          "kind": "closure",
+          "status": "PASS_REAL_HC_WAVE64_SCREEN",
+          "runtime_dispatch_changed": false,
+          "AgentOps_qualified": false
+        }
+      }
+    ],
+    "scope": "selected full closed HC versus separate-buffer BF16/F32 fused candidate; actual T2/T3/T8 plus explicitly labelled prefix diagnostics",
+    "decision": "correct component but slower; do not integrate. Runtime residual alias requires independent gate/fix; counters guide redesign.",
+    "pmc_artifacts": [
+      {
+        "artifact": "hc-w64-v2-t3-pmc0/amude/4034242_counter_collection.csv",
+        "sha256": "a8675c6f9f6ec351797fa25983568ebdb49045a8c0a075201df7684f39409bc1"
+      },
+      {
+        "artifact": "hc-w64-v2-t3-pmc1/amude/4034256_counter_collection.csv",
+        "sha256": "ce4759819f2ed45c66f3bcdf2bea4a3104674182f4a42c6a20133e14be14b40e"
+      },
+      {
+        "artifact": "hc-w64-v2-t3-pmc2/amude/4034265_counter_collection.csv",
+        "sha256": "2bf8bc5c5abd197caa055c889b7c46ba195f072c9c49fab0eecdc0c202dcd625"
+      }
+    ]
+  },
+  "hc_captures": [
+    {
+      "T": 2,
+      "status": "PASS_NATIVE_DIAGNOSTIC",
+      "summary_sha256": "38d3d2743268e7abe5d6de5958fcf09886f3c8663525f12688b3d08509fbfae2",
+      "frames": 16,
+      "coverage": "layers0/3/20/39, both halves, two windows each; full output and warm-prefix matched"
+    },
+    {
+      "T": 3,
+      "status": "PASS_NATIVE_DIAGNOSTIC",
+      "summary_sha256": "e0b8d37f6a088925674e4175eced979d95b150ccfc58c5cb4593915d3ae488d8",
+      "frames": 16,
+      "coverage": "layers0/3/20/39, both halves, two windows each; full output and warm-prefix matched"
+    }
+  ]
+}

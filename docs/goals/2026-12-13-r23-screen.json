@@ -1,0 +1,624 @@
+{
+  "scope": "amude R23 PP4, 4 MI50, Swift. Active 256-row batches ending at 65536/199936/348928 on all ten layers of one actual 349000 prefill, not independent prompts. Candidate enables screening only beyond 16385 active blocks. 64K component includes padded guard tests; full native stays stock.",
+  "revision": "b8ccbad9fa144fabe7e1d999ac098e06fe4d5862",
+  "elf": "242e69768d9a1bec2b0dbc888814ce7e102de8bdf83410e3ceb8eb06ca40e2dd",
+  "config": "75aa70c7ea79076ac743d54ce90f31cc5d01fcc6c2af148de623d0b1a7f7c978",
+  "baseline_config": "017a54cb1e1ab77f61b2300a32c28efa9784889c841c76783a88c134be2602b1",
+  "admission": "ad117bae4b8aa598e793c01c37cc08fa086ccd421d60207ec84a82e4262b91fb",
+  "gates": "da0070afed4257af87f98bf11598eacc75b9e2bdc562f405d0acabc5756f09f2",
+  "recovery": {
+    "full_cross_state": 2,
+    "rows": [
+      {
+        "finish": "cancel",
+        "generated": 0,
+        "read_n": 81920,
+        "reused": 0
+      },
+      {
+        "finish": "length",
+        "generated": 16,
+        "read_n": 118080,
+        "reused": 81920
+      },
+      {
+        "finish": "length",
+        "generated": 16,
+        "read_n": 1,
+        "reused": 200015
+      }
+    ],
+    "sha": "177e63fc9e802fe3e4fed6f82d651cde247c04b615429f7716858727a12a7137",
+    "status": "PASS"
+  },
+  "cross_state": {
+    "capacity-output/first": {
+      "exact_output_and_prefix": 2,
+      "cancel_common_prefix": 0,
+      "full_state": 0
+    },
+    "capacity-output/fresh-replay": {
+      "exact_output_and_prefix": 2,
+      "cancel_common_prefix": 0,
+      "full_state": 0
+    },
+    "state-output/dflash": {
+      "exact_output_and_prefix": 11,
+      "cancel_common_prefix": 2,
+      "full_state": 11
+    },
+    "state-output/forced-reject": {
+      "exact_output_and_prefix": 2,
+      "cancel_common_prefix": 0,
+      "full_state": 2
+    },
+    "state-output/fresh-replay": {
+      "exact_output_and_prefix": 11,
+      "cancel_common_prefix": 2,
+      "full_state": 11
+    },
+    "state-output/t1": {
+      "exact_output_and_prefix": 11,
+      "cancel_common_prefix": 2,
+      "full_state": 11
+    }
+  },
+  "component": {
+    "65280": {
+      "cpu": {
+        "fp16_keywise": {
+          "rate": 0.03370787912608742,
+          "worst": 0.03932618683,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1751.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "fp16_global": {
+          "rate": 0.034164347852676316,
+          "worst": 0.04134762634,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1751.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "int8_keywise": {
+          "rate": 0.16328326861039338,
+          "worst": 0.813392748138,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "int8_global": {
+          "rate": 0.28354521973947744,
+          "worst": 0.97137101697,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1.0,
+          "cover_gpu_exact": 2560.0
+        }
+      },
+      "dot2": {
+        "baseline_us": 1946.517,
+        "dot2_us": 1291.303,
+        "exact_tail_us": 1466.386,
+        "select_us": 496.678,
+        "pack_meta_us": 57.536,
+        "screen_us": 469.216,
+        "threshold_us": 82.163,
+        "refine_us": 217.824,
+        "tail_us": 10.467,
+        "final_select_us": 497.955,
+        "kept_fraction": 0.03932417879584754,
+        "max_error_ratio": 0.0794613,
+        "pairs": 41860480
+      },
+      "compact": {
+        "baseline_us": 1947.016,
+        "compact_us": 830.139,
+        "exact_tail_us": 1465.686,
+        "select_us": 496.806,
+        "pack_meta_us": 57.859,
+        "screen_us": 469.126,
+        "threshold_us": 82.301,
+        "refine_us": 149.28,
+        "tail_us": 10.573,
+        "masks_us": 41.475,
+        "prefix_us": 30.365,
+        "compact_select_us": 43.654,
+        "fallback_us": 10.454,
+        "kept_fraction": 0.03932417879584754,
+        "max_error_ratio": 0.0794613,
+        "pairs": 41860480,
+        "max_survivors": 944,
+        "fallback_rows": 0,
+        "scratch_bytes": 7090192
+      },
+      "dot4_floor_us": {
+        "key_full": 23.282,
+        "query": 6.194,
+        "thread": 1505.398,
+        "dot4": 308.084,
+        "oracle_refine": 113.286
+      }
+    },
+    "199680": {
+      "cpu": {
+        "fp16_keywise": {
+          "rate": 0.011088997757836313,
+          "worst": 0.0125796242138,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1800.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "fp16_global": {
+          "rate": 0.011258184460504387,
+          "worst": 0.01279996795,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1800.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "int8_keywise": {
+          "rate": 0.06930126634702488,
+          "worst": 0.469350961538,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 0.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "int8_global": {
+          "rate": 0.13745876489562428,
+          "worst": 0.752584134615,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 0.0,
+          "cover_gpu_exact": 2560.0
+        }
+      },
+      "dot2": {
+        "baseline_us": 4811.079,
+        "dot2_us": 3381.258,
+        "exact_tail_us": 3398.561,
+        "select_us": 1427.737,
+        "pack_meta_us": 108.278,
+        "screen_us": 1335.858,
+        "threshold_us": 198.864,
+        "refine_us": 320.528,
+        "tail_us": 10.902,
+        "final_select_us": 1448.281,
+        "kept_fraction": 0.013150260313702724,
+        "max_error_ratio": 0.0890457,
+        "pairs": 127876480
+      },
+      "compact": {
+        "baseline_us": 4799.964,
+        "compact_us": 1928.252,
+        "exact_tail_us": 3394.983,
+        "select_us": 1427.602,
+        "pack_meta_us": 107.728,
+        "screen_us": 1334.229,
+        "threshold_us": 197.734,
+        "refine_us": 152.23,
+        "tail_us": 10.467,
+        "masks_us": 100.838,
+        "prefix_us": 34.16,
+        "compact_select_us": 43.782,
+        "fallback_us": 10.422,
+        "kept_fraction": 0.013150260313702724,
+        "max_error_ratio": 0.0890457,
+        "pairs": 127876480,
+        "max_survivors": 964,
+        "fallback_rows": 0,
+        "scratch_bytes": 16789520
+      },
+      "dot4_floor_us": {
+        "key_full": 59.32,
+        "query": 6.41,
+        "thread": 3405.016,
+        "dot4": 832.426,
+        "oracle_refine": 113.706
+      }
+    },
+    "348672": {
+      "cpu": {
+        "fp16_keywise": {
+          "rate": 0.006536568159599082,
+          "worst": 0.00800385285754,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1601.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "fp16_global": {
+          "rate": 0.006676270753356518,
+          "worst": 0.00865746261811,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 1601.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "int8_keywise": {
+          "rate": 0.07671331662361418,
+          "worst": 0.719025609854,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 0.0,
+          "cover_gpu_exact": 2560.0
+        },
+        "int8_global": {
+          "rate": 0.15892592779079068,
+          "worst": 0.955684515959,
+          "miss_fused": 0.0,
+          "miss_strict": 0.0,
+          "raw_gpu_exact": 0.0,
+          "cover_gpu_exact": 2560.0
+        }
+      },
+      "dot2": {
+        "baseline_us": 8162.04,
+        "dot2_us": 5688.189,
+        "exact_tail_us": 5814.733,
+        "select_us": 2361.829,
+        "pack_meta_us": 165.568,
+        "screen_us": 2304.677,
+        "threshold_us": 330.378,
+        "refine_us": 524.41,
+        "tail_us": 11.174,
+        "final_select_us": 2395.132,
+        "kept_fraction": 0.008166679627808565,
+        "max_error_ratio": 0.085376,
+        "pairs": 223231360
+      },
+      "compact": {
+        "baseline_us": 8103.681,
+        "compact_us": 3158.035,
+        "exact_tail_us": 5787.139,
+        "select_us": 2334.392,
+        "pack_meta_us": 164.797,
+        "screen_us": 2294.734,
+        "threshold_us": 324.803,
+        "refine_us": 164.304,
+        "tail_us": 10.566,
+        "masks_us": 177.926,
+        "prefix_us": 32.685,
+        "compact_select_us": 44.573,
+        "fallback_us": 10.384,
+        "kept_fraction": 0.008166679627808565,
+        "max_error_ratio": 0.085376,
+        "pairs": 223231360,
+        "max_survivors": 1262,
+        "fallback_rows": 0,
+        "scratch_bytes": 27537424
+      },
+      "dot4_floor_us": {
+        "key_full": 98.966,
+        "query": 6.432,
+        "thread": 5839.467,
+        "dot4": 1431.101,
+        "oracle_refine": 115.726
+      }
+    }
+  },
+  "native": {
+    "64": {
+      "long_64": {
+        "elf": "1e7bc8ce9bde788d7d107fcf1da9ea9f2855fdb06e585d7730f1ea7d0e8fd43f",
+        "ms": 24232.5,
+        "reuse": 65551,
+        "sha": "ea1f8e218167b2519b13aacbe747a853c70ccc631235e9529351a9f3fe797bba"
+      },
+      "dot01_64_1": {
+        "elf": "da83975e93f2f25e760a6961af9a84a863a09ba0d2f42915f2a105e8a85a2d80",
+        "ms": 24631.3,
+        "reuse": 65551,
+        "sha": "1ae7a489bbc8ebb71cb5a1236a5533b02ddc9d53fa17c90476e162564daddbf6"
+      },
+      "compact_64_1": {
+        "elf": "242e69768d9a1bec2b0dbc888814ce7e102de8bdf83410e3ceb8eb06ca40e2dd",
+        "ms": 24299.8,
+        "reuse": 65551,
+        "sha": "b27f93486a46c8af58ced418c6acf99d99c7a3c6a44dcd7ed2b1eb2576e6f87f"
+      }
+    },
+    "200": {
+      "long_200": {
+        "elf": "1e7bc8ce9bde788d7d107fcf1da9ea9f2855fdb06e585d7730f1ea7d0e8fd43f",
+        "ms": 76718.4,
+        "reuse": 200015,
+        "sha": "911a1502d88a236e492288fa73dcae8c0e9a4d78edcd8060a4dcafedd62cc5b4"
+      },
+      "dot01_200_1": {
+        "elf": "da83975e93f2f25e760a6961af9a84a863a09ba0d2f42915f2a105e8a85a2d80",
+        "ms": 74899.5,
+        "reuse": 200015,
+        "sha": "8a2853cedf747d08510fe3681a5e4e89856a0d6af56154147e650f6a2a833de9"
+      },
+      "compact_200_1": {
+        "elf": "242e69768d9a1bec2b0dbc888814ce7e102de8bdf83410e3ceb8eb06ca40e2dd",
+        "ms": 72927.6,
+        "reuse": 200015,
+        "sha": "1e5d25a809c56934c8a54410e6aa7f12f836be9f31e97b167816d3884041ece1"
+      },
+      "compact_200_0": {
+        "elf": "242e69768d9a1bec2b0dbc888814ce7e102de8bdf83410e3ceb8eb06ca40e2dd",
+        "ms": 78645.2,
+        "reuse": 200015,
+        "sha": "12e9a20e0bf33c59667f375807817511e4979cafaaa9fc7c68bc094e45ea0e44"
+      },
+      "dot01_200_0": {
+        "elf": "da83975e93f2f25e760a6961af9a84a863a09ba0d2f42915f2a105e8a85a2d80",
+        "ms": 76638.5,
+        "reuse": 200015,
+        "sha": "d2e38dcb60c2b5a407cd6672c13b38e9d31c51d3b4fe5dea15fbf1aae1cf46b7"
+      }
+    },
+    "long_349000": [
+      [
+        {
+          "generated": 16,
+          "pp_ms": 138328.3,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 455.9
+        },
+        {
+          "generated": 16,
+          "pp_ms": 1.8,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 254.2
+        }
+      ],
+      [
+        {
+          "generated": 16,
+          "pp_ms": 138260.1,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 444.4
+        },
+        {
+          "generated": 16,
+          "pp_ms": 1.6,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 255.3
+        }
+      ]
+    ],
+    "compact_349000": [
+      [
+        {
+          "generated": 16,
+          "pp_ms": 130026.8,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 439.2
+        },
+        {
+          "generated": 16,
+          "pp_ms": 2.0,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 256.6
+        }
+      ],
+      [
+        {
+          "generated": 16,
+          "pp_ms": 126408.2,
+          "prompt": 349000,
+          "read_n": 349000,
+          "reused": 0,
+          "tg_ms": 438.3
+        },
+        {
+          "generated": 16,
+          "pp_ms": 2.1,
+          "prompt": 349016,
+          "read_n": 1,
+          "reused": 349015,
+          "tg_ms": 255.6
+        }
+      ]
+    ]
+  },
+  "pins": {
+    "qsa23-compact/compact": "4812a966d98868d6faa2c4148c7aa77b6af5f0d8ac7bd2869f1706254c3f018d",
+    "qsa23-dot2/dot2": "73d795dae16d8d8e4a4f24a7b5974d55c631d50a19ed1ed34fe3d27fe9ab9dcd",
+    "qsa23-dot4/dot4": "aa1d8a7344bd635664973e7156d2510d749f7e23cc63744212e6fc71c0e71891",
+    "qsa23-cpu/actual-screen/full.vIIswSkw/results/summary.csv": "a5b795de6355cf7f95a9be3d12a546eb96684af28f2bac988ce86916cf9c9761",
+    "qsa23-capture/capture/matched.json": "bf8de38204b6c8ff6ea7440cdb5545d71481992542ee4a31220fc8e129dc75fa",
+    "qsa23-r1/build/strata-poly": "199ac311c0fcbecbc9b2717b88f7422dc195e83ac72b24e352f224e93a5484b1",
+    "qsa23-r1/build/CMakeFiles/strata_kernels.dir/src/kernels/cuda/qsa_select.cu.o": "6b38ddd098cf0eae6a433dee0aa0d9fa6549830e27dc3de5d6448fbd65e9592c",
+    "qsa23-r1-check/check": "ac47827fada3b5035a36d7d591363eb8438894531b9f0494a32c15c52fb7c0dd",
+    "qsa23-r1-check/gpu0.log": "c16bbe713a4c1703f767ce070d227ad54f09528b0cfca9672e850d960cabfe72",
+    "qsa23-r1-check/gpu1.log": "baee6da7a6d01be6bec108a1854b9a2608e46ec9d5897581aaca07c875469b74",
+    "qsa23-r1-check/gpu2.log": "b3dd5c8c41b2e643b4a734846c15f9d5e45f4df13a2d96d5bf3ddbc13bc95ba2",
+    "qsa23-r1-check/gpu3.log": "77e190c21f5a4a2725afa5d7f39f860cd87b34539c403eb5f3753e511490d059"
+  },
+  "protocol": "CPU: independent bounded interval estimates. GPU0: average of 10 frame means, 4 alternating rounds x 5 launches each; isolated events in us incl complete repack. Stage timings separately measured, not additive. DOT4 is score + packing only, excludes bounds, selection and actual refinement. Native timings include attention, early warm continuation checked on own output.",
+  "agentops": {
+    "scope": "amude four Vega20 PP4 Swift, segmented HIP=2, cache6. Retained R23 controls long23-b0,b1 and long23-wide-b0 vs new qsa23-b0,b1 and qsa23-wide-b0; independent servers. Decode, prefill, TTCR sums only for solved tasks. No suite TTCR for failed suites.",
+    "basic": {
+      "solved": {
+        "a": {
+          "successes": 8,
+          "generated": 10714,
+          "decode_ms": 42024.9,
+          "ttcr_s": 123.6293026759522,
+          "prefill_ms": 32994.7,
+          "tps": 254.94409266887013
+        },
+        "b": {
+          "successes": 8,
+          "generated": 10714,
+          "decode_ms": 41960.299999999996,
+          "ttcr_s": 122.69891057594214,
+          "prefill_ms": 32992.2,
+          "tps": 255.33659196907556
+        }
+      },
+      "pairs": [
+        {
+          "equal_trajectory": 4,
+          "equal_artifact": 4
+        },
+        {
+          "equal_trajectory": 4,
+          "equal_artifact": 4
+        }
+      ],
+      "runs": {
+        "a0": {
+          "sha256": "4aab38e00ead2bae85b1a8b98d8920e0d96cbaf24b2f22a35ee2aefe317c8982",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        },
+        "b0": {
+          "sha256": "094b6936e736173b7024c9ed466a7bd521e3e16f4afbcbc86f14bf5ee005533d",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        },
+        "b1": {
+          "sha256": "5f0ca3b9504ff46d267ce9fb344a61d15041db88f81d80a91f9e21f69315140e",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        },
+        "a1": {
+          "sha256": "1a7feb1ae08bd437963fad88929390036fe6e930c8affe339737a0903d8cbb98",
+          "outcomes": {
+            "stream-usage": "success",
+            "admission": "success",
+            "cache-audit": "success",
+            "retry-debug": "success"
+          }
+        }
+      }
+    },
+    "wide": {
+      "solved": {
+        "a": {
+          "successes": 2,
+          "generated": 28072,
+          "decode_ms": 139979.8,
+          "ttcr_s": 182.23117586993612,
+          "prefill_ms": 24912.7,
+          "tps": 200.54322123620696
+        },
+        "b": {
+          "successes": 2,
+          "generated": 28121,
+          "decode_ms": 140500.0,
+          "ttcr_s": 178.51262708299328,
+          "prefill_ms": 21198.3,
+          "tps": 200.14946619217082
+        }
+      },
+      "pairs": [
+        {
+          "equal_trajectory": 3,
+          "equal_artifact": 4
+        }
+      ],
+      "runs": {
+        "b0": {
+          "sha256": "e7a0551981d3e0a121f77d4f29fdf6325ae49b61a9e8cc09e2c708b10414aebd",
+          "outcomes": {
+            "prefix-arena": "success",
+            "spec-journal": "failure",
+            "batch-plan": "failure",
+            "trace-rollup": "success"
+          }
+        },
+        "a0": {
+          "sha256": "1912a46769a06ff646a44737b9b416c0de41bc370f7068479d6ba2a9c5a5d787",
+          "outcomes": {
+            "prefix-arena": "success",
+            "spec-journal": "failure",
+            "batch-plan": "failure",
+            "trace-rollup": "success"
+          }
+        }
+      }
+    }
+  },
+  "replay": {
+    "harness_status": "MISMATCH",
+    "input_witness_sha256": "2c1330286eeaf5ed18c5847766478bd352671deac5a27999e70e83a730425dba",
+    "committed_result_finish_usage_prefix_generated_exact": 25,
+    "all_counters_exact": 13,
+    "varying_fields": {
+      "draft_offered": 12,
+      "draft_accepted": 3
+    }
+  },
+  "installed": {
+    "status": "PASS",
+    "qualified": 2,
+    "scope": "Installed, frozen original HTTP bytes. No live tools or TTCR claim.",
+    "qualification_sha256": "f18abf84099d602e5b041e33bfca829f5c47e21cccd481969b3a05554e03d56b",
+    "gate_sha256": "df53bbfc44dfcf535a88e36c50fe2d2995df890db0ee3d1d36a964bf8d09c776",
+    "record_sha256": "6b7b79270bbd3ef9d2650011477d0009f95beb3478b266ebb65dcc0327ae3b83",
+    "elf_sha256": "242e69768d9a1bec2b0dbc888814ce7e102de8bdf83410e3ceb8eb06ca40e2dd",
+    "config_sha256": "75aa70c7ea79076ac743d54ce90f31cc5d01fcc6c2af148de623d0b1a7f7c978",
+    "turns": [
+      {
+        "read": 43510,
+        "reused": 0,
+        "input_lcp": 0,
+        "previous_turn_checkpoint": -1,
+        "appended_tool_result": false,
+        "qualifying_long_continuation": false
+      },
+      {
+        "read": 614,
+        "reused": 43506,
+        "input_lcp": 43510,
+        "previous_turn_checkpoint": 43506,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      },
+      {
+        "read": 610,
+        "reused": 44116,
+        "input_lcp": 44120,
+        "previous_turn_checkpoint": 44116,
+        "appended_tool_result": true,
+        "qualifying_long_continuation": true
+      }
+    ]
+  },
+  "compose": "1ed751fb77a7baba84102ca9ea16cb4caaf90581908b8e86347882ea1d70a576",
+  "installed_long": {
+    "description": "Separate synthetic 88925 HTTP. All four QSA_SCREEN markers at active=16449. Initial repeat assertion expected >=88924 and failed: engine pins last im_start at 88920. Independently verified rendered ID boundary and repeated authenticated same prompt again against exact expected turn and output. HTTP output ID round-tripped, not a native ID trace.",
+    "input_sha256": "502dfee97c7e33b4b9c304a432265f4758a829e71198781d7d69dea002a45e8f",
+    "reused": 88920,
+    "read": 5,
+    "cold_ms_rounded": 32391,
+    "warm_ms_rounded": 18,
+    "first_log": "abe5b33b99a2994afbd7b2c3f5ecbd0bd0e84a430ec0249d82a954037b4f037e",
+    "repeat_log": "78d0b4591d446a0e56d80e20b53171fee7f0c7feff0047825af56e64bfd6f0dc"
+  }
+}

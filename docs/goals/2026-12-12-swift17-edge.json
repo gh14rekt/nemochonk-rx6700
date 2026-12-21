@@ -1,0 +1,426 @@
+{
+  "scope": "amude four Vega20. Swift17 warm ABBA (seed excluded, 1235 generated); no AgentOps speed claim. GU cycle means use frame medians on actual banks, historical routing. PAIR17 is instrumented Swift on R16, separate from timings; local two-row groups only. Intersections count second-token duplicates out of 16 assignments. Width counts checked per layer against native logs.",
+  "source": "a3730791",
+  "test": "1f1d358f",
+  "elf": "57eb3e1b4f078e0d03e5514a8da5f4b28f1a86109358bf02b4ca1828c829c27f",
+  "credit_release": "c4dfb8a6",
+  "route_probe": "4325327e",
+  "pins": {
+    "swift17-edge/edge01/prices.json": "453c627ea17a72a1d6617a10c01220ec128c1b65eb7276a55090dfac11d52c2e",
+    "swift17-credit-release/abba01/prices.json": "17ce5c38e79ce34ae9befc6d52d2897b97d8645933a501e26a30b223358d4019",
+    "swift17-census/aggregate.json": "99cd50a7bd21e7e793facb217f2f7c7045fbc8634bb2d110509f9c55ebb8a155"
+  },
+  "edge": [
+    {
+      "asks_ms": 665.36,
+      "context_ms": 150.95,
+      "label": "r16",
+      "pp_ms": 3210.1000000000004,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 87,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 279,
+        "ready": 87,
+        "rejects": 87,
+        "used": 86
+      },
+      "startup_s": 19.970862946938723,
+      "tg_ms": 6856.5,
+      "tps": 180.12105301538685,
+      "wall_ms": 10073.472629,
+      "windows": 328,
+      "yield_per_window": 3.7652439024390243
+    },
+    {
+      "asks_ms": 647.48,
+      "context_ms": 146.14,
+      "label": "edge",
+      "pp_ms": 3199.3999999999996,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 92,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 283,
+        "ready": 92,
+        "rejects": 92,
+        "used": 91
+      },
+      "startup_s": 19.143552999943495,
+      "tg_ms": 6679.599999999999,
+      "tps": 184.89131085693757,
+      "wall_ms": 9885.27146,
+      "windows": 326,
+      "yield_per_window": 3.7883435582822087
+    },
+    {
+      "asks_ms": 666.3299999999999,
+      "context_ms": 151.35,
+      "label": "edge",
+      "pp_ms": 3219.7,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 88,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 278,
+        "ready": 88,
+        "rejects": 88,
+        "used": 87
+      },
+      "startup_s": 19.090309694991447,
+      "tg_ms": 6734.4,
+      "tps": 183.38679021145165,
+      "wall_ms": 9959.228424,
+      "windows": 330,
+      "yield_per_window": 3.742424242424242
+    },
+    {
+      "asks_ms": 675.93,
+      "context_ms": 150.15,
+      "label": "r16",
+      "pp_ms": 3216.0,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 89,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 278,
+        "ready": 89,
+        "rejects": 89,
+        "used": 88
+      },
+      "startup_s": 19.24543953803368,
+      "tg_ms": 6912.3,
+      "tps": 178.66701387381912,
+      "wall_ms": 10134.371889999999,
+      "windows": 331,
+      "yield_per_window": 3.731117824773414
+    }
+  ],
+  "credit": [
+    {
+      "asks_ms": 659.4200000000001,
+      "context_ms": 149.70000000000002,
+      "label": "use",
+      "pp_ms": 3202.2000000000003,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 89,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 280,
+        "ready": 89,
+        "rejects": 89,
+        "used": 88
+      },
+      "startup_s": 19.56411706097424,
+      "tg_ms": 6817.900000000001,
+      "tps": 181.1408204872468,
+      "wall_ms": 10027.718083,
+      "widths": [
+        0,
+        37,
+        4,
+        181,
+        4,
+        23,
+        0,
+        76
+      ],
+      "windows": 328,
+      "yield_per_window": 3.7652439024390243
+    },
+    {
+      "asks_ms": 593.02,
+      "context_ms": 149.39000000000001,
+      "label": "credit",
+      "pp_ms": 3203.1,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 121,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 316,
+        "ready": 121,
+        "rejects": 121,
+        "used": 120
+      },
+      "startup_s": 19.472761665005237,
+      "tg_ms": 6824.9,
+      "tps": 180.9550323081657,
+      "wall_ms": 10034.815683,
+      "widths": [
+        0,
+        4,
+        0,
+        215,
+        3,
+        27,
+        0,
+        74
+      ],
+      "windows": 326,
+      "yield_per_window": 3.7883435582822087
+    },
+    {
+      "asks_ms": 592.62,
+      "context_ms": 147.51,
+      "label": "credit",
+      "pp_ms": 3216.3,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 121,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 316,
+        "ready": 121,
+        "rejects": 121,
+        "used": 120
+      },
+      "startup_s": 20.69172574998811,
+      "tg_ms": 6823.599999999999,
+      "tps": 180.98950700509997,
+      "wall_ms": 10046.433721,
+      "widths": [
+        0,
+        4,
+        0,
+        215,
+        3,
+        27,
+        0,
+        74
+      ],
+      "windows": 326,
+      "yield_per_window": 3.7883435582822087
+    },
+    {
+      "asks_ms": 659.1800000000001,
+      "context_ms": 145.9,
+      "label": "use",
+      "pp_ms": 3209.3,
+      "probe": {
+        "active": 3,
+        "bad": 0,
+        "launches": 88,
+        "min_pp0_headroom": 3421765632,
+        "pairs": 280,
+        "ready": 88,
+        "rejects": 88,
+        "used": 87
+      },
+      "startup_s": 21.846091836108826,
+      "tg_ms": 6833.7,
+      "tps": 180.72201003848573,
+      "wall_ms": 10050.09239,
+      "widths": [
+        0,
+        37,
+        4,
+        180,
+        4,
+        25,
+        0,
+        75
+      ],
+      "windows": 328,
+      "yield_per_window": 3.7652439024390243
+    }
+  ],
+  "fresh_routes": {
+    "IQ": {
+      "hist": [
+        958,
+        1024,
+        1121,
+        1160,
+        975,
+        630,
+        291,
+        64,
+        1
+      ],
+      "n": 6224,
+      "same": 3213,
+      "hits": 15998,
+      "pct": 16.065
+    },
+    "Q4": {
+      "hist": [
+        2045,
+        2438,
+        2752,
+        3169,
+        3219,
+        2621,
+        1701,
+        654,
+        73
+      ],
+      "n": 18672,
+      "same": 12723,
+      "hits": 58798,
+      "pct": 19.681
+    },
+    "Q5": {
+      "hist": [
+        862,
+        959,
+        1035,
+        980,
+        924,
+        776,
+        479,
+        183,
+        26
+      ],
+      "n": 6224,
+      "same": 4062,
+      "hits": 17908,
+      "pct": 17.983
+    },
+    "pp0": {
+      "hist": [
+        1058,
+        1254,
+        1389,
+        1477,
+        1282,
+        837,
+        392,
+        88,
+        3
+      ],
+      "n": 7780,
+      "same": 4092,
+      "hits": 20768,
+      "pct": 16.684
+    },
+    "pp1": {
+      "hist": [
+        888,
+        1074,
+        1247,
+        1472,
+        1413,
+        1006,
+        496,
+        169,
+        15
+      ],
+      "n": 7780,
+      "same": 4477,
+      "hits": 22945,
+      "pct": 18.433
+    },
+    "pp2": {
+      "hist": [
+        850,
+        929,
+        1052,
+        1146,
+        1265,
+        1176,
+        931,
+        383,
+        48
+      ],
+      "n": 7780,
+      "same": 6051,
+      "hits": 26062,
+      "pct": 20.937
+    },
+    "pp3": {
+      "hist": [
+        1069,
+        1164,
+        1220,
+        1214,
+        1158,
+        1008,
+        652,
+        261,
+        34
+      ],
+      "n": 7780,
+      "same": 5378,
+      "hits": 22929,
+      "pct": 18.42
+    },
+    "Q4pp0": {
+      "hist": [
+        100,
+        230,
+        268,
+        317,
+        307,
+        207,
+        101,
+        24,
+        2
+      ],
+      "n": 1556,
+      "same": 879,
+      "hits": 4770,
+      "pct": 19.16
+    },
+    "Q4pp1": {
+      "hist": [
+        888,
+        1074,
+        1247,
+        1472,
+        1413,
+        1006,
+        496,
+        169,
+        15
+      ],
+      "n": 7780,
+      "same": 4477,
+      "hits": 22945,
+      "pct": 18.433
+    },
+    "Q4pp2": {
+      "hist": [
+        850,
+        929,
+        1052,
+        1146,
+        1265,
+        1176,
+        931,
+        383,
+        48
+      ],
+      "n": 7780,
+      "same": 6051,
+      "hits": 26062,
+      "pct": 20.937
+    },
+    "Q4pp3": {
+      "hist": [
+        207,
+        205,
+        185,
+        234,
+        234,
+        232,
+        173,
+        78,
+        8
+      ],
+      "n": 1556,
+      "same": 1316,
+      "hits": 5021,
+      "pct": 20.168
+    }
+  },
+  "component": [
+    "IQ4_XS frame median means R16 82.930 edge 77.320 us, delta -6.76%, wins 16/16",
+    "Q5_K frame median means R16 104.450 edge 87.500 us, delta -16.23%, wins 16/16"
+  ]
+}

@@ -1,0 +1,607 @@
+{
+  "limits": {
+    "max_output_tokens": 98304,
+    "max_tokens": 32768,
+    "max_tools": 24,
+    "max_turns": 12,
+    "request_timeout": 600.0,
+    "task_timeout": 1800.0,
+    "tool_timeout": 20.0
+  },
+  "implementation_sha256": "b18f6bd357577f2eef8bbec1fd0f44d66a66ded05e980e2f1fa7ee496cfd5f15",
+  "image_sha256": "sha256:e760829a2fc65d6e416556a993c2b13aba7abe55fb034c39f434ce18cf49b4e5",
+  "sampling": {
+    "frequency_penalty": 0.0,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "reasoning_effort": "xhigh",
+    "repetition_penalty": 1.0,
+    "temperature": 1.0,
+    "top_k": 20,
+    "top_p": 0.95
+  },
+  "runs": [
+    {
+      "seed": 1234,
+      "arm": "q4",
+      "run_sha256": "5533cddc9a0d0fa5ee7251a684abd99f28ba1695ebcbc6c9937d21771890d74c",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 26.97746331198141,
+          "wall_s": 26.97815035597887,
+          "tool_calls": 7,
+          "engine_generated": 2264,
+          "fresh_tokens": 2092,
+          "reused_tokens": 12059,
+          "decode_ms": 15437.5,
+          "prefill_ms": 5010.5,
+          "draft_accepted": 1453,
+          "draft_offered": 2995
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 60.81711856799666,
+          "wall_s": 60.817797578987665,
+          "tool_calls": 13,
+          "engine_generated": 7316,
+          "fresh_tokens": 2922,
+          "reused_tokens": 54752,
+          "decode_ms": 42046.2,
+          "prefill_ms": 5821.3,
+          "draft_accepted": 5129,
+          "draft_offered": 9300
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        62,
+        4,
+        1848,
+        4,
+        479,
+        0,
+        610
+      ],
+      "noninitial_ms": [
+        54.868,
+        886.604,
+        76.376,
+        27819.665,
+        112.777,
+        8098.093,
+        0.0,
+        11742.674
+      ]
+    },
+    {
+      "seed": 1234,
+      "arm": "full8",
+      "run_sha256": "637fe15106e23bfa69237264625dc4027f8a1d09f35883e0e53d03ec26b471f4",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 21.333054005051963,
+          "wall_s": 21.33370801003184,
+          "tool_calls": 6,
+          "engine_generated": 1630,
+          "fresh_tokens": 1741,
+          "reused_tokens": 10320,
+          "decode_ms": 11177.199999999999,
+          "prefill_ms": 4454.900000000001,
+          "draft_accepted": 1082,
+          "draft_offered": 2165
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 17.65235175099224,
+          "wall_s": 17.653026050073095,
+          "tool_calls": 6,
+          "engine_generated": 1364,
+          "fresh_tokens": 1578,
+          "reused_tokens": 6843,
+          "decode_ms": 8512.0,
+          "prefill_ms": 3269.5,
+          "draft_accepted": 952,
+          "draft_offered": 1788
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        4,
+        4,
+        649,
+        4,
+        75,
+        0,
+        229
+      ],
+      "noninitial_ms": [
+        54.755,
+        78.142,
+        77.304,
+        10419.139,
+        112.748,
+        1352.775,
+        0.0,
+        4612.796
+      ]
+    },
+    {
+      "seed": 1234,
+      "arm": "full32",
+      "run_sha256": "4e8ea2abc71421c23c5f2c54d36434cbfd79be3270358b0fe526d3ec9d7ac212",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 18.35442313295789,
+          "wall_s": 18.355102900997736,
+          "tool_calls": 5,
+          "engine_generated": 1472,
+          "fresh_tokens": 1702,
+          "reused_tokens": 7012,
+          "decode_ms": 9392.699999999999,
+          "prefill_ms": 4111.4,
+          "draft_accepted": 1000,
+          "draft_offered": 1857
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 27.00266224099323,
+          "wall_s": 27.00334978091996,
+          "tool_calls": 8,
+          "engine_generated": 2530,
+          "fresh_tokens": 1955,
+          "reused_tokens": 16058,
+          "decode_ms": 15272.0,
+          "prefill_ms": 3816.9,
+          "draft_accepted": 1752,
+          "draft_offered": 3234
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        4,
+        4,
+        820,
+        4,
+        179,
+        0,
+        244
+      ],
+      "noninitial_ms": [
+        51.656,
+        76.404,
+        75.456,
+        12663.971,
+        109.572,
+        3103.707,
+        0.0,
+        4789.721
+      ]
+    },
+    {
+      "seed": 1234,
+      "arm": "direct",
+      "run_sha256": "055a82214c05c42da1ab33e7231dc6e2df02282f0a169b2f364d7be27f3aeeef",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "failure",
+          "reason": "turn_budget",
+          "ttcr_s": null,
+          "wall_s": 49.41411622101441,
+          "tool_calls": 12,
+          "engine_generated": 5226,
+          "fresh_tokens": 3198,
+          "reused_tokens": 50525,
+          "decode_ms": 29453.2,
+          "prefill_ms": 8216.8,
+          "draft_accepted": 3807,
+          "draft_offered": 6335
+        },
+        {
+          "task_id": "build-roots",
+          "status": "failure",
+          "reason": "turn_budget",
+          "ttcr_s": null,
+          "wall_s": 79.28426805196796,
+          "tool_calls": 13,
+          "engine_generated": 7437,
+          "fresh_tokens": 2816,
+          "reused_tokens": 56447,
+          "decode_ms": 45105.0,
+          "prefill_ms": 6529.5,
+          "draft_accepted": 5260,
+          "draft_offered": 9417
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        11,
+        4,
+        1935,
+        4,
+        833,
+        0,
+        821
+      ],
+      "noninitial_ms": [
+        55.018,
+        250.639,
+        77.716,
+        31583.392,
+        112.23,
+        14836.705,
+        0.0,
+        17111.6
+      ]
+    },
+    {
+      "seed": 1234,
+      "arm": "q8",
+      "run_sha256": "fded6b13106a7955c71ddee4bad7bb4f67f714cdf64a40204dfadd72dc2bbe0c",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 24.563688686001115,
+          "wall_s": 24.56434047105722,
+          "tool_calls": 6,
+          "engine_generated": 2098,
+          "fresh_tokens": 2223,
+          "reused_tokens": 7827,
+          "decode_ms": 13767.1,
+          "prefill_ms": 4718.9,
+          "draft_accepted": 1393,
+          "draft_offered": 2739
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 47.92260043101851,
+          "wall_s": 47.92307687108405,
+          "tool_calls": 10,
+          "engine_generated": 5049,
+          "fresh_tokens": 2594,
+          "reused_tokens": 37379,
+          "decode_ms": 30570.1,
+          "prefill_ms": 6170.4,
+          "draft_accepted": 3478,
+          "draft_offered": 6389
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        11,
+        4,
+        1537,
+        4,
+        293,
+        0,
+        431
+      ],
+      "noninitial_ms": [
+        52.764,
+        173.778,
+        75.556,
+        23768.734,
+        109.086,
+        5089.129,
+        0.0,
+        8479.933
+      ]
+    },
+    {
+      "seed": 4321,
+      "arm": "q4",
+      "run_sha256": "54a666d39d76b7d396bf569e019f507d2da968d72e4f8fead618a7629b4c16af",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 27.690455237054266,
+          "wall_s": 27.691143749048933,
+          "tool_calls": 7,
+          "engine_generated": 2289,
+          "fresh_tokens": 2433,
+          "reused_tokens": 15799,
+          "decode_ms": 15462.5,
+          "prefill_ms": 5443.5,
+          "draft_accepted": 1480,
+          "draft_offered": 2987
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 25.98001508100424,
+          "wall_s": 25.980691032949835,
+          "tool_calls": 6,
+          "engine_generated": 2633,
+          "fresh_tokens": 1910,
+          "reused_tokens": 11632,
+          "decode_ms": 15990.9,
+          "prefill_ms": 3854.9,
+          "draft_accepted": 1787,
+          "draft_offered": 3448
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        34,
+        4,
+        1153,
+        4,
+        165,
+        0,
+        299
+      ],
+      "noninitial_ms": [
+        54.496,
+        494.593,
+        76.02,
+        17222.461,
+        147.156,
+        2821.97,
+        0.0,
+        5745.141
+      ]
+    },
+    {
+      "seed": 4321,
+      "arm": "full8",
+      "run_sha256": "9fc46ad9730cf50c312c760bfe96259850c16cff7d3970c6bdb027d9b470fc16",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 41.41893880092539,
+          "wall_s": 41.41998273693025,
+          "tool_calls": 11,
+          "engine_generated": 4135,
+          "fresh_tokens": 2428,
+          "reused_tokens": 19277,
+          "decode_ms": 25211.9,
+          "prefill_ms": 5941.3,
+          "draft_accepted": 2888,
+          "draft_offered": 5199
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 25.213549061096273,
+          "wall_s": 25.214656303054653,
+          "tool_calls": 6,
+          "engine_generated": 2550,
+          "fresh_tokens": 1655,
+          "reused_tokens": 11926,
+          "decode_ms": 15810.8,
+          "prefill_ms": 3501.9,
+          "draft_accepted": 1757,
+          "draft_offered": 3263
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        15,
+        4,
+        1310,
+        4,
+        242,
+        0,
+        469
+      ],
+      "noninitial_ms": [
+        54.196,
+        237.911,
+        77.8,
+        20813.634,
+        112.624,
+        4310.296,
+        0.0,
+        9479.921
+      ]
+    },
+    {
+      "seed": 4321,
+      "arm": "full32",
+      "run_sha256": "ad4677178cdd4942706073316e142275de651759f29bf1157d39783c5cf9328e",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "failure",
+          "reason": "BoundaryError",
+          "ttcr_s": null,
+          "wall_s": 67.75178972806316,
+          "tool_calls": 13,
+          "engine_generated": 7472,
+          "fresh_tokens": 2595,
+          "reused_tokens": 64391,
+          "decode_ms": 46521.1,
+          "prefill_ms": 7081.9,
+          "draft_accepted": 5095,
+          "draft_offered": 9585
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 31.6876896310132,
+          "wall_s": 31.688728400040418,
+          "tool_calls": 7,
+          "engine_generated": 3078,
+          "fresh_tokens": 2563,
+          "reused_tokens": 13230,
+          "decode_ms": 19405.5,
+          "prefill_ms": 5116.3,
+          "draft_accepted": 2083,
+          "draft_offered": 4141
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        12,
+        4,
+        2245,
+        4,
+        418,
+        0,
+        695
+      ],
+      "noninitial_ms": [
+        51.688,
+        187.431,
+        75.284,
+        34897.703,
+        110.72,
+        7242.459,
+        0.0,
+        13705.354
+      ]
+    },
+    {
+      "seed": 4321,
+      "arm": "direct",
+      "run_sha256": "3666a8ee511f0c5a485e64cc69ca47fc2817121bfb57759f5c161ba0b7ad4796",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 45.960024995030835,
+          "wall_s": 45.96107809303794,
+          "tool_calls": 10,
+          "engine_generated": 4711,
+          "fresh_tokens": 3137,
+          "reused_tokens": 34629,
+          "decode_ms": 29334.600000000002,
+          "prefill_ms": 6823.6,
+          "draft_accepted": 3274,
+          "draft_offered": 5952
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 46.750334359006956,
+          "wall_s": 46.75106405897532,
+          "tool_calls": 10,
+          "engine_generated": 4989,
+          "fresh_tokens": 2547,
+          "reused_tokens": 35504,
+          "decode_ms": 30789.399999999998,
+          "prefill_ms": 5488.9,
+          "draft_accepted": 3453,
+          "draft_offered": 6374
+        }
+      ],
+      "noninitial_counts": [
+        4,
+        18,
+        4,
+        1825,
+        4,
+        526,
+        0,
+        597
+      ],
+      "noninitial_ms": [
+        54.256,
+        296.628,
+        77.272,
+        29438.506,
+        111.952,
+        9350.556,
+        0.0,
+        12118.831
+      ]
+    },
+    {
+      "seed": 4321,
+      "arm": "q8",
+      "run_sha256": "b4036d4240f90280277a4e60e00ce17d2093989ffd302f3aac35c9fbba78f4c8",
+      "results": [
+        {
+          "task_id": "archive-paths",
+          "status": "failure",
+          "reason": "BoundaryError",
+          "ttcr_s": null,
+          "wall_s": 31.825892052962445,
+          "tool_calls": 7,
+          "engine_generated": 3084,
+          "fresh_tokens": 2142,
+          "reused_tokens": 9840,
+          "decode_ms": 20474.5,
+          "prefill_ms": 4454.599999999999,
+          "draft_accepted": 2083,
+          "draft_offered": 4060
+        },
+        {
+          "task_id": "build-roots",
+          "status": "success",
+          "reason": null,
+          "ttcr_s": 19.407996543915942,
+          "wall_s": 19.409039392950945,
+          "tool_calls": 5,
+          "engine_generated": 1733,
+          "fresh_tokens": 1606,
+          "reused_tokens": 7258,
+          "decode_ms": 10838.9,
+          "prefill_ms": 3714.9,
+          "draft_accepted": 1172,
+          "draft_offered": 2279
+        }
+      ],
+      "noninitial_counts": [
+        0,
+        6,
+        4,
+        1001,
+        4,
+        272,
+        0,
+        278
+      ],
+      "noninitial_ms": [
+        0.0,
+        109.047,
+        75.636,
+        15421.141,
+        110.492,
+        4684.954,
+        0.0,
+        6401.775
+      ]
+    }
+  ],
+  "task_sha256": {
+    "archive-paths": "c6a9101b0d2df83d1ea9c7f97a46544504d9a9fb7971895def57ae9ba3c0fba2",
+    "build-roots": "b3772d1357ca7fd901639894fb1d9a93a64826ea1b40de2934d682e2001d060c"
+  },
+  "arms": {
+    "q4": "Swift Q4",
+    "full8": "full Q8 direct",
+    "full32": "full Q8 G32",
+    "direct": "hybrid direct",
+    "q8": "hybrid G32"
+  },
+  "note": "Two new tasks, repeated seeds. Noninitial width counts and summed milliseconds from native logs include failures and first captures. TTCR excludes failures."
+}

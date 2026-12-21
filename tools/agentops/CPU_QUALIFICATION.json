@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "kind": "agentops-public-cpu-test-receipt",
+  "date": "2026-12-09",
+  "source_commit": "4c77f3b857530a422ffa03d8c127f9bd5c5d6c40",
+  "implementation_sha256": "0c93c7fe334541e866b6b1f2abc28f05b2f3c5538514b0af3ed565c1a8ec9d17",
+  "image_sha256": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+  "status": "PASS",
+  "unit_and_integration_tests": {
+    "total": 27,
+    "host": 19,
+    "real_container_groups": 8,
+    "passed": 27,
+    "wall_s": 19.711,
+    "command": "AGENTOPS_TEST_IMAGE=python:3.12-slim python3 -m unittest discover -s tools/agentops -p test_agentops.py -v"
+  },
+  "oracle_qualification": {
+    "stream-usage": {"initial_rejected": true, "reference_passed": true, "checks": 28},
+    "admission": {"initial_rejected": true, "reference_passed": true, "checks": 40},
+    "cache-audit": {"initial_rejected": true, "reference_passed": true, "checks": 7},
+    "retry-debug": {"initial_rejected": true, "reference_passed": true, "checks": 57},
+    "total_reference_checks": 132
+  },
+  "boundaries_exercised": [
+    "network, credentials, host-canary and privilege exclusion",
+    "read-only root and bounded tmpfs workspace without writable host bind",
+    "absolute HTTP and tool deadlines, bounded output and cleanup",
+    "regular-file-only bounded snapshots; symlink, hardlink and FIFO rejection",
+    "independent oracle rejects forged stdout and candidate self-modification",
+    "partial semantic success and unverified edits do not establish TTCR",
+    "scripted mock streaming live loop and separate exact request replay"
+  ],
+  "owned_resources_remaining_after_tests_and_qualification": {"containers": 0, "volumes": 0},
+  "live_model_qualification": "NOT_RUN",
+  "evidence_scope": "CPU and mock-provider plumbing only. No production API/GPU calls or model TTCR claim. This public summary is not the runtime qualification.json accepted by live mode."
+}

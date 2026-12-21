@@ -1,0 +1,449 @@
+{
+  "scope": "amude 4x Vega20. Swift16 private warm native: seed excluded, 1235 generated. Adaptive windows, not live tasks. Credit pilot uses research body 7b67b319 rather than release. Tail labels release=R16, early=metadata gather 2. Component is 16 Swift T2 frames (L32..39) not model speed.",
+  "tail_component": [
+    "mode 1: frame median means R16 104.475 trial 90.845 us, delta -13.05%, wins 16/16, sum over 8 layers -109.040 us\n",
+    "mode 2: frame median means R16 104.580 trial 87.590 us, delta -16.25%, wins 16/16, sum over 8 layers -135.920 us\n",
+    "mode 3: frame median means R16 104.480 trial 88.405 us, delta -15.39%, wins 16/16, sum over 8 layers -128.600 us\n",
+    "mode 4: frame median means R16 104.735 trial 88.725 us, delta -15.29%, wins 16/16, sum over 8 layers -128.079 us\n"
+  ],
+  "runs": {
+    "tail/abba01": {
+      "sha256": "2b544aec17ec2dd32d2ddf5d3fd3917e3056099a009b12fa6bbb4bafef27ffbc",
+      "arms": [
+        {
+          "asks_ms": 659.74,
+          "context_ms": 149.61,
+          "label": "release",
+          "pp_ms": 3205.7,
+          "probe": {
+            "active": 3,
+            "bad": 0,
+            "launches": 89,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 280,
+            "ready": 89,
+            "rejects": 89,
+            "used": 88
+          },
+          "startup_s": 19.317030397010967,
+          "tg_ms": 6825.5,
+          "tps": 180.93912533880302,
+          "wall_ms": 10038.492672,
+          "windows": 328,
+          "yield_per_window": 3.7652439024390243
+        },
+        {
+          "asks_ms": 661.54,
+          "context_ms": 147.61,
+          "label": "early",
+          "pp_ms": 3219.5,
+          "probe": {
+            "active": 3,
+            "bad": 0,
+            "launches": 92,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 280,
+            "ready": 92,
+            "rejects": 92,
+            "used": 91
+          },
+          "startup_s": 19.278127805911936,
+          "tg_ms": 6800.5,
+          "tps": 181.60429380192633,
+          "wall_ms": 10025.57389,
+          "windows": 331,
+          "yield_per_window": 3.731117824773414
+        },
+        {
+          "asks_ms": 669.03,
+          "context_ms": 151.57999999999998,
+          "label": "early",
+          "pp_ms": 3211.8,
+          "probe": {
+            "active": 3,
+            "bad": 0,
+            "launches": 89,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 278,
+            "ready": 89,
+            "rejects": 89,
+            "used": 88
+          },
+          "startup_s": 19.14109952992294,
+          "tg_ms": 6793.6,
+          "tps": 181.78874234573715,
+          "wall_ms": 10012.393714,
+          "windows": 331,
+          "yield_per_window": 3.731117824773414
+        },
+        {
+          "asks_ms": 674.77,
+          "context_ms": 147.45000000000002,
+          "label": "release",
+          "pp_ms": 3219.5,
+          "probe": {
+            "active": 3,
+            "bad": 0,
+            "launches": 87,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 277,
+            "ready": 86,
+            "rejects": 87,
+            "used": 85
+          },
+          "startup_s": 19.273643483989872,
+          "tg_ms": 6860.099999999999,
+          "tps": 180.02653022550692,
+          "wall_ms": 10084.918533,
+          "windows": 331,
+          "yield_per_window": 3.731117824773414
+        }
+      ]
+    },
+    "credit/gate01": {
+      "sha256": "5df05259e7ec6ede2f9bff0dad2b146bc258f1efde674694e5b20869bff1e45d",
+      "arms": {
+        "check": {
+          "asks_ms": 889.6300000000001,
+          "context_ms": 151.53,
+          "pp_ms": 3219.2,
+          "probe": {
+            "bad": 0,
+            "eligible": 87,
+            "exact": 87,
+            "fresh": 241,
+            "fresh_ms": 620.9915100000001,
+            "hc_path": "bf16-multi",
+            "launches": 90,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 278,
+            "ready": 88,
+            "rejects": 90,
+            "reused": 87,
+            "reused_ms": 269.236565,
+            "used": 87
+          },
+          "startup_s": 19.3435440659523,
+          "tg_ms": 7070.2,
+          "tps": 174.67681253712766,
+          "wall_ms": 10295.817888,
+          "widths": [
+            0,
+            42,
+            4,
+            177,
+            4,
+            27,
+            0,
+            74
+          ],
+          "windows": 331,
+          "yield_per_window": 3.731117824773414
+        },
+        "credit": {
+          "asks_ms": 594.94,
+          "context_ms": 148.82999999999998,
+          "pp_ms": 3218.6,
+          "probe": {
+            "bad": 0,
+            "eligible": 118,
+            "exact": 0,
+            "fresh": 205,
+            "fresh_ms": 529.168934,
+            "hc_path": "bf16-multi",
+            "launches": 121,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 316,
+            "ready": 119,
+            "rejects": 121,
+            "reused": 118,
+            "reused_ms": 64.647964,
+            "used": 118
+          },
+          "startup_s": 19.54530620202422,
+          "tg_ms": 6842.400000000001,
+          "tps": 180.4922249503098,
+          "wall_ms": 10065.867285,
+          "widths": [
+            0,
+            4,
+            0,
+            215,
+            3,
+            27,
+            0,
+            74
+          ],
+          "windows": 326,
+          "yield_per_window": 3.7883435582822087
+        },
+        "use": {
+          "asks_ms": 670.85,
+          "context_ms": 151.48,
+          "pp_ms": 3204.2,
+          "probe": {
+            "bad": 0,
+            "eligible": 85,
+            "exact": 0,
+            "fresh": 240,
+            "fresh_ms": 621.6010409999999,
+            "hc_path": "bf16-multi",
+            "launches": 88,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 280,
+            "ready": 86,
+            "rejects": 88,
+            "reused": 85,
+            "reused_ms": 48.519197999999996,
+            "used": 85
+          },
+          "startup_s": 19.27633159002289,
+          "tg_ms": 6866.599999999999,
+          "tps": 179.8561151079137,
+          "wall_ms": 10076.025142999999,
+          "widths": [
+            0,
+            37,
+            4,
+            180,
+            4,
+            25,
+            0,
+            75
+          ],
+          "windows": 328,
+          "yield_per_window": 3.7652439024390243
+        }
+      }
+    },
+    "credit/confirm01": {
+      "sha256": "1cdaeb4ca93fed1b70e44ff20791dccc9a2b6994c1768718c95e5eb0d9544901",
+      "arms": {
+        "credit": {
+          "asks_ms": 601.78,
+          "context_ms": 149.69,
+          "pp_ms": 3213.4,
+          "probe": {
+            "bad": 0,
+            "eligible": 116,
+            "exact": 0,
+            "fresh": 206,
+            "fresh_ms": 534.79505,
+            "hc_path": "bf16-multi",
+            "launches": 119,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 315,
+            "ready": 117,
+            "rejects": 119,
+            "reused": 116,
+            "reused_ms": 65.527762,
+            "used": 116
+          },
+          "startup_s": 19.576425831997767,
+          "tg_ms": 6855.7,
+          "tps": 180.14207156089094,
+          "wall_ms": 10075.877654,
+          "widths": [
+            0,
+            4,
+            0,
+            214,
+            3,
+            27,
+            0,
+            74
+          ],
+          "windows": 325,
+          "yield_per_window": 3.8
+        },
+        "use": {
+          "asks_ms": 674.4699999999999,
+          "context_ms": 149.70000000000002,
+          "pp_ms": 3203.5,
+          "probe": {
+            "bad": 0,
+            "eligible": 84,
+            "exact": 0,
+            "fresh": 243,
+            "fresh_ms": 628.097624,
+            "hc_path": "bf16-multi",
+            "launches": 87,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 276,
+            "ready": 85,
+            "rejects": 87,
+            "reused": 84,
+            "reused_ms": 47.49240699999999,
+            "used": 84
+          },
+          "startup_s": 19.600054919952527,
+          "tg_ms": 6884.8,
+          "tps": 179.38066465256796,
+          "wall_ms": 10093.710879,
+          "widths": [
+            0,
+            43,
+            4,
+            174,
+            4,
+            28,
+            0,
+            74
+          ],
+          "windows": 330,
+          "yield_per_window": 3.742424242424242
+        }
+      }
+    },
+    "splice/abba01": {
+      "sha256": "634743b43d467feddac3bc1a7ce9c40e970c60f04888db53674810d34a2790d4",
+      "arms": [
+        {
+          "asks_ms": 667.36,
+          "context_ms": 151.18,
+          "label": "early",
+          "pp_ms": 3206.4,
+          "probe": {
+            "active": 3,
+            "audited": 0,
+            "bad": 0,
+            "launches": 88,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 278,
+            "ready": 87,
+            "rejects": 88,
+            "used": 86,
+            "widths468": [
+              188,
+              28,
+              75
+            ]
+          },
+          "startup_s": 19.425118330982514,
+          "tg_ms": 6821.0,
+          "tps": 181.058495821727,
+          "wall_ms": 10034.16239,
+          "windows": 329,
+          "yield_per_window": 3.7537993920972643
+        },
+        {
+          "asks_ms": 663.29,
+          "context_ms": 149.96,
+          "label": "splice",
+          "pp_ms": 3216.6,
+          "probe": {
+            "active": 3,
+            "audited": 0,
+            "bad": 0,
+            "launches": 90,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 279,
+            "ready": 90,
+            "rejects": 90,
+            "used": 89,
+            "widths468": [
+              190,
+              27,
+              75
+            ]
+          },
+          "startup_s": 19.338310178020038,
+          "tg_ms": 6824.1,
+          "tps": 180.97624595184712,
+          "wall_ms": 10047.726389000001,
+          "windows": 331,
+          "yield_per_window": 3.731117824773414
+        },
+        {
+          "asks_ms": 659.26,
+          "context_ms": 147.97,
+          "label": "splice",
+          "pp_ms": 3198.7,
+          "probe": {
+            "active": 3,
+            "audited": 0,
+            "bad": 0,
+            "launches": 91,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 282,
+            "ready": 91,
+            "rejects": 91,
+            "used": 90,
+            "widths468": [
+              195,
+              24,
+              76
+            ]
+          },
+          "startup_s": 19.462356636999175,
+          "tg_ms": 6800.4,
+          "tps": 181.60696429621788,
+          "wall_ms": 10004.671205,
+          "windows": 329,
+          "yield_per_window": 3.7537993920972643
+        },
+        {
+          "asks_ms": 657.12,
+          "context_ms": 150.52,
+          "label": "early",
+          "pp_ms": 3215.1,
+          "probe": {
+            "active": 3,
+            "audited": 0,
+            "bad": 0,
+            "launches": 89,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 280,
+            "ready": 89,
+            "rejects": 89,
+            "used": 88,
+            "widths468": [
+              192,
+              25,
+              76
+            ]
+          },
+          "startup_s": 19.37696052400861,
+          "tg_ms": 6802.1,
+          "tps": 181.561576571941,
+          "wall_ms": 10022.676397,
+          "windows": 327,
+          "yield_per_window": 3.776758409785933
+        }
+      ]
+    },
+    "splice/audit01": {
+      "sha256": "da0636cdefa1f20c42c4a823a4e8b42a0ed41bfef3bfae84546655d5d6b488d0",
+      "arms": [
+        {
+          "asks_ms": 684.3199999999999,
+          "context_ms": 145.71,
+          "label": "audit",
+          "pp_ms": 3198.1,
+          "probe": {
+            "active": 3,
+            "audited": 282,
+            "bad": 0,
+            "launches": 83,
+            "min_pp0_headroom": 3421765632,
+            "pairs": 269,
+            "ready": 83,
+            "rejects": 83,
+            "used": 82,
+            "widths468": [
+              177,
+              30,
+              75
+            ]
+          },
+          "startup_s": 19.728295581997372,
+          "tg_ms": 6960.2,
+          "tps": 177.43742995890923,
+          "wall_ms": 10165.154498,
+          "windows": 333,
+          "yield_per_window": 3.7087087087087087
+        }
+      ]
+    }
+  }
+}

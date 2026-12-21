@@ -1,0 +1,492 @@
+{
+  "date_utc": "2026-12-12",
+  "host": "amude 4x Vega20 gfx906",
+  "scope": "Same executable. Warm e12 stream-usage, no live TTCR claim. Diagnostic graph logs from two requests separate from timings.",
+  "libamdhip64_so": "fd42fcb591d673976640e676f52bc843ce560a6b7424285fcb85b9f9cd277419",
+  "root": "~/strata-rd/pp-screen-r1",
+  "diagnostic": {
+    "AMD_LOG_LEVEL": 5,
+    "AMD_LOG_MASK": 16384,
+    "STRATA_VERIFY_NODES": 1
+  },
+  "logs": {
+    "hip-diag02/00-hip12tendeclog/native.private.log": {
+      "sha256": "daccc9a01d3ff4eff8ed0d5d0e845f1de7f7786066ad0d7c0799abab9cc2bf25",
+      "t4_nodes_sorted": [
+        449,
+        468,
+        477,
+        477
+      ],
+      "fallback_means_61_segments": [
+        7.36,
+        7.67,
+        7.82,
+        7.82
+      ],
+      "all_classic_fallback_messages": 16
+    },
+    "hip-diag02/01-hip12rowhcdeclog/native.private.log": {
+      "sha256": "63c1cd73badcf47f0c8a6cd819a2555368752255169cc1bb5f834c965f6a01fc",
+      "t4_nodes_sorted": [
+        465,
+        492,
+        493,
+        501
+      ],
+      "fallback_means_61_segments": [
+        7.62
+      ],
+      "all_classic_fallback_messages": 4
+    }
+  },
+  "arms": {
+    "hip-seg01/00-ten/matched.private.json": {
+      "sha256": "31ddce48f0936a1ba07cfbbc8bcee683b07941a744e87085a3aff9f21f3ca2b4",
+      "base": "ten",
+      "extra": {},
+      "config_sha256": "7196f3880e536078b4b3b5725d8121bddb34eb27db248d1ad7b2adbf4acbd517",
+      "tg_tps": 154.98779819712138,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          68,
+          15.075279411764704
+        ],
+        "3": [
+          1,
+          18.4
+        ],
+        "4": [
+          242,
+          18.470690082644627
+        ],
+        "5": [
+          3,
+          22.295
+        ],
+        "6": [
+          43,
+          22.69293023255814
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          78,
+          26.982935897435897
+        ]
+      }
+    },
+    "hip-seg01/01-hip12tenseg/matched.private.json": {
+      "sha256": "cd34fcc9cae241608cb345054273c3bb1005aaa2d1d2fd737392f64133ae60ee",
+      "base": "ten",
+      "extra": {
+        "DEBUG_HIP_GRAPH_SEGMENT_SCHEDULING": "2"
+      },
+      "config_sha256": "1f7f7f84b30eb1b8163958e0df7f26c11bf72f3071471cd73b5f8c808dd40af6",
+      "tg_tps": 165.44215372510658,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          2,
+          13.9565
+        ],
+        "2": [
+          41,
+          14.045878048780487
+        ],
+        "3": [
+          4,
+          18.367
+        ],
+        "4": [
+          260,
+          16.894692307692306
+        ],
+        "5": [
+          3,
+          22.295
+        ],
+        "6": [
+          47,
+          20.43608510638298
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          78,
+          24.718692307692308
+        ]
+      }
+    },
+    "hip-seg01/02-hip12rowhcseg/matched.private.json": {
+      "sha256": "41441b057cdb70cf750d7b30ec3b9f53182e0c1924337327f2ec7453c30e8302",
+      "base": "rowhc",
+      "extra": {
+        "DEBUG_HIP_GRAPH_SEGMENT_SCHEDULING": "2"
+      },
+      "config_sha256": "e453011be6b1b309aabb7d180e7d6e230b12547c56cbd9070af3cd5d2c9bb1f8",
+      "tg_tps": 163.45224589268457,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          2,
+          13.6965
+        ],
+        "2": [
+          41,
+          14.49829268292683
+        ],
+        "3": [
+          4,
+          18.389
+        ],
+        "4": [
+          262,
+          17.123232824427483
+        ],
+        "5": [
+          3,
+          22.244
+        ],
+        "6": [
+          45,
+          20.708911111111114
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          78,
+          25.10867948717949
+        ]
+      }
+    },
+    "hip-seg01/03-rowhc/matched.private.json": {
+      "sha256": "ce2d2c15a92bab1523fdeed58f11320a8a6f9be14e3130179909c6d69e25851c",
+      "base": "rowhc",
+      "extra": {},
+      "config_sha256": "03c1182566ed7016344a9f35ab81e849041178ee069b187c17a93b085b99e391",
+      "tg_tps": 162.40136934830713,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          2,
+          13.8915
+        ],
+        "2": [
+          43,
+          14.660627906976744
+        ],
+        "3": [
+          4,
+          18.379
+        ],
+        "4": [
+          260,
+          17.36753846153846
+        ],
+        "5": [
+          3,
+          22.258
+        ],
+        "6": [
+          44,
+          21.013863636363638
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          79,
+          24.818265822784806
+        ]
+      }
+    },
+    "hip-seg01/04-hip12rowhcclassic/matched.private.json": {
+      "sha256": "f17a1f2f722db8b8682c18c26bc163865022fafa7e454c87e0821ae939387e79",
+      "base": "rowhc",
+      "extra": {
+        "DEBUG_HIP_GRAPH_SEGMENT_SCHEDULING": "0"
+      },
+      "config_sha256": "fa5412092b84a2380970198a7a753bf3b4a3f0c23ea2d6c52608ad2fa03dfb94",
+      "tg_tps": 151.75009996391546,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          53,
+          15.913490566037737
+        ],
+        "3": [
+          2,
+          19.42
+        ],
+        "4": [
+          259,
+          18.743891891891895
+        ],
+        "5": [
+          3,
+          24.36
+        ],
+        "6": [
+          40,
+          22.977200000000003
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          78,
+          27.34797435897436
+        ]
+      }
+    },
+    "hip-seg01/05-hip12tenclassic/matched.private.json": {
+      "sha256": "ed216c998fdfbec26200f529e922669382f0d78813bae9434bf9bb0535b18352",
+      "base": "ten",
+      "extra": {
+        "DEBUG_HIP_GRAPH_SEGMENT_SCHEDULING": "0"
+      },
+      "config_sha256": "56ff222a6aba03a58ffc878efd539186b930b51d7969e2f8b9ac78573b41bd40",
+      "tg_tps": 154.44015444015443,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          61,
+          15.456983606557376
+        ],
+        "3": [
+          2,
+          19.45
+        ],
+        "4": [
+          250,
+          18.470724
+        ],
+        "5": [
+          3,
+          24.102999999999998
+        ],
+        "6": [
+          41,
+          22.651512195121953
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          78,
+          26.804833333333335
+        ]
+      }
+    },
+    "hip-seg01/06-hip12tenbatch/matched.private.json": {
+      "sha256": "6952ed0a0a296e1129c0df5d77ff2dba3dda58e34bd55b83a24978bdc486798b",
+      "base": "ten",
+      "extra": {
+        "DEBUG_HIP_GRAPH_BATCH_SIZE": "32"
+      },
+      "config_sha256": "4f4c6759b7b7a5802d8f92eba02c6185606f88f3c87be128545565dc407d160f",
+      "tg_tps": 154.83357380964227,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          52,
+          15.319942307692308
+        ],
+        "3": [
+          2,
+          18.354
+        ],
+        "4": [
+          261,
+          18.415026819923373
+        ],
+        "5": [
+          3,
+          22.331
+        ],
+        "6": [
+          37,
+          22.6517027027027
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          79,
+          26.98003797468354
+        ]
+      }
+    },
+    "hip-seg01/07-hip12rowhcbatch/matched.private.json": {
+      "sha256": "13c2bb71b46404c365d9bc9e6cb886afaed3c540e47eeb14b2d6336f5593ef31",
+      "base": "rowhc",
+      "extra": {
+        "DEBUG_HIP_GRAPH_BATCH_SIZE": "32"
+      },
+      "config_sha256": "e1048cfb46dd7e81f3c9b35809b4aaf6af8da82c7bae6341c4408bef91a04222",
+      "tg_tps": 160.66745141771472,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          3,
+          13.830666666666666
+        ],
+        "2": [
+          40,
+          14.959025
+        ],
+        "3": [
+          4,
+          18.377
+        ],
+        "4": [
+          265,
+          17.359932075471697
+        ],
+        "5": [
+          3,
+          22.308000000000003
+        ],
+        "6": [
+          44,
+          20.97547727272727
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          78,
+          25.527307692307694
+        ]
+      }
+    },
+    "hip-seg01/08-rowhc/matched.private.json": {
+      "sha256": "22364f1f7701e6767284189f3968ec63424e1ac95dedf02170ed4dba233a0624",
+      "base": "rowhc",
+      "extra": {},
+      "config_sha256": "03c1182566ed7016344a9f35ab81e849041178ee069b187c17a93b085b99e391",
+      "tg_tps": 161.00326973221306,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          2,
+          13.876999999999999
+        ],
+        "2": [
+          42,
+          14.790166666666668
+        ],
+        "3": [
+          4,
+          18.437
+        ],
+        "4": [
+          259,
+          17.39426254826255
+        ],
+        "5": [
+          3,
+          22.320000000000004
+        ],
+        "6": [
+          47,
+          21.00404255319149
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          78,
+          25.671141025641028
+        ]
+      }
+    },
+    "hip-seg01/09-ten/matched.private.json": {
+      "sha256": "646665a36306758bea4d58d556ad1a42c5cd9553da70dae12fe145b8d1252546",
+      "base": "ten",
+      "extra": {},
+      "config_sha256": "7196f3880e536078b4b3b5725d8121bddb34eb27db248d1ad7b2adbf4acbd517",
+      "tg_tps": 153.36093041592747,
+      "warm_generated": 1556,
+      "ids_and_prefix_exact": true,
+      "verify_commit_emit_noninitial_ms": {
+        "1": [
+          0,
+          null
+        ],
+        "2": [
+          53,
+          15.31979245283019
+        ],
+        "3": [
+          3,
+          18.488
+        ],
+        "4": [
+          257,
+          18.47782879377432
+        ],
+        "5": [
+          2,
+          22.285
+        ],
+        "6": [
+          48,
+          22.6228125
+        ],
+        "7": [
+          0,
+          null
+        ],
+        "8": [
+          74,
+          27.18956756756757
+        ]
+      }
+    }
+  },
+  "image": "sha256:bccb7ee7e7a78274519db9a43ba63c34ddd2e74bb60f8764a8f50aaee1f2c646",
+  "source_commit": "af8dde77e56298eafe00fb91f5395533d63d349b",
+  "elf_sha256": "581580aadb3fbeec08cd3a6b1883e60e7cd6257a738f62bcdaa001c8c3a959d9",
+  "e12_input_corpus": "41fd6753d362972684d2b3ef12f4835f9ca9a3dcf6359062d89e1f572a784eb7",
+  "legend": "rowhc: R11 settings; ten: R10 joint. Noninitial timing pairs [count, mean ms], dynamic width choice. Debug setting 2 forces segmentation where supported, 0 classic; unset heuristic. No threshold transfer to unpinned versions."
+}

@@ -1,0 +1,313 @@
+{
+  "scope": "B8 diagnostic 746675b4 vs Dymoo control on same ELF, one advanced run each, 8192 low. Failed efforts excluded from prices. Dari uses shared history. No suite TTCR. No qualification.",
+  "wide": {
+    "dymoo": {
+      "run_sha256": "0b161627c54bc29bae2e7e32b83b2d43f322b1471b10819bb4e77e4e3c406543",
+      "identity": {
+        "config_sha256": "79a308b75947534151338235df073fa7e8b51090308b72bab467bcb858c1032b",
+        "elf_sha256": "64fe59d3a7a362d9aad0ff0629d56ec18a84527cc69c3e4780515812e72c8db3",
+        "source_commit": "746675b48219f89f400552546c81b5321de90d22"
+      },
+      "equal_trajectory": 4,
+      "equal_artifact": 4,
+      "tasks": {
+        "prefix-arena": {
+          "status": "success",
+          "ttcr_s": 111.26290876092389,
+          "engine_generated": 14254,
+          "decode_ms": 90215.0,
+          "prefill_ms": 12502.6,
+          "fresh_tokens": 10630,
+          "reused_tokens": 63041,
+          "draft_accepted": 9550,
+          "draft_offered": 15010
+        },
+        "spec-journal": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 8298,
+          "decode_ms": 51943.399999999994,
+          "prefill_ms": 7394.8,
+          "fresh_tokens": 4376,
+          "reused_tokens": 4774,
+          "draft_accepted": 5567,
+          "draft_offered": 8855
+        },
+        "batch-plan": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 8457,
+          "decode_ms": 54902.399999999994,
+          "prefill_ms": 9271.6,
+          "fresh_tokens": 8541,
+          "reused_tokens": 22217,
+          "draft_accepted": 5513,
+          "draft_offered": 9057
+        },
+        "trace-rollup": {
+          "status": "success",
+          "ttcr_s": 96.08306481793988,
+          "engine_generated": 13904,
+          "decode_ms": 76562.40000000001,
+          "prefill_ms": 9266.5,
+          "fresh_tokens": 11503,
+          "reused_tokens": 86749,
+          "draft_accepted": 10198,
+          "draft_offered": 14446
+        }
+      },
+      "solved_only": {
+        "engine_generated": 28158,
+        "decode_ms": 166777.40000000002,
+        "prefill_ms": 21769.1,
+        "ttcr_s": 207.34597357886378,
+        "draft_accepted": 19748,
+        "draft_offered": 29456,
+        "tps": 168.8358254775527,
+        "windows": 8410,
+        "yield": 3.348156956004756
+      }
+    },
+    "inco": {
+      "run_sha256": "2062c52335aadc7ae95737eadb2ad62262c4b03ebcfc6aa13f3f79ccbc48b304",
+      "identity": {
+        "config_sha256": "f8a8911e7896ff63d495929217b8c03b1aff6392fa85ec7f2986b18d4de76d7d",
+        "elf_sha256": "64fe59d3a7a362d9aad0ff0629d56ec18a84527cc69c3e4780515812e72c8db3",
+        "source_commit": "746675b48219f89f400552546c81b5321de90d22"
+      },
+      "equal_trajectory": 3,
+      "equal_artifact": 4,
+      "tasks": {
+        "prefix-arena": {
+          "status": "success",
+          "ttcr_s": 109.67730719898827,
+          "engine_generated": 14254,
+          "decode_ms": 89708.9,
+          "prefill_ms": 12383.5,
+          "fresh_tokens": 10630,
+          "reused_tokens": 63041,
+          "draft_accepted": 9605,
+          "draft_offered": 15307
+        },
+        "spec-journal": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 8298,
+          "decode_ms": 51572.899999999994,
+          "prefill_ms": 7406.9,
+          "fresh_tokens": 4376,
+          "reused_tokens": 4774,
+          "draft_accepted": 5591,
+          "draft_offered": 8825
+        },
+        "batch-plan": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 8457,
+          "decode_ms": 54553.7,
+          "prefill_ms": 9254.1,
+          "fresh_tokens": 8541,
+          "reused_tokens": 22217,
+          "draft_accepted": 5526,
+          "draft_offered": 8966
+        },
+        "trace-rollup": {
+          "status": "success",
+          "ttcr_s": 93.6920928399777,
+          "engine_generated": 13837,
+          "decode_ms": 75386.2,
+          "prefill_ms": 9013.1,
+          "fresh_tokens": 11503,
+          "reused_tokens": 86749,
+          "draft_accepted": 10174,
+          "draft_offered": 14385
+        }
+      },
+      "solved_only": {
+        "engine_generated": 28091,
+        "decode_ms": 165095.09999999998,
+        "prefill_ms": 21396.6,
+        "ttcr_s": 203.36940003896598,
+        "draft_accepted": 19779,
+        "draft_offered": 29692,
+        "tps": 170.1504163357968,
+        "windows": 8312,
+        "yield": 3.3795717035611164
+      }
+    },
+    "ocean": {
+      "run_sha256": "e9292ee75b67e9805eed74188948b3fb156cf0c7f8a0134d220e247d6e7ec988",
+      "identity": {
+        "config_sha256": "c8a5bc89830cb1a96282a9a497e675c200d9e95a4a4f0fbceba66c4f7404a562",
+        "elf_sha256": "64fe59d3a7a362d9aad0ff0629d56ec18a84527cc69c3e4780515812e72c8db3",
+        "source_commit": "746675b48219f89f400552546c81b5321de90d22"
+      },
+      "equal_trajectory": 2,
+      "equal_artifact": 4,
+      "tasks": {
+        "prefix-arena": {
+          "status": "success",
+          "ttcr_s": 111.22541280603036,
+          "engine_generated": 14254,
+          "decode_ms": 90782.2,
+          "prefill_ms": 12384.1,
+          "fresh_tokens": 10630,
+          "reused_tokens": 63041,
+          "draft_accepted": 9493,
+          "draft_offered": 14918
+        },
+        "spec-journal": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 8294,
+          "decode_ms": 51903.0,
+          "prefill_ms": 4106.2,
+          "fresh_tokens": 4376,
+          "reused_tokens": 4774,
+          "draft_accepted": 5551,
+          "draft_offered": 8629
+        },
+        "batch-plan": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 8457,
+          "decode_ms": 55229.0,
+          "prefill_ms": 9270.8,
+          "fresh_tokens": 8541,
+          "reused_tokens": 22217,
+          "draft_accepted": 5481,
+          "draft_offered": 8918
+        },
+        "trace-rollup": {
+          "status": "success",
+          "ttcr_s": 94.46956766699441,
+          "engine_generated": 13727,
+          "decode_ms": 75902.3,
+          "prefill_ms": 9019.5,
+          "fresh_tokens": 11503,
+          "reused_tokens": 86749,
+          "draft_accepted": 9994,
+          "draft_offered": 14035
+        }
+      },
+      "solved_only": {
+        "engine_generated": 27981,
+        "decode_ms": 166684.5,
+        "prefill_ms": 21403.6,
+        "ttcr_s": 205.69498047302477,
+        "draft_accepted": 19487,
+        "draft_offered": 28953,
+        "tps": 167.86803811992118,
+        "windows": 8494,
+        "yield": 3.294207676006593
+      }
+    },
+    "dari": {
+      "run_sha256": "9ebc87c81c39f071c89db0a73d49baaafbf8d18c7c558adfd61539c76a1bf837",
+      "identity": {
+        "config_sha256": "badcf3e262bfa03e3e5d5367b16e851d0b51fd12fa6a24d39194da6b326ba221",
+        "elf_sha256": "64fe59d3a7a362d9aad0ff0629d56ec18a84527cc69c3e4780515812e72c8db3",
+        "source_commit": "746675b48219f89f400552546c81b5321de90d22"
+      },
+      "equal_trajectory": 1,
+      "equal_artifact": 3,
+      "tasks": {
+        "prefix-arena": {
+          "status": "success",
+          "ttcr_s": 107.96649076498579,
+          "engine_generated": 14248,
+          "decode_ms": 90998.7,
+          "prefill_ms": 9149.7,
+          "fresh_tokens": 10630,
+          "reused_tokens": 63041,
+          "draft_accepted": 9477,
+          "draft_offered": 15204
+        },
+        "spec-journal": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 8294,
+          "decode_ms": 52534.4,
+          "prefill_ms": 4111.0,
+          "fresh_tokens": 4376,
+          "reused_tokens": 4774,
+          "draft_accepted": 5495,
+          "draft_offered": 8639
+        },
+        "batch-plan": {
+          "status": "failure",
+          "ttcr_s": null,
+          "engine_generated": 12055,
+          "decode_ms": 76532.90000000001,
+          "prefill_ms": 9610.7,
+          "fresh_tokens": 10337,
+          "reused_tokens": 116490,
+          "draft_accepted": 8018,
+          "draft_offered": 12978
+        },
+        "trace-rollup": {
+          "status": "success",
+          "ttcr_s": 95.92959180707112,
+          "engine_generated": 13717,
+          "decode_ms": 77067.0,
+          "prefill_ms": 9036.6,
+          "fresh_tokens": 11503,
+          "reused_tokens": 86749,
+          "draft_accepted": 9900,
+          "draft_offered": 14295
+        }
+      },
+      "solved_only": {
+        "engine_generated": 27965,
+        "decode_ms": 168065.7,
+        "prefill_ms": 18186.300000000003,
+        "ttcr_s": 203.8960825720569,
+        "draft_accepted": 19377,
+        "draft_offered": 29499,
+        "tps": 166.39326168278237,
+        "windows": 8588,
+        "yield": 3.2562878435025615
+      }
+    }
+  },
+  "hc19_basic": {
+    "identity": {
+      "config_sha256": "bbba36b17e730c0182f9bb2354a4a3a66ca683aaacb75de7f830b93ec61434c0",
+      "elf_sha256": "8d26fbefbdbdb34e4b1fc5bedf557877d7ca8821e0bc2ff16e65f7e9da5c651c",
+      "source_commit": "f4b3c634814dd884d07bdc6abace02e2d0f39964"
+    },
+    "results": [
+      {
+        "task": "stream-usage",
+        "status": "success",
+        "reason": null,
+        "turns": 4
+      },
+      {
+        "task": "admission",
+        "status": "success",
+        "reason": null,
+        "turns": 5
+      },
+      {
+        "task": "cache-audit",
+        "status": "failure",
+        "reason": "turn_budget",
+        "turns": 12
+      },
+      {
+        "task": "retry-debug",
+        "status": "success",
+        "reason": null,
+        "turns": 6
+      }
+    ]
+  },
+  "hc19r1_median_component_us": {
+    "FLOW3": 40.2552825,
+    "paired_both": 32.4899685,
+    "early_up": 31.207468,
+    "local_norm": 30.6402185,
+    "down2": 35.5874545
+  }
+}

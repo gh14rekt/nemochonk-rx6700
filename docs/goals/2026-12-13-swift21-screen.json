@@ -1,0 +1,247 @@
+{
+  "scope": "R20 on four Vega20. Discriminators only, not qualified releases. Private measurements in amude:~/strata-rd/swift21-* and pp-screen-r1. Git archive/swift21-*.",
+  "qsa_stream_k": {
+    "commit": "7882bf4b",
+    "elf": "12d071bf4bc8b00a42dfae97c3cbdf1efddf4f18c5fa0c344b3989ed90f7f9b1",
+    "method": "K slices held in registers across both head sweeps, V loaded ahead. Scalar parity, masked pages, shuffled ids, output and fixed-cap scratch identical. VGPR 63 to 83, LDS 20224 unchanged, no spills.",
+    "contexts": [
+      2,
+      64,
+      65,
+      129,
+      1921,
+      2048,
+      2051,
+      65536
+    ],
+    "paired_us_control_stream": [
+      [
+        25.12,
+        24.64
+      ],
+      [
+        46.559,
+        45.28
+      ],
+      [
+        42.88,
+        41.76
+      ],
+      [
+        38.88,
+        37.76
+      ],
+      [
+        48.8,
+        52.16
+      ],
+      [
+        53.291,
+        55.68
+      ],
+      [
+        59.2,
+        62.08
+      ],
+      [
+        60.32,
+        63.68
+      ]
+    ],
+    "same_elf_native_abba_tokens_each": 2470,
+    "tg_ms": [
+      12678.2,
+      12716.8
+    ],
+    "wall_ms": [
+      19093.828,
+      19135.838
+    ],
+    "parity01.log": "a5198a2ecf4d90d244c4963221051eac7635b75a9a8fec9be8b141cd46374d35",
+    "warm01.log": "dd302bd95b2c4b3724d0558f60b98c9c8d1ee7c2707298d678f2e1b516e100c3"
+  },
+  "dymoo_track_b": {
+    "commit": "9f989edc",
+    "elf": "ed9030afb15140f6d80e2b628adff5866ca0938f3d40fe63077c540e7706def8",
+    "donor": "https://huggingface.co/dymoo/Qwen4-35B-A3B-DFlash2/tree/708b723b9230719d50621876677a5f0c99dd85eb/gguf",
+    "reference": "https://github.com/ggml-org/llama.cpp/blob/6790357d4f99d81e3ead72b4e7f64e33467d6066/src/models/qwen4exp.cpp#L512-L530",
+    "hc_mean_q8": "61d0cf4f264877d999c2963fc27a428859efa9906ffe0530d4a76c7d27219155",
+    "hc_mean_bf16": "f4ac4e9746960dbdbd56f9b82ef8a1cd71014499ce3c40c82c3a526e00e89892",
+    "hc_mean_ffnq4": "2c25a4495231a93586a6b0bea35a85ed6a6e43553450974a74c89bcf3e7a51d5",
+    "method": "Same direct BF16 to Q4_0 recipe for 20 FFN matrices, other 61 unchanged from Track B Q8. Sequential raw residual mean at entry 20/24/28/32/36, after previous write, including private early taps. Compare R20 attn_mix to hc_mean in same ELF. Original log validator rejected additional marker; require two Track B markers separately then verify original activation lines. Report only completed warm02 ABBA. Same output and prefix counts.",
+    "tokens_each": 2470,
+    "fresh_each": 5522,
+    "reused_each": 8252,
+    "windows": [
+      637,
+      724
+    ],
+    "accepted": [
+      1841,
+      1756
+    ],
+    "offered": [
+      2411,
+      2513
+    ],
+    "ask_ms": [
+      1226.01,
+      1302.0
+    ],
+    "tg_ms": [
+      12627.6,
+      13886.2
+    ],
+    "wall_ms": [
+      19043.759,
+      20332.999
+    ],
+    "prices_sha256": "c4432ac6e57331cc666cd51c0b15df291cd277a37765505d8112d60740cf1e32"
+  },
+  "hc": {
+    "method": "Eight pairs of archived T2 HC frames with 24 verified Swift matrices. Median of eight per-fixture paired HC+Q8 medians, 24 samples per arm per frame. R1 and R2 strict own staged, alias and post-timing replay pass. Relative L2 median of 32 mixed rows versus same-ELF FLOW3. Not a task accuracy metric.",
+    "r1": "77f894d2",
+    "r1_timing_sha256": "49230a29959a0183fd54db3c151fbb95f78990934afbb0e7a0432db4f8aad37b",
+    "r1_FLOW3_raw_both_us": [
+      40.3575,
+      30.8725,
+      37.3525
+    ],
+    "r2": "286d74c4",
+    "r2_timing_sha256": "1895ec2c588783c8159bcb7fe56ca33f0bc0fb76159ef4706a9c9d01f33c583f",
+    "arms": [
+      "FLOW3",
+      "local_norm",
+      "comp_high8",
+      "comp_down",
+      "comp_up",
+      "comp_up2"
+    ],
+    "r2_us": [
+      40.3425,
+      30.8175,
+      37.3175,
+      34.91,
+      33.235,
+      32.54
+    ],
+    "r2_rel_l2": [
+      0,
+      0.000557857,
+      0.00012291,
+      0.000462529,
+      0.000311686,
+      0.000311686
+    ],
+    "both_live": {
+      "commit": "41a0bcee",
+      "run_sha256": "e6474a2240cf4e7557751efdf5204fe36367534dbd7a4d37f5b4f5a55dd41996",
+      "successes": 3,
+      "attempts": 4,
+      "cache_audit": "turn_budget, 12 calls, no tool argument error, 2784 generated vs 1187 R20. Four owner admissions, 240 resident CTAs each."
+    },
+    "up_only_live": {
+      "commit": "e7a0793c",
+      "run_sha256": "97de79dade6086fd598650de7669b5bd3ca8d712e22017645ba674d4de79cc8f",
+      "successes": 3,
+      "attempts": 4,
+      "cache_audit": "turn_budget 12 calls, no tool argument error, 1653 generated. Four owners 20 banks each T1 vs T2 bitwise self-check PASS."
+    }
+  },
+  "width_model": {
+    "method": "Repeat Swift19 all-position Dymoo full draft-vocab teacher census with R20 solved even-width costs. Causal buckets updated only after verified symbols. Charge fresh ask after non-carried windows, 0.55 ms otherwise. Ignore initial, cap, target changes, first-use overhead and residual. No tuning. Controls use fresh price in decision. Carry variants credit expected first-pair rejection. No throughput inference.",
+    "arms": [
+      "base",
+      "carry",
+      "soft",
+      "soft_carry",
+      "risk",
+      "risk_carry",
+      "entropy",
+      "entropy_carry",
+      "mass",
+      "mass_carry",
+      "harmonic",
+      "harmonic_carry"
+    ],
+    "basic_ms": [
+      23441,
+      23430,
+      23335,
+      23270,
+      23617,
+      23338,
+      23388,
+      23400,
+      23360,
+      23330,
+      23366,
+      23322
+    ],
+    "advanced_ms": [
+      157395,
+      157780,
+      157085,
+      157058,
+      159074,
+      157742,
+      157090,
+      157478,
+      157060,
+      156849,
+      157173,
+      156800
+    ],
+    "base.actual": "76de7129d127ae61e33cba58aef5b0fa03887aa5361cf6ef8f6ad6c2d8c039fa",
+    "wide.actual": "a5e5c94fab92f856546757f0117b3980646e9af1e52b53911123f69706fd4050"
+  },
+  "shared": {
+    "method": "swift20-compose/fork21, actual R20 SHA and three settings ABCCBA; 2470 generated, 5522 fresh and 8252 reused per setting. Final compact assertion initially used stale arm name after prices.json write; checked offline across all three, all asks compact.",
+    "arms": [
+      "fork",
+      "serial",
+      "serial_reuse"
+    ],
+    "compact": [
+      632,
+      637,
+      636
+    ],
+    "tg_ms": [
+      12650.9,
+      13604.5,
+      13469.2
+    ],
+    "prices_sha256": "b0cdd14adb3a73c54d949ffe662ed4d59bfcf61e5fe109240d03765f24491a0e"
+  },
+  "fork_placement": {
+    "method": "Warm adaptive ABBA per change. 2470 generated, 5522 fresh and 8252 reused per arm. Replay compared Q8, hidden, scalar and shared output before timing PAIR2 and reuse.",
+    "router_first": [
+      "219f656a",
+      12642.9,
+      12961.2,
+      "f4c1dd2ae3a90f981ea95ff3fb5da8f51464ca39fb3680f6ca107f9d9d71d96d"
+    ],
+    "paired_grid": [
+      "bea563d6",
+      12670.2,
+      12742.6,
+      "fe5e71ecaa48b6eb8ed2c57c728b6e18e26c3858dede9516274c2d7a55b7b6a6"
+    ],
+    "plus_reuse": [
+      "bea563d6",
+      12733.2,
+      12826.8,
+      "2ad6088ee387bf9971dcdb65efb4ec174d5426709233ef9ec188f160603e1670"
+    ]
+  },
+  "sensitivity": {
+    "method": "swift21-prior/rescue.py R20 prices, all 28065 advanced positions, causal fixed margin prior with modeled independent rescue and damage. Expected cost propagated over exact observed next positions, fixed residual per symbol. Full vocabulary, not live compact. Approximate break-even from bisection; discrete policies, not guaranteed monotonic.",
+    "control_s": 160.433,
+    "zero_damage_needed_fraction": 0.4453,
+    "two_percent_damage_needed": 0.5454,
+    "zero_damage_top16_only": 0.8125,
+    "verifier_90pct_needed": 0.1431,
+    "rescue_py": "21fb310eaaa12f4a168f90bac34870fae0fea3dcb673ddb65c360eb9b96deba6"
+  }
+}
