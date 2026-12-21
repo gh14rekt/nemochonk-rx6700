@@ -48,16 +48,16 @@ __global__ __launch_bounds__(64) void attend_mqa(const float* q, const float* ca
 #pragma unroll
     for (int h = 0; h < group; ++h) {
         float m = mx[h];
-        m = fmaxf(m, __shfl_xor(m, 16, 64));
-        m = fmaxf(m, __shfl_xor(m, 32, 64));
+        m = fmaxf(m, nemo_wave::exchange(m, 16, 64));
+        m = fmaxf(m, nemo_wave::exchange(m, 32, 64));
         float mass = 0;
 #pragma unroll
         for (int r = 0; r < rounds; ++r) {
             p[r][h] = expf(p[r][h] - m);
             mass += p[r][h];
         }
-        mass += __shfl_xor(mass, 16, 64);
-        mass += __shfl_xor(mass, 32, 64);
+        mass += nemo_wave::exchange(mass, 16, 64);
+        mass += nemo_wave::exchange(mass, 32, 64);
         if (!lane) {
             partial[h*tiles*stride+dim] = m;
             partial[h*tiles*stride+dim+1] = mass;
@@ -84,8 +84,8 @@ __global__ __launch_bounds__(64) void attend_mqa(const float* q, const float* ca
 #pragma unroll
             for (int z = 0; z < 4; ++z) {
                 float a = acc[h][z];
-                a += __shfl_xor(a, 16, 64);
-                a += __shfl_xor(a, 32, 64);
+                a += nemo_wave::exchange(a, 16, 64);
+                a += nemo_wave::exchange(a, 32, 64);
                 if (lane < 16) partial[h*tiles*stride+d+64*j+z] = a;
             }
         }

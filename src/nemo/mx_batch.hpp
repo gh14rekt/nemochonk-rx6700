@@ -146,7 +146,7 @@ mx_project_batch(const void* __restrict__ weights, const unsigned* __restrict__ 
         for (int r = 0; r < 2; ++r) {
             float sum = v[i][r];
 #pragma unroll
-            for (int d = lanes/2; d; d >>= 1) sum += __shfl_xor(sum, d, 64);
+            for (int d = lanes/2; d; d >>= 1) sum += nemo_wave::exchange(sum, d, 64);
             if (!lane) y[slot[i]*rows + row+r] = Up ? activate(sum) : sum;
         }
     }

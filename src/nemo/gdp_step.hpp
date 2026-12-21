@@ -30,7 +30,7 @@ __global__ void quad_step(const float* state, const float* __restrict__ qkv,
         K_ADD(0x140); K_ADD(0x141); K_ADD(0x4e); K_ADD(0xb1);
 #undef K_ADD
 #else
-        for(int m=8;m;m>>=1) z+=__shfl_xor(z,m,16);
+        for(int m=8;m;m>>=1) z+=nemo_wave::exchange(z,m,16);
 #endif
         if(u==steps) out=z;
         else {

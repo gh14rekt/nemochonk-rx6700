@@ -7,7 +7,7 @@ constexpr int experts = 512, picks = 10, batch_capacity = max_rows;
 
 __device__ __forceinline__ float sum_wave(float v) {
 #pragma unroll
-    for (int d = 32; d; d >>= 1) v += __shfl_xor(v, d, 64);
+    for (int d = 32; d; d >>= 1) v += nemo_wave::exchange(v, d, 64);
     return v;
 }
 
@@ -182,7 +182,7 @@ __device__ __forceinline__ void select_row(const float* logits, const float* bia
     logw = fminf(logw, 0.f) - log1pf(expf(-fabsf(logw)));
     float mx = lane < picks ? logw : -__builtin_inff();
 #pragma unroll
-    for (int d = 8; d; d >>= 1) mx = fmaxf(mx, __shfl_xor(mx, d, 64));
+    for (int d = 8; d; d >>= 1) mx = fmaxf(mx, nemo_wave::exchange(mx, d, 64));
     float w = lane < picks ? expf(logw - mx) : 0.f;
     float total = sum_wave(w);
     if (lane < picks) weights[lane] = 3.16f * w / total;
@@ -342,7 +342,7 @@ __global__ void pack(const float* x, Packed* dst, int single) {
     int i = blockIdx.x * 64 + threadIdx.x;
     float v = x[i], m = fabsf(v);
 #pragma unroll
-    for (int d = 16; d; d >>= 1) m = fmaxf(m, __shfl_xor(m, d, 64));
+    for (int d = 16; d; d >>= 1) m = fmaxf(m, nemo_wave::exchange(m, d, 64));
     float z = m > 0.f ? v * (127.f / m) : 0.f;
     float h = nearbyintf(z);
     int l = single ? 0 : int(nearbyintf((z - h) * 254.f));
@@ -351,8 +351,8 @@ __global__ void pack(const float* x, Packed* dst, int single) {
     unsigned b = (unsigned(l) & 255u) << shift;
 #pragma unroll
     for (int d = 2; d; d >>= 1) {
-        a |= __shfl_xor(a, d, 64);
-        b |= __shfl_xor(b, d, 64);
+        a |= nemo_wave::exchange(a, d, 64);
+        b |= nemo_wave::exchange(b, d, 64);
     }
     if constexpr (plane) {
         using Row = ActivationRow<Blocks>;
@@ -449,7 +449,7 @@ __global__ void project(const void* weights, const int* ids, const float* x,
         v += block_dot<blocks, plane>(weights, base+b, x, packed, input, b);
     }
 #pragma unroll
-    for (int d = lanes/2; d; d >>= 1) v += __shfl_xor(v, d, 64);
+    for (int d = lanes/2; d; d >>= 1) v += nemo_wave::exchange(v, d, 64);
     if (lane == 0) y[k*rows + row] = up ? activate(v) : v;
 }
 
@@ -475,7 +475,7 @@ __device__ __forceinline__ unsigned unpack(unsigned q) {
 template<int Lanes>
 __device__ __forceinline__ float reduce(float v) {
     if constexpr (Lanes == 64) {
-        v += __shfl_xor(v, 32, 64);
+        v += nemo_wave::exchange(v, 32, 64);
         v += __int_as_float(__builtin_amdgcn_ds_swizzle(__float_as_int(v), (16 << 10) | 31));
         v += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(v), 0x128, 15, 15, false));
     }

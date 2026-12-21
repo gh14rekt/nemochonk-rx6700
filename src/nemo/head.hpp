@@ -16,7 +16,7 @@ struct SplitHead {
     } part[4];
     float* pinned=nullptr;
     top_detail::Best* best=nullptr;
-    SplitHead(Model& model, std::array<std::unique_ptr<Stage>,4>& stages) {
+    SplitHead(Model& model, std::vector<std::unique_ptr<Stage>>& stages) {
         constexpr size_t bytes=size_t(rows)*width/32*sizeof(QBlock);
         if (model.bytes("output.weight")!=4*bytes) throw std::runtime_error("invalid head");
         auto* raw=static_cast<const unsigned char*>(model.data("output.weight"));
@@ -165,7 +165,7 @@ struct DraftHead {
         }
     }
     void* shortw[parts]={};
-    DraftHead(Model& model, std::array<std::unique_ptr<Stage>,4>& stages) {
+    DraftHead(Model& model, std::vector<std::unique_ptr<Stage>>& stages) {
         constexpr size_t row=width/32*sizeof(QBlock);
         if (model.bytes("output.weight")!=size_t(vocab)*row) throw std::runtime_error("invalid head");
         auto* raw=static_cast<const unsigned char*>(model.data("output.weight"));

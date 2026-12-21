@@ -12,7 +12,7 @@ constexpr int conv_waves = qk_waves + steps * heads;
 __device__ __forceinline__ float sum64(float x) {
 #pragma unroll
     for (int mask = 32; mask; mask >>= 1)
-        x += __shfl_xor(x, mask, 64);
+        x += nemo_wave::exchange(x, mask, 64);
     return x;
 }
 
@@ -120,7 +120,7 @@ template<bool dpp, bool folded = false>
 __device__ __forceinline__ float row_sum(float x) {
 #if defined(__gfx906__)
     if constexpr (dpp) {
-        if constexpr (!folded) x += __shfl_xor(x, 32, 64);
+        if constexpr (!folded) x += nemo_wave::exchange(x, 32, 64);
         x += __int_as_float(__builtin_amdgcn_ds_swizzle(__float_as_int(x), (16 << 10) | 31));
         x += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(x), 0x140, 15, 15, false));
         x += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(x), 0x141, 15, 15, false));
@@ -132,7 +132,7 @@ __device__ __forceinline__ float row_sum(float x) {
     if constexpr (folded) {
 #pragma unroll
         for (int mask = 16; mask; mask >>= 1)
-            x += __shfl_xor(x, mask, 64);
+            x += nemo_wave::exchange(x, mask, 64);
         return x;
     }
     return sum64(x);

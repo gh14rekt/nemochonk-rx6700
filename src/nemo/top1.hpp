@@ -10,7 +10,7 @@ __device__ Best better(Best a, Best b) {
 __device__ Best fold(Best a) {
 #pragma unroll
     for (int d=32;d;d>>=1)
-        a=better(a,{__shfl_xor(a.score,d,64),__shfl_xor(a.id,d,64)});
+        a=better(a,{nemo_wave::exchange(a.score,d,64),nemo_wave::exchange(a.id,d,64)});
     return a;
 }
 __global__ void reduce(const float* raw, Best* out) {

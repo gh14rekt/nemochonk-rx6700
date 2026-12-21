@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 3.24)
+# Independent from Qwen, CUDA compatibility and FetchContent. Use the local
+# HIP compiler driver directly, including on Debian's split ROCm layout.
+project(nemo_hip LANGUAGES CXX)
+set(NEMO_ARCH "gfx1031" CACHE STRING "HIP device; gfx1031 or gfx906")
+if(NOT NEMO_ARCH MATCHES "^(gfx1031|gfx906)$")
+  message(FATAL_ERROR "Choose gfx906 or gfx1031")
+endif()
+if(NOT CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+  message(FATAL_ERROR "Set CXX to a HIP-capable clang++")
+endif()
+add_executable(strata-nemo main.hip)
+set_source_files_properties(main.hip PROPERTIES LANGUAGE CXX COMPILE_FLAGS "-x hip")
+target_compile_features(strata-nemo PRIVATE cxx_std_17)
+target_compile_definitions(strata-nemo PRIVATE NEMO_TARGET_ARCH="${NEMO_ARCH}")
+target_compile_options(strata-nemo PRIVATE -O3 --offload-arch=${NEMO_ARCH} -mwavefrontsize64)
+target_include_directories(strata-nemo PRIVATE ../../include)
+target_link_options(strata-nemo PRIVATE --hip-link --offload-arch=${NEMO_ARCH} -pthread)

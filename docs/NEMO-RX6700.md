@@ -1,0 +1,47 @@
+# NemoChonk Nano on RX 6700
+
+This branch is based on 0FL01/GCNStrata at `aaf5fdb8735476f2767ac3ed8e02ee914475c8ab`. The port is scoped to the native `strata-nemo` text executable. It uses the HIP runtime and system compiler already on the host. The standalone build has no FetchContent or package installation.
+
+## Build and validate the model
+
+```sh
+CXX=/usr/lib/llvm-21/bin/clang++ cmake -S src/nemo -B build-rx-tested -DNEMO_ARCH=gfx1031
+cmake --build build-rx-tested --target strata-nemo
+export NEMO_MTP_FILE=/models/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf
+export NEMO_MTP=1 NEMO_BRANCH=1 NEMO_SPLIT_HEAD=1
+MODEL=/models/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf
+build-rx-tested/strata-nemo "$MODEL" 200704 --plan 6
+```
+
+The last command checks the GGUFs and prints a CPU-side estimate. It does not allocate GPU memory. Shards must have their standard suffixes and be in one directory. The firmware and runtime must expose real gfx1031 identities. No gfx override is needed. The older gfx906 build remains selectable with `-DNEMO_ARCH=gfx906`.
+
+The model adapter understands the original mistral5 Nano layout and the llama.cpp nemochonk Nano export with Q8_0 matrices, MXFP4 expert banks and FP32 control weights. It checks geometry, vocabulary, per-file extents, duplicate names, each tensor shape and all expected types. It expands four dense sublayers, splits the combined GDP convolution and restores head-major ordering for K, V, beta and their convolution rows. It converts the folded residual and decay parameters to the input of the graph's existing nonlinearities. FP32 indexer rows use their own projection kernel. A separate MTP file must agree on tokenizer, output and embedding weights. Other GGUF architectures and quantization layouts are outside this adapter.
+
+## Tested six-device profile
+
+Use the environment above, then apply these variables to the native process. The six visible GPUs must be the RX 6700 cards in pipeline order. Start from an environment without other NEMO switches. Most switches use presence as the enable condition, even if set to zero.
+
+```sh
+export NEMO_WIDE=1 NEMO_MX_PLANE=1 NEMO_TOP1=1 NEMO_MX_BATCH=1 NEMO_BALANCE=1
+export NEMO_DSA_FUSE=1 NEMO_GDP_FUSE=1 NEMO_CHAIN=1 NEMO_CHUNK=4096
+export NEMO_PIPE_KV=1 NEMO_DSA_TILE=1 NEMO_DSA_MQA=4 NEMO_Q8_FAST=2
+export NEMO_FORK=1 NEMO_CUTS=9,15,21,27,34
+build-rx-tested/strata-nemo "$MODEL" 200704
+```
+
+The engine reads token IDs over stdin. `P` followed by input IDs submits a prompt. Send `C` for each `MORE` until the engine replies `OK`. `S 0 1 1 42` requests a greedy token, `R` resets and `Q` exits. To use the simpler two-token MTP profile, unset the extra switches from `NEMO_CHAIN` through `NEMO_CUTS` in the second block. The manual schedule leaves around 130 MiB free on the busiest device at startup on the tested host. Keep other GPU clients off these devices.
+
+Omit `NEMO_CUTS` for automatic allocation. Estimates include weights, cache and the main workspace and exclude some transient buffers, context overhead and allocator rounding. The four equal vocabulary shards stay on devices 0–3 when split. The target uses all visible devices. The three-token speculation schedule keeps stages 0–2 for proposals and runs the rest as a sequential tail. Use the regular head for fewer than four devices. Planning with fewer GPUs does not imply the model will fit.
+
+## Device checks and limits
+
+```sh
+/usr/lib/llvm-21/bin/clang++ -O3 -std=c++17 -x hip --offload-arch=gfx1031 -mwavefrontsize64 tools/nemo_oracle/wave64.hip -o build-rx-tested/wave64-test
+build-rx-tested/wave64-test
+```
+
+On these GPUs, forcing wave64 alone yielded two incorrect half-wave reductions. The port exchanges values across 32-lane boundaries using wave-local LDS slots. The test covers all six devices, five workgroup sizes and several data types.
+
+Leave `NEMO_Q8I` unset. The original integer activation warmup aborted with invalid ISA, including a reduced-panel experiment. The RX build now rejects that option before starting HIP. Leave `NEMO_DSA_RADIX` unset in this profile. One experiment combining radix selection, larger chunks and other options failed at 16K. Its precise cause was not isolated. The RX build now takes the general sparse selection path beyond 8192 instead of the large resident specialization. The upstream production JSON forces different options and was not qualified for this port.
+
+The test used the native executable with network namespaces and read-only weights. No HTTP service was installed. A 200704-token allocation has been tested with prompts up to 16384 tokens. Full-window correctness and performance have not been established.

@@ -37,7 +37,7 @@ inline std::vector<unsigned char> convert(const void* raw, size_t bytes, size_t 
 __device__ __forceinline__ void digits(F a, unsigned& h, float& scale) {
     float m = fmaxf(fmaxf(fabsf(a[0]), fabsf(a[1])), fmaxf(fabsf(a[2]), fabsf(a[3])));
 #pragma unroll
-    for (int d = 4; d; d >>= 1) m = fmaxf(m, __shfl_xor(m, d, 64));
+    for (int d = 4; d; d >>= 1) m = fmaxf(m, nemo_wave::exchange(m, d, 64));
     const float inv = m > 0.f ? 127.f / m : 0.f;
     h = 0;
 #pragma unroll
@@ -86,7 +86,7 @@ __device__ __forceinline__ void panel_rows(const I* __restrict__ w, const F* __r
 #pragma unroll
     for (int t = 0; t < T; ++t) {
 #pragma unroll
-        for (int d = P / 2; d; d >>= 1) z[t] += __shfl_xor(z[t], d, 64);
+        for (int d = P / 2; d; d >>= 1) z[t] += nemo_wave::exchange(z[t], d, 64);
         if (!L && token + t < n) y[(token + t) * M + r] = z[t];
     }
 }
@@ -145,7 +145,7 @@ prefetch(const I* __restrict__ w, const F* __restrict__ x, float* __restrict__ y
         }
     }
 #pragma unroll
-    for (int d = 16; d; d /= 2) z += __shfl_xor(z, d, 64);
+    for (int d = 16; d; d /= 2) z += nemo_wave::exchange(z, d, 64);
     if (!l) y[row] = Op::out(z);
 }
 template<int K, int W, int P, class Op = Plain>
@@ -185,7 +185,7 @@ __device__ __forceinline__ float scatter(float* v, int l) {
     } else {
         float z = v[0];
 #pragma unroll
-        for (int i = G / 2; i; i /= 2) z += __shfl_xor(z, i, 64);
+        for (int i = G / 2; i; i /= 2) z += nemo_wave::exchange(z, i, 64);
         return z;
     }
 }

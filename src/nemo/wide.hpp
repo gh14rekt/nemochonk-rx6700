@@ -47,8 +47,8 @@ __global__ void wide_norm(const float* __restrict__ r, const float* __restrict__
         }
     }
     for (int d=32; d; d>>=1) {
-        ss += __shfl_down(ss,d,64);
-        if constexpr (Dual) sc += __shfl_down(sc,d,64);
+        ss += nemo_wave::down(ss,d,64);
+        if constexpr (Dual) sc += nemo_wave::down(sc,d,64);
     }
     if (!(tid%64)) {
         sums[tid/64]=ss;
@@ -111,8 +111,8 @@ __global__ void update_norm(float* __restrict__ r, const float* __restrict__ u, 
         }
     }
     for (int d=32; d; d>>=1) {
-        ss += __shfl_down(ss,d,64);
-        if constexpr (Dual) sc += __shfl_down(sc,d,64);
+        ss += nemo_wave::down(ss,d,64);
+        if constexpr (Dual) sc += nemo_wave::down(sc,d,64);
     }
     if (!(tid%64)) {
         sums[tid/64]=ss;

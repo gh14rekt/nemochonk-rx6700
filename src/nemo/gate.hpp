@@ -67,7 +67,7 @@ __global__ void pack_input(const float* x, Quad* packed) {
 // Only lane zero is consumed. After XOR32/16, row rotate 8 and row
 // shift left 4 supply exactly XOR8/4 to the live low lanes of each row.
 __device__ __forceinline__ float reduce(float v) {
-    v += __shfl_xor(v, 32, 64);
+    v += nemo_wave::exchange(v, 32, 64);
     v += __int_as_float(__builtin_amdgcn_ds_swizzle(__float_as_int(v), (16 << 10) | 31));
     v += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(v), 0x128, 15, 15, false));
     v += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(v), 0x104, 15, 15, false));
@@ -95,7 +95,7 @@ __device__ __forceinline__ float reduce_quads(Quad v) {
     // Original XOR2,1 within a quad, then (wave0+wave1)+(wave2+wave3).
     float r = (v[0]+v[2]) + (v[1]+v[3]);
     r += __int_as_float(__builtin_amdgcn_ds_swizzle(__float_as_int(r), (16 << 10) | 31));
-    return r + __shfl_xor(r, 32, 64);
+    return r + nemo_wave::exchange(r, 32, 64);
 }
 
 // Broadcast the maximum to every lane. The mirrors exchange whole groups

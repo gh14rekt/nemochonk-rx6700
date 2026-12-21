@@ -35,7 +35,7 @@ __global__ void masses(const float* scores, double* out, const top_detail::Best*
 #pragma unroll
     for (int j=0;j<4;++j) sum+=weight(scores[b*tile+j*64+lane],peak,temp);
 #pragma unroll
-    for (int d=32;d;d>>=1) sum+=__shfl_down(sum,d,64);
+    for (int d=32;d;d>>=1) sum+=nemo_wave::down(sum,d,64);
     if (!lane) out[b]=sum;
 }
 
@@ -50,10 +50,10 @@ __global__ void choose(const float* scores, int* result, const top_detail::Best*
     for (int j=0;j<4;++j) sum+=w[j]=weight(scores[lane*4+j],peak,temp);
 #pragma unroll
     for (int d=1;d<64;d*=2) {
-        double left=__shfl_up(sum,d,64);
+        double left=nemo_wave::up(sum,d,64);
         if (lane>=d) sum+=left;
     }
-    double prefix=__shfl_up(sum,1,64);
+    double prefix=nemo_wave::up(sum,1,64);
     if (!lane) prefix=0;
     int id=tile;
 #pragma unroll
@@ -64,7 +64,7 @@ __global__ void choose(const float* scores, int* result, const top_detail::Best*
     }
 #pragma unroll
     for (int d=32;d;d>>=1) {
-        int other=__shfl_down(id,d,64);
+        int other=nemo_wave::down(id,d,64);
         if (other<id) id=other;
     }
     if (!lane) *result=id;

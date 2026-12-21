@@ -71,7 +71,7 @@ class Tekken:
     def __init__(self, path):
         with open(path, 'rb') as file:
             meta = metadata(file)
-        if meta.get('tokenizer.ggml.pre') != 'tekken':
+        if meta.get('tokenizer.ggml.pre') not in ('tekken', 'tekken-num3'):
             raise ValueError('expected Tekken GGUF')
         tokens = meta['tokenizer.ggml.tokens']
         self.count = meta.get('tokenizer.ggml.tekken_special_count', 1000)

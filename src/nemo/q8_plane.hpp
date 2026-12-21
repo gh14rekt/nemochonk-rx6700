@@ -74,7 +74,7 @@ __device__ __forceinline__ void project_rows(const Pair* __restrict__ q,
 #pragma unroll
     for (int r = 0; r < 2; ++r) {
         for (int delta = 32; delta; delta >>= 1)
-            acc[r] += __shfl_down(acc[r], delta, 64);
+            acc[r] += nemo_wave::down(acc[r], delta, 64);
         if (!lane) y[row+r] = acc[r];
     }
 }
@@ -95,8 +95,8 @@ const int fast_mode = [] {
 // gfx906: wave64, four 16-lane DPP rows. Only the low half of each
 // successive group feeds lane zero. Let LLVM schedule DPP hazards.
 __device__ __forceinline__ float reduce_first(float v) {
-    v += __shfl_down(v,32,64);
-    v += __shfl_down(v,16,64);
+    v += nemo_wave::down(v,32,64);
+    v += nemo_wave::down(v,16,64);
     v += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(v),0x128,15,15,false));
     v += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(v),0x104,15,15,false));
     v += __int_as_float(__builtin_amdgcn_mov_dpp(__float_as_int(v),0x4e,15,15,false));

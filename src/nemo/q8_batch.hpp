@@ -26,7 +26,7 @@ __device__ __forceinline__ void scatter_level(float (&v)[V], int lane) {
 #pragma unroll
     for (int i = 0; i < H; ++i) {
         const float send = upper ? v[i] : v[i+H], keep = upper ? v[i+H] : v[i];
-        v[i] = keep + __shfl_xor(send, D, 64);
+        v[i] = keep + nemo_wave::exchange(send, D, 64);
     }
 }
 
@@ -38,8 +38,8 @@ __device__ __forceinline__ float scatter_reduce(float (&v)[V], int lane) {
     scatter_level<8, 2>(v, lane);
     scatter_level<4, 1>(v, lane);
     float x = v[0];
-    x += __shfl_xor(x, 2, 64);
-    x += __shfl_xor(x, 1, 64);
+    x += nemo_wave::exchange(x, 2, 64);
+    x += nemo_wave::exchange(x, 1, 64);
     return x;
 }
 
@@ -135,7 +135,7 @@ project(const Pair* __restrict__ q,
                 sum = plane_detail::reduce_first(sum);
             } else {
                 for (int delta = 32; delta; delta >>= 1)
-                    sum += __shfl_down(sum, delta, 64);
+                    sum += nemo_wave::down(sum, delta, 64);
             }
             if (!lane) y[(first+t)*out + row+r] = sum;
         }

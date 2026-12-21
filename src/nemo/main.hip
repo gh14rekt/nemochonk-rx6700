@@ -1,4 +1,4 @@
-// Mistral 5 Nano, gfx906. One session owns the graph and its canonical prefix.
+// Mistral 5 Nano, wave64 HIP. One session owns the graph and its canonical prefix.
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
 #include <sys/mman.h>
@@ -29,7 +29,11 @@
 #include <string>
 #include <vector>
 #include <utility>
-#include "model.hpp"
+#include "placement.hpp"
+#ifndef NEMO_TARGET_ARCH
+#define NEMO_TARGET_ARCH "gfx906"
+#endif
+#include "wave64.hpp"
 #include "sampling.hpp"
 
 namespace nemo {
@@ -74,15 +78,17 @@ struct Layer {
     const void* get(const std::string& suffix) {
         auto key = prefix + suffix;
         const size_t n = model.bytes(key);
+        std::vector<uint8_t> staging;
+        const void* src=model.upload(key,staging);
         void* p = reserve(n);
         if (q8i::enabled && model.is_q8(key) && key != "token_embd.weight" && key != "output.weight") {
             const auto& shape = model.shape(key);
             if (shape.size() != 2) throw std::runtime_error("expected Q8 matrix: " + key);
-            const auto v = q8i::convert(model.data(key), n, shape[0], shape[1]);
+            const auto v = q8i::convert(src, n, shape[0], shape[1]);
             HIP_OK(hipMemcpy(p, v.data(), n, hipMemcpyHostToDevice));
             return p;
         }
-        HIP_OK(hipMemcpy(p, model.data(key), n, hipMemcpyHostToDevice));
+        HIP_OK(hipMemcpy(p, src, n, hipMemcpyHostToDevice));
         if (planes && model.is_q8(key) && key != "token_embd.weight") {
             const auto& shape = model.shape(key);
             if (shape.size() != 2) throw std::runtime_error("expected Q8 matrix: " + key);
@@ -123,7 +129,7 @@ __global__ void q8_rows(const QBlock* __restrict__ w, const float* __restrict__ 
         for (int j = 0; j < 8; ++j) dot = fmaf(float(b.q[off+j]), x[32*i+off+j], dot);
         acc = fmaf(__half2float(b.d), dot, acc);
     }
-    for (int d = 32; d; d >>= 1) acc += __shfl_down(acc, d, 64);
+    for (int d = 32; d; d >>= 1) acc += nemo_wave::down(acc, d, 64);
     if (!lane) out[row] = acc;
 }
 #include "q8_plane.hpp"
@@ -154,7 +160,7 @@ __global__ void norm(const float* r, const float* read, const float* gain, float
         a[j] = read ? logistic(read[0])*r[i]+logistic(read[1])*r[i+width]+logistic(read[2])*r[i+2*width] : r[i];
         ss += a[j]*a[j];
     }
-    for (int d=32; d; d>>=1) ss += __shfl_down(ss,d,64);
+    for (int d=32; d; d>>=1) ss += nemo_wave::down(ss,d,64);
     if (!(tid%64)) sums[tid/64]=ss;
     __syncthreads();
     float inv = rsqrtf((sums[0]+sums[1]+sums[2]+sums[3])/width + 1e-5f);
@@ -325,9 +331,6 @@ const bool use_branch = [] {
     const char* p = std::getenv("NEMO_BRANCH");
     return p && p[0]=='1' && !p[1];
 }();
-// Dense FFNs increase the outer stages' prefill time. Move one intact
-// expert bank inward from each end; the draft shares GPU 0 with the embedding.
-constexpr int cuts[] = {0,12,22,32,44}; // 6/8/8/6 routed banks
 const bool split_head=planes && !trace && std::getenv("NEMO_SPLIT_HEAD");
 // Single-token handoffs through pinned host memory with a kernel instead
 // of a copy-engine transfer (SDMA start latency dominates 36 KiB).
@@ -344,6 +347,7 @@ inline void move_rows(float* dst, const float* src, size_t floats, hipMemcpyKind
 }
 struct Stage {
     int device;
+    bool tail;
     hipStream_t stream{};
     Layer global;
     const bool fork_decode=std::getenv("NEMO_FORK")!=nullptr;
@@ -360,11 +364,15 @@ struct Stage {
     const QBlock* table=nullptr;
     const float *read=nullptr, *gain=nullptr;
     const void* head=nullptr;
-    Stage(Model& m, int d, int ctx): device(d), global(m,"",ctx) {
+    Stage(Model& m, int d, int ctx,const Placement& plan):
+        device(d),tail(d+1==int(plan.resident.size())),global(m,"",ctx) {
+        const auto& cuts=plan.cuts;
         select();
         hipDeviceProp_t prop{};
         HIP_OK(hipGetDeviceProperties(&prop,d));
-        if (std::string(prop.gcnArchName).substr(0,6)!="gfx906") throw std::runtime_error("expected gfx906");
+        std::string arch(prop.gcnArchName);
+        if (arch.substr(0,arch.find(':'))!=NEMO_TARGET_ARCH)
+            throw std::runtime_error("GPU "+std::to_string(d)+" reports "+arch+", expected " NEMO_TARGET_ARCH);
         HIP_OK(hipStreamCreateWithFlags(&stream,hipStreamNonBlocking));
         if (q8i::enabled) q8i::workspace(stream); // allocate before any request
         if (fork_decode) fork=std::make_unique<Fork>();
@@ -374,7 +382,7 @@ struct Stage {
         if (!d) ids=static_cast<int*>(global.reserve(tile_rows*sizeof(int)));
         if (!d) table=static_cast<const QBlock*>(global.get("token_embd.weight"));
         for (int i=cuts[d]; i<cuts[d+1]; ++i) blocks.push_back(std::make_unique<Block>(m,i,ctx,scratch,buf));
-        if (use_mtp && d<3) {
+        if (use_mtp && d<3 && !tail) {
             for (auto& b:blocks) {
                 auto& states=b->l.states;
                 if (!use_branch) {
@@ -389,7 +397,7 @@ struct Stage {
                 } else if (!states.empty()) throw std::runtime_error("unsupported branch state");
             }
         }
-        if (d==3) {
+        if (tail) {
             read=wide_read(global,"output_wide_read.weight"); gain=global.f32("output_norm.weight");
             hidden=global.alloc(tile_rows*width);
             if (!split_head) { head=global.get("output.weight"); logits=global.alloc(vocab); }
@@ -513,7 +521,7 @@ struct Stage {
         } else move_rows(r,input,size_t(n)*wide,hipMemcpyHostToDevice,s);
         for (auto& b : blocks) b->run(r,pos,n,s,n==1 ? fork.get() : nullptr,n==1 ? fused() : nullptr);
         flush(r,pending,s);
-        if (device!=3) move_rows(output,r,size_t(n)*wide,hipMemcpyDeviceToHost,s);
+        if (!tail) move_rows(output,r,size_t(n)*wide,hipMemcpyDeviceToHost,s);
         else {
             if (output) {
                 wide_input(r,read,gain,hidden,s,n);
@@ -553,7 +561,8 @@ const bool state_test=[] {
 }();
 struct Session {
     int ctx;
-    std::array<std::unique_ptr<Stage>,4> stages;
+    int devices=0, last_gpu=0;
+    std::vector<std::unique_ptr<Stage>> stages;
     int batch = 1024;
     int chunk = 1024;
     int micro = planes ? tile_rows : 1;
@@ -575,7 +584,7 @@ struct Session {
         int n=0;
     } times[2];
     int tentative=-1, depth=0;
-    // Three tokens in flight (NEMO_PIPE3): tentative = guess at tokens.size()
+    // Three tokens in flight (chain + branch + split MTP): tentative = guess at tokens.size()
     // (has passed stages 0..2), tentative2 = guess one later (passed stage 0).
     const bool pipe3=chain && use_branch && split_head && use_mtp && !trace;
     int tentative2=-1;
@@ -595,38 +604,51 @@ struct Session {
         if (chunk<1 || chunk>16384) throw std::runtime_error("invalid NEMO_CHUNK");
         if (planes && std::getenv("NEMO_MICRO")) micro=std::stoi(std::getenv("NEMO_MICRO"));
         if (micro<1 || (micro>default_rows && micro!=tile_rows)) throw std::runtime_error("invalid NEMO_MICRO");
-        int n=0;
-        HIP_OK(hipGetDeviceCount(&n));
-        if (n!=4) throw std::runtime_error("expected four visible GPUs");
-        for (int d=0; d<4; ++d) stages[d]=std::make_unique<Stage>(m,d,ctx);
+        HIP_OK(hipGetDeviceCount(&devices));
+        last_gpu=devices-1;
+        Placement plan(m,devices,ctx,use_mtp,split_head,pipe3,std::getenv("NEMO_CUTS"));
+        plan.describe(m);
+        if (chain && use_mtp && devices<3) throw std::runtime_error("chained draft needs at least 3 GPUs");
+        for (int d=0;d<devices;++d) {
+            HIP_OK(hipSetDevice(d));
+            size_t free,total;
+            HIP_OK(hipMemGetInfo(&free,&total));
+            if (plan.resident[d]>free)
+                throw std::runtime_error("insufficient free VRAM on GPU "+std::to_string(d)+
+                                         " (free MiB "+std::to_string(free>>20)+")");
+        }
+        stages.reserve(devices);
+        for (int d=0;d<devices;++d) stages.emplace_back(std::make_unique<Stage>(m,d,ctx,plan));
         if (split_head) split=std::make_unique<SplitHead>(m,stages);
-        // The draft projects over GPUs 0, 1 and 3; GPU 2 runs the target meanwhile.
-        if (split && use_mtp) draft_head=std::make_unique<DraftHead>(m,stages);
+        // Only the three-token schedule overlaps both projections and needs
+        // a second set of head weights. Other paths share the target head.
+        if (pipe3) draft_head=std::make_unique<DraftHead>(m,stages);
         if (use_mtp) {
             auto& owner=*stages[0];
             owner.select();
-            draft=std::make_unique<Lookahead>(m,ctx,owner,*stages[3],split.get(),draft_head.get());
-            // Unsplit Lookahead construction finishes on device 3.
+            draft=std::make_unique<Lookahead>(m,ctx,owner,*stages.back(),split.get(),draft_head.get());
+            // Unsplit Lookahead construction finishes on the tail device.
             owner.select();
             if (pipe_kv) draft->mtp.work=draft->layer.alloc(tile_rows*3*width);
         }
         if (pipe3) {
             if (!draft || !draft_head) throw std::runtime_error("NEMO_PIPE3 needs NEMO_MTP and the split head");
+            pipe_tail=std::min(5,int(stages[2]->blocks.size())-1);
             for (int d=0;d<3;++d) stages[d]->ring_init();
             draft->backoff=false; // 16K: 114.9 -> 128.3 t/s, identical tokens
         }
         if (!split && (top_detail::enabled || cdf_detail::enabled || topk_detail::enabled)) {
-            stages[3]->select();
-            top_buffer=static_cast<top_detail::Best*>(stages[3]->global.reserve(topk_detail::scratch_bytes(vocab)));
+            stages.back()->select();
+            top_buffer=static_cast<top_detail::Best*>(stages.back()->global.reserve(topk_detail::scratch_bytes(vocab)));
         }
-        batch=std::max(2,chunk);
-        const size_t words=3*batch*wide+(draft?(batch+1)*width:(state_test?width:0));
+        batch=std::max(pipe3?3:2,chunk);
+        const size_t words=size_t(last_gpu)*batch*wide+(draft?(batch+1)*width:(state_test?width:0));
         const size_t extra=topk_detail::enabled ? topk_detail::host_bytes :
                            cdf_detail::enabled ? cdf_detail::host_bytes : 0;
         static_assert(topk_detail::host_bytes>=cdf_detail::host_bytes);
-        HIP_OK(hipHostMalloc(reinterpret_cast<void**>(&pinned),words*4+extra,hipHostMallocPortable));
+        HIP_OK(hipHostMalloc(reinterpret_cast<void**>(&pinned),std::max<size_t>(4,words*4+extra),hipHostMallocPortable));
         if (extra) cdf_host=reinterpret_cast<double*>(pinned+words);
-        if (draft || state_test) previous=pinned+3*batch*wide;
+        if (draft || state_test) previous=pinned+size_t(last_gpu)*batch*wide;
     }
     ~Session() {
         if (pinned) (void)hipHostFree(pinned);
@@ -697,7 +719,7 @@ struct Session {
             add(previous,width*4);
             if (device_winner<0) add(scores.data(),vocab*4);
             else if (split) { split->gather(buf.data()); add(buf.data(),vocab*4); }
-            else device(stages[3]->logits,vocab);
+            else device(stages.back()->logits,vocab);
         }
         unsigned char digest[32];
         if (::read(op.fd,digest,sizeof(digest))!=sizeof(digest))
@@ -764,14 +786,14 @@ struct Session {
             step=std::min(cap,16*((count+16*tiles-1)/(16*tiles)));
         }
         using Clock=std::chrono::steady_clock;
-        std::array<double,5> busy{};
+        std::vector<double> busy(devices+1);
         auto start=stage_stats ? Clock::now() : Clock::time_point{};
         int base=int(tokens.size());
         // A stage serializes all its own recurrence. Different stages can
         // execute different positions concurrently without shifting history.
         std::mutex lock;
         std::condition_variable changed;
-        int done[4]={};
+        std::vector<int> done(devices);
         const bool overlap=draft && pipe_kv && count>step;
         auto append=[&](int i, int n) {
             if (!i && !base) { ++i; --n; }
@@ -780,7 +802,7 @@ struct Session {
         std::exception_ptr failure;
         auto worker=[&](int d) {
             try {
-                if (d<4) stages[d]->select();
+                if (d<devices) stages[d]->select();
                 for (int i=0;i<count;i+=step) {
                     int n=std::min(count-i,step);
                     if (count>step) {
@@ -789,16 +811,16 @@ struct Session {
                         if (failure) return;
                     }
                     // The hidden[t-1] handoff is already pinned and complete once
-                    // stage 3 publishes done. This consumer runs on the draft GPU.
+                    // the tail publishes done. This consumer runs on the draft GPU.
                     const auto begun=stage_stats ? Clock::now() : Clock::time_point{};
-                    if (d==4) {
+                    if (d==devices) {
                         append(i,n);
                         if (stage_stats) busy[d]+=std::chrono::duration<double>(Clock::now()-begun).count();
                         continue;
                     }
                     auto& stage=*stages[d];
                     auto edge=[&](int j){return pinned+(j*batch+i)*wide;};
-                    stage.step(ids+i,base+i,n,d?edge(d-1):nullptr,d==3?(draft?previous+(i+1)*width:nullptr):edge(d),i+n==count);
+                    stage.step(ids+i,base+i,n,d?edge(d-1):nullptr,d==last_gpu?(draft?previous+(i+1)*width:nullptr):edge(d),i+n==count);
                     if (stage_stats) busy[d]+=std::chrono::duration<double>(Clock::now()-begun).count();
                     if (count>step) {
                         { std::lock_guard<std::mutex> g(lock); done[d]=i+n; }
@@ -811,13 +833,13 @@ struct Session {
             }
         };
         if (count<=step) {
-            for (int d=0;d<4 && !failure;++d) worker(d);
+            for (int d=0;d<devices && !failure;++d) worker(d);
         } else {
-            std::array<std::thread,4> workers;
+            std::vector<std::thread> workers(devices);
             try {
-                for (int d=0;d<3;++d) workers[d]=std::thread(worker,d);
-                if (overlap) workers[3]=std::thread(worker,4);
-                worker(3);
+                for (int d=0;d<last_gpu;++d) workers[d]=std::thread(worker,d);
+                if (overlap) workers[last_gpu]=std::thread(worker,devices);
+                worker(last_gpu);
             } catch (...) {
                 { std::lock_guard<std::mutex> g(lock); failure=std::current_exception(); }
                 changed.notify_all();
@@ -841,20 +863,20 @@ struct Session {
         }
     }
     void materialize() {
-        stages[3]->select();
+        stages.back()->select();
         if (split) split->gather(scores.data());
-        else HIP_OK(hipMemcpy(scores.data(),stages[3]->logits,vocab*4,hipMemcpyDeviceToHost));
+        else HIP_OK(hipMemcpy(scores.data(),stages.back()->logits,vocab*4,hipMemcpyDeviceToHost));
         for (float f:scores) if (!std::isfinite(f)) throw std::runtime_error("nonfinite logits");
         device_winner=-1;
     }
     void commit(const int* ids, int count, int projected=-1, int step=1) {
-        stages[3]->select();
+        stages.back()->select();
         if (draft) std::copy_n(previous+count*width,width,previous);
-        else if (state_test) HIP_OK(hipMemcpy(previous,stages[3]->hidden+((count-1)%step)*width,
+        else if (state_test) HIP_OK(hipMemcpy(previous,stages.back()->hidden+((count-1)%step)*width,
                                                width*4,hipMemcpyDeviceToHost));
         if (projected>=0) device_winner=projected;
-        else if (split) device_winner=split->project(stages[3]->hidden+((count-1)%step)*width,stages[3]->stream);
-        else if (top_buffer) device_winner=top_detail::argmax(stages[3]->logits,top_buffer,stages[3]->stream);
+        else if (split) device_winner=split->project(stages.back()->hidden+((count-1)%step)*width,stages.back()->stream);
+        else if (top_buffer) device_winner=top_detail::argmax(stages.back()->logits,top_buffer,stages.back()->stream);
         else materialize();
         tokens.insert(tokens.end(),ids,ids+count);
         if (draft_head) draft_head->note(ids,count);
@@ -881,13 +903,13 @@ struct Session {
         auto target=[&](int d) {
             if (resume && d==1) return stages[1]->resume_last(pos,edge(1));
             stages[d]->select();
-            stages[d]->step(&id,pos,1,d?edge(d-1):nullptr,d==3?previous+width:edge(d),true);
+            stages[d]->step(&id,pos,1,d?edge(d-1):nullptr,d==last_gpu?previous+width:edge(d),true);
         };
         if ((hit && !chain) || !draft->enabled() || pos+1>=ctx || trace) {
             if (!hit && !trace) return forward(&id,1);
             if (trace) draft->predict(previous,id,pos-1);
             else draft->append(previous,&id,pos-1,1);
-            for (int d=start;d<4;++d) target(d);
+            for (int d=start;d<devices;++d) target(d);
         } else {
             // The target may take the shared head back once predict() has
             // joined all its projections, before the front finishes.
@@ -898,7 +920,7 @@ struct Session {
             bool head_free=false, head_failed=false;
             int projected=-1;
             double predicted=0,front=0,tail=0,head=0;
-            depth=chain ? 2 : 3;
+            depth=chain ? 2 : std::min(last_gpu,3);
             auto task=std::async(std::launch::async,[&] {
                 int guess;
                 try {
@@ -938,7 +960,7 @@ struct Session {
                 return guess;
             });
             try {
-                for (int d=start;d<4;++d) {
+                for (int d=start;d<devices;++d) {
                     target(d);
                     { std::lock_guard<std::mutex> g(lock); done=d+1; }
                     changed.notify_one();
@@ -955,7 +977,7 @@ struct Session {
                 g.unlock();
                 if (head_failed) { task.get(); throw std::runtime_error("failed prediction"); }
                 const double t=time_chain ? ms() : 0;
-                // Stage 3 already joined the D2H into this pinned row. The
+                // The tail already joined the D2H into this pinned row. The
                 // previous draw hints at work only, never the next draw's law.
                 auto* host=ranked ? reinterpret_cast<top_detail::Best*>(cdf_host) : nullptr;
                 projected=split->project_host(previous+width,host);
@@ -981,7 +1003,7 @@ struct Session {
     float* slot_edge(int d, int position) { return pinned+size_t(d)*batch*wide+size_t(position%3)*wide; }
     // The last five blocks of stage 2 run with the next cycle's verified token,
     // balancing the three slots (measured 4/5/6: 159.0/160.8/160.5 t/s).
-    const int pipe_tail=5;
+    int pipe_tail=0;
     int split2() const { return int(stages[2]->blocks.size())-pipe_tail; }
     void decode3(int id, bool ranked) {
         const int pos=int(tokens.size());
@@ -998,8 +1020,13 @@ struct Session {
             if (spec) stages[d]->speculate();
             else if (!stages[d]->clean()) throw std::runtime_error("verified token over speculative banks");
             stages[d]->step(&token,position,1,d?slot_edge(d-1,position):nullptr,
-                            d==3?previous+width:slot_edge(d,position),true);
+                            d==last_gpu?previous+width:slot_edge(d,position),true);
             if (spec) stages[d]->settle();
+        };
+        // The completed prefix spans stages 0..2. The remaining stages form
+        // one logical tail and run in order, including all extra GPUs.
+        auto finish_target=[&] {
+            for (int d=3;d<devices;++d) run(d,id,pos,false);
         };
         const bool speculate=draft->enabled() && pos+2<ctx;
         if (hit && speculate && next>=0) {
@@ -1025,7 +1052,7 @@ struct Session {
             std::exception_ptr failure;
             try {
                 if (pipe_tail) stages[2]->range(id,pos,nullptr,slot_edge(2,pos),split2(),int(stages[2]->blocks.size()),false);
-                run(3,id,pos,false); ta1=since();
+                finish_target(); ta1=since();
                 projected=split->project_host(previous+width,host); ta2=since();
             } catch (...) { failure=std::current_exception(); }
             try { b_task.get(); } catch (...) { if (!failure) failure=std::current_exception(); }
@@ -1043,7 +1070,7 @@ struct Session {
             stages[0]->flush_spec();
             draft->append(previous,&id,pos-1,1);
             if (pipe_tail) stages[2]->range(id,pos,nullptr,slot_edge(2,pos),split2(),int(stages[2]->blocks.size()),false);
-            run(3,id,pos,false);
+            finish_target();
             commit(&id,1);
             return;
         }
@@ -1096,10 +1123,10 @@ struct Session {
         auto rms=[&]{ return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-r0).count(); };
         double rt[6]={};
         try {
-            for (int d=0;d<4;++d) {
+            for (int d=0;d<devices;++d) {
                 if (d==2 && pipe_tail) stages[2]->range(id,pos,slot_edge(1,pos),slot_edge(2,pos),0,int(stages[2]->blocks.size()),false);
                 else run(d,id,pos,false);
-                rt[d]=rms();
+                rt[std::min(d,3)]=rms();
                 mark([&]{ done=d+1; });
             }
             projected=split->project_host(previous+width,host);
@@ -1166,7 +1193,7 @@ struct Session {
             // projection, including the shared draft/target SplitHead buffers.
             if (topk_detail::supported(temp,p,k,min_p)) {
                 auto* host=reinterpret_cast<top_detail::Best*>(cdf_host);
-                auto& tail=*stages[3];
+                auto& tail=*stages.back();
                 const cdf_detail::Shard shard{tail.device,tail.stream,tail.logits,top_buffer};
                 int id=split ? topk_detail::sample(split->shards(),host,scores,temp,p,k,seed,min_p,ready)
                              : topk_detail::sample(std::array{shard},host,scores,temp,p,k,seed,min_p);
@@ -1176,7 +1203,7 @@ struct Session {
                 int id;
                 if (split) id=split->sample_full(device_winner,cdf_host,temp,seed);
                 else {
-                    auto& tail=*stages[3];
+                    auto& tail=*stages.back();
                     const cdf_detail::Shard shard{tail.device,tail.stream,tail.logits,top_buffer};
                     id=cdf_detail::sample(std::array{shard},0,cdf_host,temp,seed);
                 }
@@ -1274,12 +1301,25 @@ void serve(Session& session) {
 } // namespace nemo
 
 int main(int argc,char** argv) try {
-    if (argc!=3) throw std::runtime_error("usage: strata-nemo MODEL.gguf CONTEXT");
+    bool plan_only=argc==5 && std::string(argv[3])=="--plan";
+    if (argc!=3 && !plan_only)
+        throw std::runtime_error("usage: strata-nemo MODEL.gguf CONTEXT [--plan GPU_COUNT]");
     std::string cap=argv[2];
     if (cap.find_first_not_of("0123456789")!=std::string::npos) throw std::runtime_error("expected decimal context");
     int ctx=std::stoi(cap);
     if (ctx<=0 || ctx>350000) throw std::runtime_error("context outside 1..350000");
-    nemo::Model model(argv[1]);
+    if (nemo::q8i::enabled && std::string_view(NEMO_TARGET_ARCH)=="gfx1031")
+        throw std::runtime_error("NEMO_Q8I=1 failed RDNA2 warmup (HSA invalid ISA). Unset NEMO_Q8I for native Q8_0.");
+    nemo::Model model(argv[1],std::getenv("NEMO_MTP_FILE"));
+    if (plan_only) {
+        const std::string n=argv[4];
+        if (n.find_first_not_of("0123456789")!=n.npos) throw std::runtime_error("invalid GPU count");
+        const bool pipe=nemo::use_mtp && nemo::split_head && nemo::use_branch && std::getenv("NEMO_CHAIN");
+        nemo::Placement plan(model,std::stoi(n),ctx,nemo::use_mtp,nemo::split_head,pipe,std::getenv("NEMO_CUTS"));
+        plan.describe(model);
+        return 0;
+    }
+    if (nemo::q8i::enabled && ctx<336) throw std::runtime_error("Q8I warmup needs context >= 336");
     nemo::Session session(model,ctx);
     if (nemo::q8i::enabled) session.warmup();
     nemo::serve(session);

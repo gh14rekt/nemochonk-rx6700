@@ -17,7 +17,7 @@ __device__ __forceinline__ void rms(const float* x, const float* gain, float* ou
         }
         ss += a[j]*a[j];
     }
-    for (int d = 32; d; d >>= 1) ss += __shfl_down(ss, d, 64);
+    for (int d = 32; d; d >>= 1) ss += nemo_wave::down(ss, d, 64);
     if (!(tid%64)) sums[tid/64] = ss;
     __syncthreads();
     const float inv = rsqrtf((sums[0]+sums[1]+sums[2]+sums[3])/width + 1e-5f);

@@ -28,7 +28,7 @@ __device__ __forceinline__ void pack(float* out, float a, float b) {
 template<int width>
 __device__ __forceinline__ float sum(float v) {
 #pragma unroll
-    for (int i = width / 2; i; i >>= 1) v += __shfl_xor(v, i, 64);
+    for (int i = width / 2; i; i >>= 1) v += nemo_wave::exchange(v, i, 64);
     return v;
 }
 
@@ -241,7 +241,7 @@ __device__ __forceinline__ unsigned scan(unsigned x, unsigned* tmp) {
     const int t = threadIdx.x, wave = t >> 6;
 #pragma unroll
     for (int i = 1; i < 64; i *= 2) {
-        const unsigned a = __shfl_up(x, i, 64);
+        const unsigned a = nemo_wave::up(x, i, 64);
         if ((t & 63) >= i) x += a;
     }
     if ((t & 63) == 63) tmp[wave] = x;
@@ -292,7 +292,7 @@ __global__ __launch_bounds__(1024) void choose_single(const unsigned* hist, int 
     unsigned end = total;
 #pragma unroll
     for (int i = 1; i < 64; i *= 2) {
-        const unsigned a = __shfl_up(end, i, 64);
+        const unsigned a = nemo_wave::up(end, i, 64);
         if (lane >= i) end += a;
     }
     unsigned before = end - total;
@@ -345,7 +345,7 @@ __global__ __launch_bounds__(1024) void resident(const unsigned* keys, int n, in
             end = count;
 #pragma unroll
             for (int i=1; i<64; i*=2) {
-                const unsigned a = __shfl_up(end,i,64);
+                const unsigned a = nemo_wave::up(end,i,64);
                 if (lane>=i) end += a;
             }
             if (lane==63) tmp[wave] = end;
@@ -377,7 +377,7 @@ __global__ __launch_bounds__(1024) void resident(const unsigned* keys, int n, in
         unsigned v = tmp[lane & 15], before = v;
 #pragma unroll
         for (int i=1; i<16; i*=2) {
-            const unsigned a = __shfl_up(before,i,64);
+            const unsigned a = nemo_wave::up(before,i,64);
             if (lane>=i) before += a;
         }
         if (lane<16) tmp[lane] = before-v;
@@ -479,8 +479,8 @@ __global__ __launch_bounds__(64) void attend(const float* q, const float* cache,
         logits[r] = i < n ? dot * 0.0625f : -3.402823466e38f;
         mx = fmaxf(mx, logits[r]);
     }
-    mx = fmaxf(mx, __shfl_xor(mx, 16, 64));
-    mx = fmaxf(mx, __shfl_xor(mx, 32, 64));
+    mx = fmaxf(mx, nemo_wave::exchange(mx, 16, 64));
+    mx = fmaxf(mx, nemo_wave::exchange(mx, 32, 64));
     float acc[16] = {}, mass = 0;
 #pragma unroll
     for (int r = 0; r < tile/4; ++r) {
@@ -493,8 +493,8 @@ __global__ __launch_bounds__(64) void attend(const float* q, const float* cache,
             for (int z = 0; z < 4; ++z) acc[4*j+z] += p * float(v[z]);
         }
     }
-    mass += __shfl_xor(mass, 16, 64);
-    mass += __shfl_xor(mass, 32, 64);
+    mass += nemo_wave::exchange(mass, 16, 64);
+    mass += nemo_wave::exchange(mass, 32, 64);
     float* dst = partial + (h * tiles + part) * stride;
     if (!lane && tiles > 1) {
         dst[dim] = mx;
@@ -503,8 +503,8 @@ __global__ __launch_bounds__(64) void attend(const float* q, const float* cache,
 #pragma unroll
     for (int i = 0; i < 16; ++i) {
         float a = acc[i];
-        a += __shfl_xor(a, 16, 64);
-        a += __shfl_xor(a, 32, 64);
+        a += nemo_wave::exchange(a, 16, 64);
+        a += nemo_wave::exchange(a, 32, 64);
         if (lane < 16) {
             const int c = d + 64*(i/4) + (i & 3);
             if (tiles == 1) out[h*dim+c] = a / mass;
@@ -525,7 +525,7 @@ __global__ void merge(const float* partial, int max_tiles, float* out, int count
         float m = t < tiles ? partial[t*stride+dim] : -3.402823466e38f;
         float mx = m;
 #pragma unroll
-        for (int i = 32; i; i >>= 1) mx = fmaxf(mx, __shfl_xor(mx, i, 64));
+        for (int i = 32; i; i >>= 1) mx = fmaxf(mx, nemo_wave::exchange(mx, i, 64));
         const float p = expf(m - mx);
         scale[t] = p;
         const float mass = sum<64>(t < tiles ? p * partial[t*stride+dim+1] : 0.f);
@@ -544,7 +544,27 @@ const bool tiled_score = std::getenv("NEMO_DSA_TILE") != nullptr;
 const bool striped_radix = std::getenv("NEMO_DSA_RADIX") != nullptr;
 } // namespace dsa_detail
 
+// Unsloth keeps the four indexer projection rows in FP32.
+__global__ void index_weights_f32(const float* w,const float* x,float* y) {
+    const int row=blockIdx.x;
+    const int token=blockIdx.y;
+    float sum=0;
+    for (int i=threadIdx.x;i<width;i+=64)
+        sum=fmaf(w[row*width+i],x[token*width+i],sum);
+    sum=dsa_detail::sum<64>(sum);
+    if (!threadIdx.x) y[token*dsa_detail::ih+row]=sum;
+}
+
 struct DSA {
+    bool fp32_index=false;
+    void index_projection(const float* x,float* y,int n,hipStream_t s) {
+        using namespace dsa_detail;
+        if (fp32_index) {
+            index_weights_f32<<<dim3(ih,n),64,0,s>>>(static_cast<const float*>(wiw),x,y);
+            HIP_OK(hipGetLastError());
+        } else if (n==1) q8(wiw,x,y,width,ih,s);
+        else q8_batch(wiw,x,y,width,ih,n,s);
+    }
     const void *wq, *wk, *wv, *wo, *wiq, *wik, *wiw;
     const float *qn, *qb, *kn, *kb;
     float *q, *kv, *o, *qin, *iq, *ik, *iw, *cache, *index, *partial;
@@ -561,6 +581,7 @@ struct DSA {
         wo = l.get("attn_output.weight");
         wiq = l.get("idx_wq_b.weight");
         wik = l.get("idx_wk.weight");
+        fp32_index=!l.model.is_q8(l.prefix+"idx_weights.weight");
         wiw = l.get("idx_weights.weight");
         qn = static_cast<const float*>(l.get("idx_q_norm.weight"));
         qb = static_cast<const float*>(l.get("idx_q_norm.bias"));
@@ -589,7 +610,7 @@ struct DSA {
         const bool sparse = !append_only && pos >= top;
         if (fuse_projection) {
             if (sparse) norm_query<<<1,256,0,s>>>(x, qn, qb, qin);
-            const int count = append_only ? cache_rows : dense_rows + (sparse ? ih*idim + ih : 0);
+            const int count = append_only ? cache_rows : dense_rows + (sparse ? ih*idim + (fp32_index?0:ih) : 0);
             if (q8i::enabled) {
                 project<append_only, true><<<(count+15)/16,512,0,s>>>(
                     wk, wv, wik, wq, wiq, wiw, x, qin, kv, ik, q, iq, iw);
@@ -602,10 +623,11 @@ struct DSA {
             q8(wik, x, ik, width, idim, s);
         }
         store<<<5,64,0,s>>>(kv, kv+dim, ik, kn, kb, cache + pos*kv_stride, index + pos*index_stride);
+        if (sparse && fuse_projection && fp32_index) index_projection(x,iw,1,s);
         if (sparse && !fuse_projection) {
             norm_query<<<1,256,0,s>>>(x, qn, qb, qin);
             q8(wiq, qin, iq, width, ih*idim, s);
-            q8(wiw, x, iw, width, ih, s);
+            index_projection(x,iw,1,s);
         }
     }
 
@@ -644,7 +666,11 @@ struct DSA {
             score_tiled<<<dim3((rows+3)/4,(pitch+63)/64),256,0,s>>>(index, iq, iw, keys, first, rows, pitch);
         else
             score<<<dim3(rows,pitch/32),256,0,s>>>(index, iq, iw, keys, first);
-        if (rows == 1 && last <= 16384 && striped) {
+        // The 16K resident specialization spills SGPRs on gfx1031. Keep the
+        // normal multi-kernel path for this range on RDNA2. It also avoids
+        // the suspect kernel in the failed 16K MTP/radix configuration.
+        constexpr int resident_limit=std::string_view(NEMO_TARGET_ARCH)=="gfx1031"?8192:16384;
+        if (rows == 1 && last <= resident_limit && striped) {
             if (last <= 4096) resident<4><<<1,1024,0,s>>>(keys, last, selected);
             else if (last <= 8192) resident<8><<<1,1024,0,s>>>(keys, last, selected);
             else resident<16><<<1,1024,0,s>>>(keys, last, selected);
@@ -723,7 +749,7 @@ struct DSA {
             const float* suffix = x + dense*3072;
             norm_query<<<n-dense,256,0,s>>>(suffix, qn, qb, bin);
             q8_batch(wiq, bin, biq, 3072, ih*idim, n-dense, s);
-            q8_batch(wiw, suffix, biw, 3072, ih, n-dense, s);
+            index_projection(suffix,biw,n-dense,s);
 
             // Only selected positions survive selection. Reuse scores, histograms
             // and threshold storage for attention partials on the same stream.
