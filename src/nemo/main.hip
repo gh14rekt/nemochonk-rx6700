@@ -348,6 +348,9 @@ inline void move_rows(float* dst, const float* src, size_t floats, hipMemcpyKind
 struct Stage {
     int device;
     bool tail;
+    // Timings are local to a single stream. No cross-GPU timestamp subtraction.
+    hipEvent_t marks[4]{};
+    double incoming=0, compute=0, outgoing=0;
     hipStream_t stream{};
     Layer global;
     const bool fork_decode=std::getenv("NEMO_FORK")!=nullptr;
@@ -374,6 +377,8 @@ struct Stage {
         if (arch.substr(0,arch.find(':'))!=NEMO_TARGET_ARCH)
             throw std::runtime_error("GPU "+std::to_string(d)+" reports "+arch+", expected " NEMO_TARGET_ARCH);
         HIP_OK(hipStreamCreateWithFlags(&stream,hipStreamNonBlocking));
+        if (std::getenv("NEMO_STAGE_STATS"))
+            for (auto& marker:marks) HIP_OK(hipEventCreate(&marker));
         if (q8i::enabled) q8i::workspace(stream); // allocate before any request
         if (fork_decode) fork=std::make_unique<Fork>();
         r=global.alloc(tile_rows*wide);
@@ -410,6 +415,7 @@ struct Stage {
     void select() { HIP_OK(hipSetDevice(device)); }
     ~Stage() {
         (void)hipSetDevice(device);
+        for (auto marker:marks) if (marker) (void)hipEventDestroy(marker);
         (void)hipStreamDestroy(stream);
     }
     // Chained branch on stage 1: keep the handoff in r, one block short.
@@ -514,13 +520,17 @@ struct Stage {
     // avoid depending on P2P access across the host's two PCIe switches.
     void step(const int* tokens, int pos, int n, float* input, float* output, bool last) {
         auto s=stream;
+        const bool time=marks[0] && n>1;
+        if (time) HIP_OK(hipEventRecord(marks[0],s));
         if (!device) {
             HIP_OK(hipMemcpyAsync(ids,tokens,n*sizeof(int),hipMemcpyHostToDevice,s));
             embedding<<<dim3(12,n),256,0,s>>>(table,ids,r);
             if (trace) for (int t=0;t<n;++t) dump(pos+t,"embed",-1,r+t*wide,wide,s);
         } else move_rows(r,input,size_t(n)*wide,hipMemcpyHostToDevice,s);
+        if (time) HIP_OK(hipEventRecord(marks[1],s));
         for (auto& b : blocks) b->run(r,pos,n,s,n==1 ? fork.get() : nullptr,n==1 ? fused() : nullptr);
         flush(r,pending,s);
+        if (time) HIP_OK(hipEventRecord(marks[2],s));
         if (!tail) move_rows(output,r,size_t(n)*wide,hipMemcpyDeviceToHost,s);
         else {
             if (output) {
@@ -537,7 +547,14 @@ struct Stage {
             }
         }
         HIP_OK(hipGetLastError());
+        if (time) HIP_OK(hipEventRecord(marks[3],s));
         HIP_OK(hipStreamSynchronize(s));
+        if (time) {
+            float ms;
+            HIP_OK(hipEventElapsedTime(&ms,marks[0],marks[1])); incoming+=ms/1000.;
+            HIP_OK(hipEventElapsedTime(&ms,marks[1],marks[2])); compute+=ms/1000.;
+            HIP_OK(hipEventElapsedTime(&ms,marks[2],marks[3])); outgoing+=ms/1000.;
+        }
     }
 };
 
@@ -786,7 +803,11 @@ struct Session {
             step=std::min(cap,16*((count+16*tiles-1)/(16*tiles)));
         }
         using Clock=std::chrono::steady_clock;
-        std::vector<double> busy(devices+1);
+        std::vector<double> busy, wait, fill;
+        if (stage_stats) {
+            busy.resize(devices+1); wait.resize(devices+1); fill.resize(devices+1);
+            for (auto& stage:stages) stage->incoming=stage->compute=stage->outgoing=0;
+        }
         auto start=stage_stats ? Clock::now() : Clock::time_point{};
         int base=int(tokens.size());
         // A stage serializes all its own recurrence. Different stages can
@@ -807,7 +828,14 @@ struct Session {
                     int n=std::min(count-i,step);
                     if (count>step) {
                         std::unique_lock<std::mutex> g(lock);
+                        const bool blocked=stage_stats && d && done[d-1]<=i;
+                        const auto since=blocked ? Clock::now() : Clock::time_point{};
                         changed.wait(g,[&]{return failure || !d || done[d-1]>i;});
+                        if (blocked) {
+                            const double seconds=std::chrono::duration<double>(Clock::now()-since).count();
+                            wait[d]+=seconds;
+                            if (!i) fill[d]+=seconds;
+                        }
                         if (failure) return;
                     }
                     // The hidden[t-1] handoff is already pinned and complete once
@@ -859,6 +887,11 @@ struct Session {
         if (stage_stats && count>=32) {
             std::cerr<<"tile count="<<count<<" step="<<step<<" seconds="<<std::chrono::duration<double>(Clock::now()-start).count()<<" busy";
             for (double s:busy) std::cerr<<" "<<s;
+            std::cerr<<" wait"; for (double s:wait) std::cerr<<" "<<s;
+            std::cerr<<" fill"; for (double s:fill) std::cerr<<" "<<s;
+            std::cerr<<" in"; for (auto& stage:stages) std::cerr<<" "<<stage->incoming;
+            std::cerr<<" blocks"; for (auto& stage:stages) std::cerr<<" "<<stage->compute;
+            std::cerr<<" out"; for (auto& stage:stages) std::cerr<<" "<<stage->outgoing;
             std::cerr<<"\n";
         }
     }

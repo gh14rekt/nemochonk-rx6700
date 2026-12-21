@@ -45,3 +45,11 @@ On these GPUs, forcing wave64 alone yielded two incorrect half-wave reductions. 
 Leave `NEMO_Q8I` unset. The original integer activation warmup aborted with invalid ISA, including a reduced-panel experiment. The RX build now rejects that option before starting HIP. Leave `NEMO_DSA_RADIX` unset in this profile. One experiment combining radix selection, larger chunks and other options failed at 16K. Its precise cause was not isolated. The RX build now takes the general sparse selection path beyond 8192 instead of the large resident specialization. The upstream production JSON forces different options and was not qualified for this port.
 
 The test used the native executable with network namespaces and read-only weights. No HTTP service was installed. A 200704-token allocation has been tested with prompts up to 16384 tokens. Full-window correctness and performance have not been established.
+
+## Stage timings
+
+Set `NEMO_STAGE_STATS=1` to write a profile line per prefill chunk to stderr. Times are seconds. `busy` is the stage worker wall time including handoffs and stream waits. `wait` counts time blocked on the previous stage. `fill` is the portion of `wait` spent waiting for the first tile of the chunk. The optional seventh column is the MTP KV worker on GPU 0. It can overlap the target stages. Do not sum the seven wall times to obtain total latency.
+
+The `in`, `blocks` and `out` fields use HIP timestamps on the local stream of each target GPU for multi-row tiles. Input on GPU 0 includes embedding lookup. Output on the last GPU includes final normalization. The other transfers use pinned host buffers. Auxiliary streams, asynchronous work and host scheduling can affect the measurements. The event instrumentation is skipped when profiling is off.
+
+For the 16K comparison, hold the cuts, model, 4096-token chunks, prompt IDs and sampling fixed. Load and warm the engine, send `R`, then measure the fresh prompt. In this revision unset `NEMO_MICRO` and `NEMO_MICRO=128` select the same tile size. The third arm uses `NEMO_MICRO=64`. Repeat the nominal winner without `NEMO_STAGE_STATS`.
