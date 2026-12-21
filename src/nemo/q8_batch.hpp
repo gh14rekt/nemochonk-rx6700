@@ -149,6 +149,17 @@ void q8_batch(const void* w, const float* x, float* y, int in, int out, int n, h
     using namespace batch_detail;
     if (q8i::enabled) return q8i::project(w, x, y, in, out, n, s);
     if (n == 1) return q8_plane(w,x,y,in,out,s);
+#if defined(NEMO_RX_FDOT2)
+    // Only selected dense matrices in a full prefill tile are eligible.
+    static const bool fdot=[] {
+        const char* mode=std::getenv("NEMO_FDOT2");
+        return mode && std::string(mode)=="1";
+    }();
+    if (fdot && ::try_dense_fdot(w,x,y,in,out,n,s)) {
+        HIP_OK(hipGetLastError());
+        return;
+    }
+#endif
     const int cols = in/8;
     auto* q = static_cast<const Pair*>(w);
     auto* d = plane_detail::scale_tail(q, out, cols);

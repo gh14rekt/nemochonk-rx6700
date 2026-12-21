@@ -36,6 +36,9 @@
 #include "wave64.hpp"
 #include "sampling.hpp"
 
+#if defined(NEMO_RX_FDOT2)
+bool try_dense_fdot(const void*,const float*,float*,int,int,int,hipStream_t);
+#endif
 namespace nemo {
 constexpr int width = 3072, wide = width * 3, vocab = 262144;
 void check(hipError_t err, const char* op) {
@@ -792,6 +795,9 @@ struct Session {
         }
     }
     const bool balance=std::getenv("NEMO_BALANCE");
+    // Diagnostic mode limits concurrent work in the prefill graph. Weights
+    // and KV stay resident, but only one stage executes its blocks at a time.
+    const bool serial_prefill=std::getenv("NEMO_SERIAL_PREFILL");
     const bool stage_stats=std::getenv("NEMO_STAGE_STATS");
     void forward(const int* ids, int count) {
         // Bound pipeline drain on short continuations; keep earlier tiles
@@ -815,7 +821,7 @@ struct Session {
         std::mutex lock;
         std::condition_variable changed;
         std::vector<int> done(devices);
-        const bool overlap=draft && pipe_kv && count>step;
+        const bool overlap=draft && pipe_kv && count>step && !serial_prefill;
         auto append=[&](int i, int n) {
             if (!i && !base) { ++i; --n; }
             if (n) draft->append(previous+i*width,ids+i,base+i-1,n);
@@ -860,7 +866,7 @@ struct Session {
                 changed.notify_all();
             }
         };
-        if (count<=step) {
+        if (count<=step || serial_prefill) {
             for (int d=0;d<devices && !failure;++d) worker(d);
         } else {
             std::vector<std::thread> workers(devices);

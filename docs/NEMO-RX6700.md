@@ -53,3 +53,18 @@ Set `NEMO_STAGE_STATS=1` to write a profile line per prefill chunk to stderr. Ti
 The `in`, `blocks` and `out` fields use HIP timestamps on the local stream of each target GPU for multi-row tiles. Input on GPU 0 includes embedding lookup. Output on the last GPU includes final normalization. The other transfers use pinned host buffers. Auxiliary streams, asynchronous work and host scheduling can affect the measurements. The event instrumentation is skipped when profiling is off.
 
 For the 16K comparison, hold the cuts, model, 4096-token chunks, prompt IDs and sampling fixed. Load and warm the engine, send `R`, then measure the fresh prompt. In this revision unset `NEMO_MICRO` and `NEMO_MICRO=128` select the same tile size. The third arm uses `NEMO_MICRO=64`. Repeat the nominal winner without `NEMO_STAGE_STATS`.
+
+## Optional RDNA2 dense projection experiment
+
+The standard build leaves this extension out. A dedicated build uses a separate Wave32 translation unit for selected dense prefill shapes. Keep the main graph Wave64.
+
+```sh
+CXX=/usr/lib/llvm-21/bin/clang++ cmake -S src/nemo -B build-rx-fdot -DNEMO_ARCH=gfx1031 -DNEMO_BUILD_RX_FDOT2=ON
+cmake --build build-rx-fdot --target strata-nemo
+```
+
+The experimental executable uses the normal Q8 path by default. It selects the new implementation only with `NEMO_FDOT2=1`, Q8 planes, exactly 128 rows, and one of the eleven pairs of dimensions in `rdna_dense.hip`. Other shapes keep the original dispatch. Activations and unpacked weights are converted to FP16 for the dot products with FP32 accumulation. Outputs may differ. The kernel does not handle single-token decoding or MXFP4 expert weights.
+
+For the diagnostic A/B on this host use the same cuts and MTP configuration as above, with `NEMO_SERIAL_PREFILL=1 NEMO_MICRO=128`. Leave `NEMO_FDOT2` unset for A and set it to `1` for B. Presence of `NEMO_SERIAL_PREFILL` disables concurrent prefill workers, including the overlapping MTP KV worker. The target stages run in order, followed by the MTP KV pass. The split output head and decode retain their own scheduling. This mode is for functional checks and stage cost comparisons. Its throughput cannot establish performance under parallel loading.
+
+The host unexpectedly restarted during a separate, instrumented parallel experiment with a narrower kernel on the last GPU. Cause unknown. The expanded feature has only been exercised on an isolated GPU and with target prefill stages running sequentially. This is experimental code. It is not selected in the service or the default launcher.
