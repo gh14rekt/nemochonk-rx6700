@@ -582,6 +582,7 @@ const bool state_test=[] {
 struct Session {
     int ctx;
     int devices=0, last_gpu=0;
+    int stage_limit=0;
     std::vector<std::unique_ptr<Stage>> stages;
     int batch = 1024;
     int chunk = 1024;
@@ -626,6 +627,12 @@ struct Session {
         if (micro<1 || (micro>default_rows && micro!=tile_rows)) throw std::runtime_error("invalid NEMO_MICRO");
         HIP_OK(hipGetDeviceCount(&devices));
         last_gpu=devices-1;
+        if (const char* cap=std::getenv("NEMO_STAGE_LIMIT")) {
+            size_t end=0;
+            stage_limit=std::stoi(cap,&end);
+            if (cap[end] || stage_limit<1 || stage_limit>devices)
+                throw std::runtime_error("NEMO_STAGE_LIMIT must be 1..number of devices");
+        }
         Placement plan(m,devices,ctx,use_mtp,split_head,pipe3,std::getenv("NEMO_CUTS"));
         plan.describe(m);
         if (chain && use_mtp && devices<3) throw std::runtime_error("chained draft needs at least 3 GPUs");
@@ -821,7 +828,12 @@ struct Session {
         std::mutex lock;
         std::condition_variable changed;
         std::vector<int> done(devices);
-        const bool overlap=draft && pipe_kv && count>step && !serial_prefill;
+        const bool serial=serial_prefill || stage_limit==1;
+        const bool overlap=draft && pipe_kv && count>step && !serial;
+        // Only ready tiles take a ticket. Never reserve a slot while waiting
+        // for data from the preceding GPU. All counters use the handoff lock.
+        const bool limit=stage_limit>1 && stage_limit<devices && !serial && count>step;
+        int next_ticket=0, admitted=stage_limit;
         auto append=[&](int i, int n) {
             if (!i && !base) { ++i; --n; }
             if (n) draft->append(previous+i*width,ids+i,base+i-1,n);
@@ -843,6 +855,11 @@ struct Session {
                             if (!i) fill[d]+=seconds;
                         }
                         if (failure) return;
+                        if (limit) {
+                            const int ticket=next_ticket++;
+                            changed.wait(g,[&]{return failure || ticket<admitted;});
+                            if (failure) return;
+                        }
                     }
                     // The hidden[t-1] handoff is already pinned and complete once
                     // the tail publishes done. This consumer runs on the draft GPU.
@@ -850,6 +867,10 @@ struct Session {
                     if (d==devices) {
                         append(i,n);
                         if (stage_stats) busy[d]+=std::chrono::duration<double>(Clock::now()-begun).count();
+                        if (limit) {
+                            { std::lock_guard<std::mutex> g(lock); ++admitted; }
+                            changed.notify_all();
+                        }
                         continue;
                     }
                     auto& stage=*stages[d];
@@ -857,7 +878,7 @@ struct Session {
                     stage.step(ids+i,base+i,n,d?edge(d-1):nullptr,d==last_gpu?(draft?previous+(i+1)*width:nullptr):edge(d),i+n==count);
                     if (stage_stats) busy[d]+=std::chrono::duration<double>(Clock::now()-begun).count();
                     if (count>step) {
-                        { std::lock_guard<std::mutex> g(lock); done[d]=i+n; }
+                        { std::lock_guard<std::mutex> g(lock); done[d]=i+n; if (limit) ++admitted; }
                         changed.notify_all();
                     }
                 }
@@ -866,7 +887,7 @@ struct Session {
                 changed.notify_all();
             }
         };
-        if (count<=step || serial_prefill) {
+        if (count<=step || serial) {
             for (int d=0;d<devices && !failure;++d) worker(d);
         } else {
             std::vector<std::thread> workers(devices);

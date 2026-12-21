@@ -68,3 +68,11 @@ The experimental executable uses the normal Q8 path by default. It selects the n
 For the diagnostic A/B on this host use the same cuts and MTP configuration as above, with `NEMO_SERIAL_PREFILL=1 NEMO_MICRO=128`. Leave `NEMO_FDOT2` unset for A and set it to `1` for B. Presence of `NEMO_SERIAL_PREFILL` disables concurrent prefill workers, including the overlapping MTP KV worker. The target stages run in order, followed by the MTP KV pass. The split output head and decode retain their own scheduling. This mode is for functional checks and stage cost comparisons. Its throughput cannot establish performance under parallel loading.
 
 The host unexpectedly restarted during a separate, instrumented parallel experiment with a narrower kernel on the last GPU. Cause unknown. The expanded feature has only been exercised on an isolated GPU and with target prefill stages running sequentially. This is experimental code. It is not selected in the service or the default launcher.
+
+## Limiting simultaneous prefill work
+
+`NEMO_STAGE_LIMIT` is optional. For a six-card run, values 2 through 5 bound the number of concurrent multi-row prefill workers. A worker first waits for data, then takes a FIFO ticket. It releases capacity after completing that tile. The overlapping draft KV worker also takes a slot. The layer cuts and weight residency do not change. The split output projection, model load and speculative decode have their own schedules. This variable does not set an electrical power limit.
+
+Value 1 selects the diagnostic serial path. Unset the variable or set it to the number of GPUs to allow the full pipeline. `NEMO_SERIAL_PREFILL` still takes precedence if present. Stage timing counts time waiting for the preceding GPU separately from time queued for a slot. The slot queue is outside the busy and handoff wait counters. The CPU-only plan validates placement without starting a session.
+
+The X99 power trials use the optional Wave32 build in `build-rx-power`, 4096-token chunks, 128-row tiles, the same six GPUs and an independently applied driver cap of 129 W per board. The lower-concurrency profile uses `NEMO_STAGE_LIMIT=3`. Sensor power averages do not measure PSU input or sub-sample spikes.
