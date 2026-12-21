@@ -158,6 +158,10 @@ struct DraftHead {
     std::vector<int> lex;
     std::vector<unsigned char> inlex;
     int foreign=window;
+    bool force_full=false;
+#ifdef NEMO_RX_LAB
+    long n_short=0, n_full=0, n_restart=0;
+#endif
     void note(const int* ids, int n) {
         for (int i=0;i<n;++i) {
             if (ids[i]<0 || ids[i]>=vocab || !inlex[ids[i]]) foreign=window;
@@ -225,7 +229,12 @@ struct DraftHead {
     int project(const float* hidden, hipStream_t source) {
         HIP_OK(hipMemcpyAsync(pinned,hidden,width*4,hipMemcpyDeviceToHost,source));
         HIP_OK(hipStreamSynchronize(source));
-        const bool full=restart || foreign>0;
+        const bool full=force_full || restart || foreign>0;
+#ifdef NEMO_RX_LAB
+        if (restart) ++n_restart;
+        else if (full) ++n_full;
+        else ++n_short;
+#endif
         const int n=full ? count[0] : small;
         constexpr int order[parts]={0,3,1,2}; // host parts load their input first
         for (int i:order) {

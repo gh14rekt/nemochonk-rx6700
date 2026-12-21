@@ -660,9 +660,25 @@ struct Session {
         }
         if (pipe3) {
             if (!draft || !draft_head) throw std::runtime_error("NEMO_PIPE3 needs NEMO_MTP and the split head");
-            pipe_tail=std::min(5,int(stages[2]->blocks.size())-1);
+            const int count=int(stages[2]->blocks.size());
+            pipe_tail=std::min(5,count-1);
+            if (const char* value=std::getenv("NEMO_PIPE_TAIL")) {
+                const std::string arg(value);
+                if (arg.empty() || arg.size()>2 || arg.find_first_not_of("0123456789")!=std::string::npos)
+                    throw std::runtime_error("NEMO_PIPE_TAIL expects a nonnegative block count");
+                pipe_tail=std::stoi(arg);
+                if (pipe_tail>=count)
+                    throw std::runtime_error("NEMO_PIPE_TAIL must leave at least one block on the speculative path");
+            }
             for (int d=0;d<3;++d) stages[d]->ring_init();
-            draft->backoff=false; // 16K: 114.9 -> 128.3 t/s, identical tokens
+            auto flag=[](const char* key) {
+                const char* value=std::getenv(key);
+                if (value && std::string_view(value)!="0" && std::string_view(value)!="1")
+                    throw std::runtime_error(std::string(key)+" expects 0 or 1");
+                return value && value[0]=='1';
+            };
+            draft->backoff=flag("NEMO_MTP_BACKOFF");
+            draft_head->force_full=flag("NEMO_MTP_FULL");
         }
         if (!split && (top_detail::enabled || cdf_detail::enabled || topk_detail::enabled)) {
             stages.back()->select();
@@ -796,6 +812,13 @@ struct Session {
         for (auto& stage:stages) { stage->select(); HIP_OK(hipDeviceSynchronize()); }
         device_winner=-1;
         tokens.resize(cp?cp->pos:0);
+        // A restored prefix must not inherit the draft vocabulary choice
+        // from the discarded suffix. Only the last window can affect it.
+        if (draft_head) {
+            const int n=std::min(int(tokens.size()),DraftHead::window);
+            draft_head->foreign=DraftHead::window;
+            if (n) draft_head->note(tokens.data()+(tokens.size()-n),n);
+        }
         if (cp) {
             scores=cp->scores;
             if (previous) std::copy(cp->hidden.begin(),cp->hidden.end(),previous);
@@ -1061,8 +1084,8 @@ struct Session {
         commit(&id,1);
     }
     float* slot_edge(int d, int position) { return pinned+size_t(d)*batch*wide+size_t(position%3)*wide; }
-    // The last five blocks of stage 2 run with the next cycle's verified token,
-    // balancing the three slots (measured 4/5/6: 159.0/160.8/160.5 t/s).
+    // Defer this many blocks of stage 2 until verification. Zero uses the
+    // normal whole-stage path. Placement and the prefill graph are unchanged.
     int pipe_tail=0;
     int split2() const { return int(stages[2]->blocks.size())-pipe_tail; }
     void decode3(int id, bool ranked) {
@@ -1295,6 +1318,37 @@ void serve(Session& session) {
     while (std::getline(std::cin,line)) {
         std::istringstream in(line); std::string cmd; in>>cmd;
         if (cmd=="Q" && end(in)) break;
+#ifdef NEMO_RX_LAB
+        // Laboratory build only. Switch after P has completed and before
+        // sampling, with no speculative slots left from the previous request.
+        if (cmd=="LAB" && session.pipe3 && prompt_ready && pending.empty() &&
+            session.tentative<0 && session.tentative2<0 && !session.tokens.empty() &&
+            session.stages[0]->clean() && session.stages[1]->clean() && session.stages[2]->clean()) {
+            int tail,full,policy;
+            if (number(in,tail) && number(in,full) && number(in,policy) && end(in) &&
+                tail>=0 && tail<int(session.stages[2]->blocks.size()) &&
+                full>=0 && full<=1 && policy>=0 && policy<=1) {
+                session.pipe_tail=tail;
+                session.draft->reset_policy();
+                session.draft->backoff=policy;
+                auto& h=*session.draft_head;
+                h.force_full=full;
+                h.n_short=h.n_full=h.n_restart=0;
+                session.p3n=session.rsn=0;
+                std::fill_n(session.p3,7,0.); std::fill_n(session.rs,6,0.);
+                std::cout<<"OK"<<std::endl;
+                continue;
+            }
+        }
+        if (cmd=="LAB_STATS" && session.pipe3 && end(in)) {
+            const auto& h=*session.draft_head;
+            std::cout<<"STATS "<<h.n_short<<" "<<h.n_full<<" "<<h.n_restart<<" "<<session.p3n<<" "<<session.rsn;
+            for (double t:session.p3) std::cout<<" "<<t/std::max(1L,session.p3n);
+            for (double t:session.rs) std::cout<<" "<<t/std::max(1L,session.rsn);
+            std::cout<<std::endl;
+            continue;
+        }
+#endif
         if (cmd=="R" && end(in)) {
             pending.clear();
             prompt_ready=false;

@@ -67,7 +67,7 @@ The experimental executable uses the normal Q8 path by default. It selects the n
 
 For the diagnostic A/B on this host use the same cuts and MTP configuration as above, with `NEMO_SERIAL_PREFILL=1 NEMO_MICRO=128`. Leave `NEMO_FDOT2` unset for A and set it to `1` for B. Presence of `NEMO_SERIAL_PREFILL` disables concurrent prefill workers, including the overlapping MTP KV worker. The target stages run in order, followed by the MTP KV pass. The split output head and decode retain their own scheduling. This mode is for functional checks and stage cost comparisons. Its throughput cannot establish performance under parallel loading.
 
-The host unexpectedly restarted during a separate, instrumented parallel experiment with a narrower kernel on the last GPU. Cause unknown. The expanded feature has only been exercised on an isolated GPU and with target prefill stages running sequentially. This is experimental code. It is not selected in the service or the default launcher.
+The host unexpectedly restarted during a separate, instrumented parallel experiment with a narrower kernel on the last GPU. Cause unknown. Subsequent capped runs exercised the expanded feature in the native X99 launcher with three concurrent prefill workers. The engine requires an explicit build option and runtime switch. No HTTP service was enabled.
 
 ## Limiting simultaneous prefill work
 
@@ -76,3 +76,15 @@ The host unexpectedly restarted during a separate, instrumented parallel experim
 Value 1 selects the diagnostic serial path. Unset the variable or set it to the number of GPUs to allow the full pipeline. `NEMO_SERIAL_PREFILL` still takes precedence if present. Stage timing counts time waiting for the preceding GPU separately from time queued for a slot. The slot queue is outside the busy and handoff wait counters. The CPU-only plan validates placement without starting a session.
 
 The X99 power trials use the optional Wave32 build in `build-rx-power`, 4096-token chunks, 128-row tiles, the same six GPUs and an independently applied driver cap of 129 W per board. The lower-concurrency profile uses `NEMO_STAGE_LIMIT=3`. Sensor power averages do not measure PSU input or sub-sample spikes.
+
+## Speculative decode on six RX 6700 boards
+
+The following settings apply to the three-token schedule with `NEMO_MTP`, `NEMO_BRANCH`, `NEMO_SPLIT_HEAD` and `NEMO_CHAIN` enabled. Unlike many older switches, the two boolean settings below parse literal `0` and `1`. They default to `0`.
+
+- `NEMO_PIPE_TAIL` sets the number of blocks on logical GPU 2 deferred to the verified token. It must leave at least one of that device's blocks on the speculative path. The default is five, clamped to the available block count minus one. With `NEMO_CUTS=9,15,21,27,34`, this device has six blocks. Zero processes all six on the proposed token. Once verified, the token continues directly on GPU 3. This preserves weight placement and prefill concurrency.
+- `NEMO_MTP_FULL=1` forces the draft projection to score all 262144 IDs. The default can use a 131072-ID subset during steady speculation. A token outside that subset switches drafting back to the full vocabulary for 64 tokens. Restarts and target verification always use the full vocabulary. Rewinding a prefix restores the draft vocabulary choice from its last 64 committed IDs.
+- `NEMO_MTP_BACKOFF=1` enables the existing adaptive policy. Fewer than six accepted guesses per 16 checks pause drafting for 64 steps. Check both accepted tokens per output and overall throughput. Comparing acceptance percentages alone can hide a reduction in coverage.
+
+The optional test build defines `NEMO_RX_LAB=1` at compile time. It accepts `LAB tail full backoff` on a clean speculative state after a prompt and `LAB_STATS` for counters and timings. Use `NEMO_CHAIN_TIMES=1` for timing and `NEMO_DRAFT_STATS=1` for per-request cumulative verified and accepted counts. Timing fields describe overlapping paths in milliseconds. Ordinary builds omit both LAB commands. Validate final settings with a fresh prompt and chain timing disabled.
+
+The X99 launcher selects `NEMO_PIPE_TAIL=0 NEMO_MTP_FULL=0 NEMO_MTP_BACKOFF=0`. For a fixed 16384-token input and 1024 greedy output tokens, the single-process comparison with chain timing off measured 58.59, 54.28, 53.75 and 59.59 tokens/s in order 0, 5, 5, 0. All four outputs matched, including 594 of 1023 accepted proposals. Both fresh baseline runs in separate processes had multi-second pauses. Treat the paired single-process comparison as the estimate of the scheduling gain. This is a local native profile. The standard engine default remains unchanged.
