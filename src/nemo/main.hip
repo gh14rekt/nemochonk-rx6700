@@ -353,6 +353,7 @@ struct Stage {
     bool tail;
     // Timings are local to a single stream. No cross-GPU timestamp subtraction.
     hipEvent_t marks[4]{};
+    hipEvent_t sent{};
     double incoming=0, compute=0, outgoing=0;
     hipStream_t stream{};
     Layer global;
@@ -419,6 +420,7 @@ struct Stage {
     ~Stage() {
         (void)hipSetDevice(device);
         for (auto marker:marks) if (marker) (void)hipEventDestroy(marker);
+        if (sent) (void)hipEventDestroy(sent);
         (void)hipStreamDestroy(stream);
     }
     // Chained branch on stage 1: keep the handoff in r, one block short.
@@ -521,7 +523,7 @@ struct Stage {
     }
     // Transfer only three 3072-wide vectors per edge. Pinned bounce buffers
     // avoid depending on P2P access across the host's two PCIe switches.
-    void step(const int* tokens, int pos, int n, float* input, float* output, bool last) {
+    void step(const int* tokens, int pos, int n, float* input, float* output, bool last, Stage* consumer=nullptr) {
         auto s=stream;
         const bool time=marks[0] && n>1;
         if (time) HIP_OK(hipEventRecord(marks[0],s));
@@ -550,6 +552,17 @@ struct Stage {
             }
         }
         HIP_OK(hipGetLastError());
+        if (consumer) {
+            // The very next step waits on the consumer stream, then does
+            // an ordinary blocking finish before reporting branch completion.
+            // No host access to this pinned row occurs between the stages.
+            if (!sent) HIP_OK(hipEventCreateWithFlags(&sent,hipEventDisableTiming));
+            HIP_OK(hipEventRecord(sent,s));
+            consumer->select();
+            HIP_OK(hipStreamWaitEvent(consumer->stream,sent,0));
+            select();
+            return;
+        }
         if (time) HIP_OK(hipEventRecord(marks[3],s));
         HIP_OK(hipStreamSynchronize(s));
         if (time) {
@@ -675,6 +688,11 @@ struct Session {
             if (cap[end] || stage_limit<1 || stage_limit>devices)
                 throw std::runtime_error("NEMO_STAGE_LIMIT must be 1..number of devices");
         }
+        if (const char* value=std::getenv("NEMO_TAIL_PRIORITY")) {
+            if (std::string_view(value)!="0" && std::string_view(value)!="1")
+                throw std::runtime_error("NEMO_TAIL_PRIORITY expects 0 or 1");
+            tail_priority=value[0]=='1';
+        }
         Placement plan(m,devices,ctx,use_mtp,split_head,pipe3,std::getenv("NEMO_CUTS"));
         plan.describe(m);
         if (chain && use_mtp && devices<3) throw std::runtime_error("chained draft needs at least 3 GPUs");
@@ -729,6 +747,9 @@ struct Session {
                     throw std::runtime_error(std::string(key)+" expects 0 or 1");
                 return value && value[0]=='1';
             };
+            event_edges=flag("NEMO_EVENT_EDGES");
+            if (event_edges && (devices!=6 || spec_gpus!=4))
+                throw std::runtime_error("NEMO_EVENT_EDGES requires six devices and four speculative stages");
             defer_chain=flag("NEMO_DEFER_CHAIN");
             if (defer_chain && devices<5)
                 throw std::runtime_error("NEMO_DEFER_CHAIN requires a device after GPU 3");
@@ -893,6 +914,7 @@ struct Session {
     // and KV stay resident, but only one stage executes its blocks at a time.
     const bool serial_prefill=std::getenv("NEMO_SERIAL_PREFILL");
     const bool stage_stats=std::getenv("NEMO_STAGE_STATS");
+    bool tail_priority=false;
     void forward(const int* ids, int count) {
         // Bound pipeline drain on short continuations; keep earlier tiles
         // equal so hidden[row] and the KV consumer agree on the last row.
@@ -903,9 +925,10 @@ struct Session {
             step=std::min(cap,16*((count+16*tiles-1)/(16*tiles)));
         }
         using Clock=std::chrono::steady_clock;
-        std::vector<double> busy, wait, fill;
+        std::vector<double> busy, wait, fill, queue_seconds;
         if (stage_stats) {
             busy.resize(devices+1); wait.resize(devices+1); fill.resize(devices+1);
+            queue_seconds.resize(devices+1);
             for (auto& stage:stages) stage->incoming=stage->compute=stage->outgoing=0;
         }
         auto start=stage_stats ? Clock::now() : Clock::time_point{};
@@ -920,7 +943,16 @@ struct Session {
         // Only ready tiles take a ticket. Never reserve a slot while waiting
         // for data from the preceding GPU. All counters use the handoff lock.
         const bool limit=stage_limit>1 && stage_limit<devices && !serial && count>step;
-        int next_ticket=0, admitted=stage_limit;
+        // One ready tile per worker. Give the last target first refusal,
+        // never reserving capacity before its input is ready. Draft KV uses
+        // a normal ticket. Every admission, including the tail, costs a slot.
+        int next_ticket=0, active=0;
+        std::vector<int> waiting(devices+1,INT_MAX);
+        auto can_run=[&](int d) {
+            if (active>=stage_limit) return false;
+            for (int ticket:waiting) if (ticket<waiting[d]) return false;
+            return true;
+        };
         auto append=[&](int i, int n) {
             if (!i && !base) { ++i; --n; }
             if (n) draft->append(previous+i*width,ids+i,base+i-1,n);
@@ -943,9 +975,14 @@ struct Session {
                         }
                         if (failure) return;
                         if (limit) {
-                            const int ticket=next_ticket++;
-                            changed.wait(g,[&]{return failure || ticket<admitted;});
+                            const auto ready=stage_stats ? Clock::now() : Clock::time_point{};
+                            waiting[d]=(tail_priority && d==last_gpu) ? -1 : next_ticket++;
+                            changed.wait(g,[&]{return failure || can_run(d);});
                             if (failure) return;
+                            waiting[d]=INT_MAX;
+                            ++active;
+                            if (active<stage_limit) changed.notify_all();
+                            if (stage_stats) queue_seconds[d]+=std::chrono::duration<double>(Clock::now()-ready).count();
                         }
                     }
                     // The hidden[t-1] handoff is already pinned and complete once
@@ -955,7 +992,7 @@ struct Session {
                         append(i,n);
                         if (stage_stats) busy[d]+=std::chrono::duration<double>(Clock::now()-begun).count();
                         if (limit) {
-                            { std::lock_guard<std::mutex> g(lock); ++admitted; }
+                            { std::lock_guard<std::mutex> g(lock); --active; }
                             changed.notify_all();
                         }
                         continue;
@@ -965,7 +1002,7 @@ struct Session {
                     stage.step(ids+i,base+i,n,d?edge(d-1):nullptr,d==last_gpu?(draft?previous+(i+1)*width:nullptr):edge(d),i+n==count);
                     if (stage_stats) busy[d]+=std::chrono::duration<double>(Clock::now()-begun).count();
                     if (count>step) {
-                        { std::lock_guard<std::mutex> g(lock); done[d]=i+n; if (limit) ++admitted; }
+                        { std::lock_guard<std::mutex> g(lock); done[d]=i+n; if (limit) --active; }
                         changed.notify_all();
                     }
                 }
@@ -1006,6 +1043,7 @@ struct Session {
             std::cerr<<" in"; for (auto& stage:stages) std::cerr<<" "<<stage->incoming;
             std::cerr<<" blocks"; for (auto& stage:stages) std::cerr<<" "<<stage->compute;
             std::cerr<<" out"; for (auto& stage:stages) std::cerr<<" "<<stage->outgoing;
+            std::cerr<<" queue"; for (double s:queue_seconds) std::cerr<<" "<<s;
             std::cerr<<"\n";
         }
     }
@@ -1157,6 +1195,7 @@ struct Session {
     // verified pass. The layer cuts and the prefill graph stay fixed.
     int pipe_tail=0;
     bool defer_chain=false;
+    bool event_edges=false;
     void decode3(int id, bool ranked) {
         const int pos=int(tokens.size());
         const bool hit=tentative>=0 && tentative==id;
@@ -1171,8 +1210,14 @@ struct Session {
             stages[d]->select();
             if (spec) stages[d]->speculate();
             else if (!stages[d]->clean()) throw std::runtime_error("verified token over speculative banks");
+            // In this schedule consecutive calls on the same host branch
+            // own GPU 4 then 5 on the target, and 1 then 2 on a steady guess.
+            // Restart B must still publish each completed stage to C.
+            const bool edge=event_edges && spec_gpus==4 &&
+                ((d==4 && !spec) || (d==1 && spec && hit));
             stages[d]->step(&token,position,1,d?slot_edge(d-1,position):nullptr,
-                            d==last_gpu?previous+width:slot_edge(d,position),true);
+                            d==last_gpu?previous+width:slot_edge(d,position),true,
+                            edge ? stages[d+1].get() : nullptr);
             if (spec) stages[d]->settle();
         };
         const int boundary=spec_gpus-1;
