@@ -161,6 +161,9 @@ struct DraftHead {
     bool force_full=false;
 #ifdef NEMO_RX_LAB
     long n_short=0, n_full=0, n_restart=0;
+    bool distributed_restart=false;
+#else
+    static constexpr bool distributed_restart=false;
 #endif
     void note(const int* ids, int n) {
         for (int i=0;i<n;++i) {
@@ -238,7 +241,7 @@ struct DraftHead {
         const int n=full ? count[0] : small;
         constexpr int order[parts]={0,3,1,2}; // host parts load their input first
         for (int i:order) {
-            const bool moved=restart && host_of[i]!=device[i];
+            const bool moved=restart && !distributed_restart && host_of[i]!=device[i];
             const int at=moved ? host_of[i] : i;
             auto& p=part[at];
             HIP_OK(hipSetDevice(device[at]));
@@ -256,7 +259,7 @@ struct DraftHead {
             HIP_OK(hipMemcpyAsync(best+i,result,sizeof(*best),hipMemcpyDeviceToHost,p.stream));
         }
         for (int i=0;i<parts;++i) {
-            if (restart && host_of[i]!=device[i]) continue;
+            if (restart && !distributed_restart && host_of[i]!=device[i]) continue;
             HIP_OK(hipSetDevice(device[i]));
             HIP_OK(hipStreamSynchronize(part[i].stream));
         }

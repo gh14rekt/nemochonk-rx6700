@@ -370,7 +370,7 @@ struct Stage {
     const QBlock* table=nullptr;
     const float *read=nullptr, *gain=nullptr;
     const void* head=nullptr;
-    Stage(Model& m, int d, int ctx,const Placement& plan):
+    Stage(Model& m, int d, int ctx,const Placement& plan,int spec_gpus):
         device(d),tail(d+1==int(plan.resident.size())),global(m,"",ctx) {
         const auto& cuts=plan.cuts;
         select();
@@ -390,7 +390,7 @@ struct Stage {
         if (!d) ids=static_cast<int*>(global.reserve(tile_rows*sizeof(int)));
         if (!d) table=static_cast<const QBlock*>(global.get("token_embd.weight"));
         for (int i=cuts[d]; i<cuts[d+1]; ++i) blocks.push_back(std::make_unique<Block>(m,i,ctx,scratch,buf));
-        if (use_mtp && d<3 && !tail) {
+        if (use_mtp && d<spec_gpus && !tail) {
             for (auto& b:blocks) {
                 auto& states=b->l.states;
                 if (!use_branch) {
@@ -445,7 +445,7 @@ struct Stage {
     }
     // Proposal streams have joined. Publish only pending GDP branches and
     // their checkpoint views; the deferred block runs on committed state.
-    // Pipelined speculation over GDP bank rings (stages 0..2 only).
+    // Each speculative stage has one committed and two spare GDP banks.
     void ring_init() {
         select();
         for (auto& b:blocks) if (b->gdp) {
@@ -583,6 +583,48 @@ struct Session {
     int ctx;
     int devices=0, last_gpu=0;
     int stage_limit=0;
+    // Number of GPUs processing the next token, independent of chain length.
+    int spec_gpus=3;
+#ifdef NEMO_RX_LAB
+    int spec_capacity=3;
+    // Opt-in lab test. The sender writes a 36 KiB row into a slot on
+    // the receiver. The consumer reads locally after producer stream sync.
+    std::vector<float*> peer_slots;
+    bool use_peers=false;
+    void prepare_peers() {
+        peer_slots.assign(last_gpu,nullptr);
+        auto node=[](int d) {
+            hipDeviceProp_t prop{};
+            HIP_OK(hipGetDeviceProperties(&prop,d));
+            char path[128];
+            std::snprintf(path,sizeof(path),"/sys/bus/pci/devices/%04x:%02x:%02x.0/numa_node",
+                          prop.pciDomainID,prop.pciBusID,prop.pciDeviceID);
+            int numa=-1;
+            if (!(std::ifstream(path)>>numa)) return -1;
+            return numa;
+        };
+        int ready=0;
+        for (int d=0;d<last_gpu;++d) {
+            const int a=node(d), b=node(d+1);
+            int ok=0;
+            if (a>=0 && a==b) HIP_OK(hipDeviceCanAccessPeer(&ok,d,d+1));
+            if (ok) {
+                stages[d]->select();
+                HIP_OK(hipDeviceEnablePeerAccess(d+1,0));
+                stages[d+1]->select();
+                peer_slots[d]=stages[d+1]->global.alloc(3*size_t(wide));
+                ++ready;
+            }
+            std::cerr<<"relay "<<d<<"->"<<d+1<<" nodes="<<a<<","<<b
+                     <<" route="<<(ok?"peer-write":"host")<<'\n';
+        }
+        if (!ready) throw std::runtime_error("no same-node peer slots");
+    }
+    // Target per-stage elapsed times, then draft-start / pick / last speculative
+    // stage / chain-start / chain-end / projection-end / total. All in ms.
+    std::array<double,13> restart_profile{};
+    long restart_profile_n=0;
+#endif
     std::vector<std::unique_ptr<Stage>> stages;
     int batch = 1024;
     int chunk = 1024;
@@ -645,7 +687,17 @@ struct Session {
                                          " (free MiB "+std::to_string(free>>20)+")");
         }
         stages.reserve(devices);
-        for (int d=0;d<devices;++d) stages.emplace_back(std::make_unique<Stage>(m,d,ctx,plan));
+        if (const char* n=std::getenv("NEMO_SPEC_GPUS")) {
+            if (!pipe3 || (std::string_view(n)!="3" && std::string_view(n)!="4"))
+                throw std::runtime_error("NEMO_SPEC_GPUS requires 3 or 4 in the three-token schedule");
+            spec_gpus=n[0]-'0';
+            if (spec_gpus>=devices)
+                throw std::runtime_error("speculative prefix must leave a target GPU");
+        }
+#ifdef NEMO_RX_LAB
+        spec_capacity=spec_gpus;
+#endif
+        for (int d=0;d<devices;++d) stages.emplace_back(std::make_unique<Stage>(m,d,ctx,plan,spec_gpus));
         if (split_head) split=std::make_unique<SplitHead>(m,stages);
         // Only the three-token schedule overlaps both projections and needs
         // a second set of head weights. Other paths share the target head.
@@ -660,8 +712,8 @@ struct Session {
         }
         if (pipe3) {
             if (!draft || !draft_head) throw std::runtime_error("NEMO_PIPE3 needs NEMO_MTP and the split head");
-            const int count=int(stages[2]->blocks.size());
-            pipe_tail=std::min(5,count-1);
+            const int count=int(stages[spec_gpus-1]->blocks.size());
+            pipe_tail=spec_gpus==4 ? 0 : std::min(5,count-1);
             if (const char* value=std::getenv("NEMO_PIPE_TAIL")) {
                 const std::string arg(value);
                 if (arg.empty() || arg.size()>2 || arg.find_first_not_of("0123456789")!=std::string::npos)
@@ -670,15 +722,21 @@ struct Session {
                 if (pipe_tail>=count)
                     throw std::runtime_error("NEMO_PIPE_TAIL must leave at least one block on the speculative path");
             }
-            for (int d=0;d<3;++d) stages[d]->ring_init();
+            for (int d=0;d<spec_gpus;++d) stages[d]->ring_init();
             auto flag=[](const char* key) {
                 const char* value=std::getenv(key);
                 if (value && std::string_view(value)!="0" && std::string_view(value)!="1")
                     throw std::runtime_error(std::string(key)+" expects 0 or 1");
                 return value && value[0]=='1';
             };
+            defer_chain=flag("NEMO_DEFER_CHAIN");
+            if (defer_chain && devices<5)
+                throw std::runtime_error("NEMO_DEFER_CHAIN requires a device after GPU 3");
             draft->backoff=flag("NEMO_MTP_BACKOFF");
             draft_head->force_full=flag("NEMO_MTP_FULL");
+#ifdef NEMO_RX_LAB
+            if (flag("NEMO_LAB_P2P")) prepare_peers();
+#endif
         }
         if (!split && (top_detail::enabled || cdf_detail::enabled || topk_detail::enabled)) {
             stages.back()->select();
@@ -694,6 +752,12 @@ struct Session {
         if (draft || state_test) previous=pinned+size_t(last_gpu)*batch*wide;
     }
     ~Session() {
+#ifdef NEMO_RX_LAB
+        for (int d=0;d<int(peer_slots.size());++d) if (peer_slots[d]) {
+            (void)hipSetDevice(d);
+            (void)hipDeviceDisablePeerAccess(d+1);
+        }
+#endif
         if (pinned) (void)hipHostFree(pinned);
         if (time_chain && rsn) std::cerr<<"pipe3 restart n="<<rsn<<" x: S0 "<<rs[0]/rsn<<" S1 "<<rs[1]/rsn<<" S2 "<<rs[2]/rsn<<" S3 "<<rs[3]/rsn<<" head "<<rs[4]/rsn<<" total "<<rs[5]/rsn<<'\n';
         if (time_chain && p3n) std::cerr<<"pipe3 steady n="<<p3n<<" A: S3 "<<p3[0]/p3n<<" head "<<p3[1]/p3n<<" | B: S1 "<<p3[2]/p3n<<" S2 "<<p3[3]/p3n<<" | C: draft "<<p3[4]/p3n<<" S0 "<<p3[5]/p3n<<" | total "<<p3[6]/p3n<<'\n';
@@ -790,7 +854,7 @@ struct Session {
     }
     void discard() {
         if (pipe3) {
-            for (int d=0;d<3;++d) stages[d]->flush_spec();
+            for (int d=0;d<spec_gpus;++d) stages[d]->flush_spec();
             tentative=tentative2=-1;
             return;
         }
@@ -1083,18 +1147,23 @@ struct Session {
         }
         commit(&id,1);
     }
-    float* slot_edge(int d, int position) { return pinned+size_t(d)*batch*wide+size_t(position%3)*wide; }
-    // Defer this many blocks of stage 2 until verification. Zero uses the
-    // normal whole-stage path. Placement and the prefill graph are unchanged.
+    float* slot_edge(int d, int position) {
+#ifdef NEMO_RX_LAB
+        if (use_peers && peer_slots[d]) return peer_slots[d]+size_t(position%3)*wide;
+#endif
+        return pinned+size_t(d)*batch*wide+size_t(position%3)*wide;
+    }
+    // Optionally leave a suffix of the last speculative stage for the
+    // verified pass. The layer cuts and the prefill graph stay fixed.
     int pipe_tail=0;
-    int split2() const { return int(stages[2]->blocks.size())-pipe_tail; }
+    bool defer_chain=false;
     void decode3(int id, bool ranked) {
         const int pos=int(tokens.size());
         const bool hit=tentative>=0 && tentative==id;
         if (tentative>=0 && !std::exchange(observed,false)) draft->observe(hit);
         const int next=tentative2; // in flight at pos+1 (stage 0 done) when hit
-        if (hit) for (int d=0;d<3;++d) stages[d]->commit_oldest();
-        else for (int d=0;d<3;++d) stages[d]->flush_spec();
+        if (hit) for (int d=0;d<spec_gpus;++d) stages[d]->commit_oldest();
+        else for (int d=0;d<spec_gpus;++d) stages[d]->flush_spec();
         tentative=tentative2=-1;
         auto* host=ranked ? reinterpret_cast<top_detail::Best*>(cdf_host) : nullptr;
         int projected=-1;
@@ -1106,14 +1175,22 @@ struct Session {
                             d==last_gpu?previous+width:slot_edge(d,position),true);
             if (spec) stages[d]->settle();
         };
-        // The completed prefix spans stages 0..2. The remaining stages form
+        const int boundary=spec_gpus-1;
+        const int end=int(stages[boundary]->blocks.size()), split_at=end-pipe_tail;
+        auto propose=[&](int d,int token,int position) {
+            if (d==boundary && pipe_tail)
+                stages[d]->range(token,position,slot_edge(d-1,position),nullptr,0,split_at,true);
+            else run(d,token,position,true);
+        };
+        // The speculative prefix is committed as a unit. The remaining stages form
         // one logical tail and run in order, including all extra GPUs.
         auto finish_target=[&] {
-            for (int d=3;d<devices;++d) run(d,id,pos,false);
+            if (pipe_tail) stages[boundary]->range(id,pos,nullptr,slot_edge(boundary,pos),split_at,end,false);
+            for (int d=spec_gpus;d<devices;++d) run(d,id,pos,false);
         };
         const bool speculate=draft->enabled() && pos+2<ctx;
         if (hit && speculate && next>=0) {
-            // Steady: A = id finishes; B = next crosses stages 1..2; C is drafted
+            // Steady: A = id finishes; B = next finishes the prefix; C is drafted
             // from hidden[pos-1], id and B, and enters stage 0.
             using Clock=std::chrono::steady_clock;
             const auto t0=Clock::now();
@@ -1121,8 +1198,7 @@ struct Session {
             double tb1=0,tb2=0,tc1=0,tc2=0,ta1=0,ta2=0;
             auto b_task=std::async(std::launch::async,[&] {
                 run(1,next,pos+1,true); tb1=since();
-                if (pipe_tail) stages[2]->range(next,pos+1,slot_edge(1,pos+1),nullptr,0,split2(),true);
-                else run(2,next,pos+1,true);
+                for (int d=2;d<spec_gpus;++d) propose(d,next,pos+1);
                 tb2=since();
             });
             auto c_task=std::async(std::launch::async,[&] {
@@ -1134,7 +1210,6 @@ struct Session {
             });
             std::exception_ptr failure;
             try {
-                if (pipe_tail) stages[2]->range(id,pos,nullptr,slot_edge(2,pos),split2(),int(stages[2]->blocks.size()),false);
                 finish_target(); ta1=since();
                 projected=split->project_host(previous+width,host); ta2=since();
             } catch (...) { failure=std::current_exception(); }
@@ -1148,21 +1223,27 @@ struct Session {
             return;
         }
         if (hit) {
-            // Drafting paused: finish id (stages 0..2 done) and drop the one behind.
+            // Drafting paused: finish id (prefix done) and drop the one behind.
             // MTP row pos-1 still holds the chained estimate: write the real pair.
             stages[0]->flush_spec();
             draft->append(previous,&id,pos-1,1);
-            if (pipe_tail) stages[2]->range(id,pos,nullptr,slot_edge(2,pos),split2(),int(stages[2]->blocks.size()),false);
             finish_target();
             commit(&id,1);
             return;
         }
         if (!speculate) return forward(&id,1);
         // Restart: id crosses every stage; B (fresh draft) follows it through
-        // stages 0..2; C (chained) follows B into stage 0.
+        // the speculative prefix; C (chained) follows B into stage 0.
         std::mutex lock;
         std::condition_variable changed;
         int done=0, b_done=0;
+#ifdef NEMO_RX_LAB
+        const auto prof_start=std::chrono::steady_clock::now();
+        std::array<double,13> stamp{};
+        auto stamp_at=[&](size_t k) {
+            if (time_chain) stamp[k]=std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-prof_start).count();
+        };
+#endif
         bool drafted=false, failed=false;
         int b_guess=-1;
         auto wait=[&](auto pred) {
@@ -1179,25 +1260,41 @@ struct Session {
                 // Keep the draft off GPU 0 while the verified token's stage 0 runs.
                 if (!wait([&]{return done>0;})) return;
                 // Restart picks run on GPUs 0 and 3, off the target token's path.
+#ifdef NEMO_RX_LAB
+                stamp_at(6);
+#endif
                 draft_head->restart=true;
                 const int g=draft->predict(previous,id,pos-1);
+#ifdef NEMO_RX_LAB
+                stamp_at(7);
+#endif
                 mark([&]{ b_guess=g; drafted=true; });
-                for (int d=0;d<3;++d) {
+                for (int d=0;d<spec_gpus;++d) {
                     if (!wait([&]{return done>d;})) return;
-                    if (d==2 && pipe_tail) stages[2]->range(g,pos+1,slot_edge(1,pos+1),nullptr,0,split2(),true);
-                    else run(d,g,pos+1,true);
+                    propose(d,g,pos+1);
                     mark([&]{ b_done=d+1; });
                 }
+#ifdef NEMO_RX_LAB
+                stamp_at(8);
+#endif
             } catch (...) { mark([&]{ failed=true; }); throw; }
         });
         auto c_task=std::async(std::launch::async,[&] {
             try {
                 // Chain after B leaves stage 0: the chained MTP and its projection
                 // would otherwise slow B's stage 0 on GPU 0 (restart -0.4 ms).
-                if (!wait([&]{return drafted && b_done>0;})) return -1;
+                // GPU 3 also holds draft output shards. Optionally keep the
+                // chained pick off it until the verified token has passed.
+                if (!wait([&]{return drafted && b_done>0 && (!defer_chain || done>=4);})) return -1;
+#ifdef NEMO_RX_LAB
+                stamp_at(9);
+#endif
                 draft->chain(b_guess,pos);
                 const int g=draft->pick(pos);
                 run(0,g,pos+2,true);
+#ifdef NEMO_RX_LAB
+                stamp_at(10);
+#endif
                 return g;
             } catch (...) { mark([&]{ failed=true; }); throw; }
         });
@@ -1207,13 +1304,19 @@ struct Session {
         double rt[6]={};
         try {
             for (int d=0;d<devices;++d) {
-                if (d==2 && pipe_tail) stages[2]->range(id,pos,slot_edge(1,pos),slot_edge(2,pos),0,int(stages[2]->blocks.size()),false);
+                if (d==boundary && pipe_tail) stages[d]->range(id,pos,slot_edge(d-1,pos),slot_edge(d,pos),0,end,false);
                 else run(d,id,pos,false);
+#ifdef NEMO_RX_LAB
+                if (d<6) stamp_at(size_t(d));
+#endif
                 rt[std::min(d,3)]=rms();
                 mark([&]{ done=d+1; });
             }
             projected=split->project_host(previous+width,host);
             rt[4]=rms();
+#ifdef NEMO_RX_LAB
+            stamp_at(11);
+#endif
         } catch (...) { failure=std::current_exception(); mark([&]{ failed=true; }); }
         try { b_task.get(); } catch (...) { if (!failure) failure=std::current_exception(); }
         int g=-1;
@@ -1223,6 +1326,13 @@ struct Session {
         draft_head->restart=false;
         tentative=b_guess; tentative2=g;
         commit(&id,1,projected);
+#ifdef NEMO_RX_LAB
+        if (time_chain) {
+            stamp_at(12);
+            ++restart_profile_n;
+            for (size_t i=0;i<stamp.size();++i) restart_profile[i]+=stamp[i];
+        }
+#endif
         if (time_chain) { rt[5]=rms(); ++rsn; for (int i=0;i<6;++i) rs[i]+=rt[i]; }
     }
     // One-time warm-up after load: the first integer-path prefill pays ~0.5 s
@@ -1321,12 +1431,34 @@ void serve(Session& session) {
 #ifdef NEMO_RX_LAB
         // Laboratory build only. Switch after P has completed and before
         // sampling, with no speculative slots left from the previous request.
+        if (cmd=="LAB_DEPTH" && session.pipe3 && prompt_ready && pending.empty() &&
+            session.tentative<0 && session.tentative2<0 && !session.tokens.empty() &&
+            std::all_of(session.stages.begin(),session.stages.end(),[](auto& st){return st->clean();})) {
+            int n,distributed,delay,peers;
+            if (number(in,n) && number(in,distributed) && number(in,delay) && number(in,peers) && end(in) && n>=3 && n<=session.spec_capacity &&
+                peers>=0 && peers<=1 && (!peers || !session.peer_slots.empty()) &&
+                distributed>=0 && distributed<=1 && delay>=0 && delay<=1 && (!delay || session.devices>=5) && !session.pipe_tail) {
+                session.spec_gpus=n;
+                session.draft_head->distributed_restart=distributed;
+                session.defer_chain=delay;
+                session.use_peers=peers;
+                session.restart_profile_n=0; session.restart_profile.fill(0.);
+                std::cout<<"OK"<<std::endl;
+                continue;
+            }
+        }
+        if (cmd=="LAB_RESTART" && session.pipe3 && session.time_chain && end(in)) {
+            std::cout<<"RESTART "<<session.restart_profile_n;
+            for (double t:session.restart_profile) std::cout<<" "<<t/std::max(1L,session.restart_profile_n);
+            std::cout<<std::endl;
+            continue;
+        }
         if (cmd=="LAB" && session.pipe3 && prompt_ready && pending.empty() &&
             session.tentative<0 && session.tentative2<0 && !session.tokens.empty() &&
-            session.stages[0]->clean() && session.stages[1]->clean() && session.stages[2]->clean()) {
+            std::all_of(session.stages.begin(),session.stages.end(),[](auto& st){return st->clean();})) {
             int tail,full,policy;
             if (number(in,tail) && number(in,full) && number(in,policy) && end(in) &&
-                tail>=0 && tail<int(session.stages[2]->blocks.size()) &&
+                tail>=0 && tail<int(session.stages[session.spec_gpus-1]->blocks.size()) &&
                 full>=0 && full<=1 && policy>=0 && policy<=1) {
                 session.pipe_tail=tail;
                 session.draft->reset_policy();
