@@ -330,6 +330,12 @@ void mx_batch_pair(const void* up, const void* down, BatchScratch& b, int n, hip
     HIP_OK(hipGetLastError());
     pack<hidden/32, true><<<count*hidden/64, 64, 0, s>>>(b.h, b.packed, mx_a8);
     HIP_OK(hipGetLastError());
+#ifdef NEMO_RX_FDOT2
+    static const bool wave32=[] { auto p=std::getenv("NEMO_MX_DOWN32");return p && p[0]=='1' && !p[1]; }();
+    if(Plane && !mx_a8 && wave32)
+        rx_down32(down,b.group_tiles,b.group_counts,b.group_order,b.packed,b.rows,group_bound(count),s);
+    else
+#endif
     if constexpr (Plane)
         (mx_a8 ? mx_ws_down<true> : mx_ws_down<false>)<<<dim3(latent/mx_down_rows, group_bound(count)), mx_down_threads, 0, s>>>(
             down, b.group_tiles, b.group_counts, b.group_order, b.packed, b.rows);

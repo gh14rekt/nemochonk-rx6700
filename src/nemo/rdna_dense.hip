@@ -83,10 +83,93 @@ static bool launch(const void* weights,const float* input,float* output,hipStrea
     return true;
 }
 }
+namespace dense_fdot {
+template<int A,int B,int T> struct Fetch {
+    H4 x[A*8/T],w[B*8/T];
+};
+template<int A,int B> struct Tile {
+    H2 x[16][A+4],w[16][B+4];
+};
+template<int A,int B,int T>
+__device__ __forceinline__ void fetch(Fetch<A,B,T>& f,int t,int h,int K,const B4* bytes,const H2* scales,const F4* x){
+#pragma unroll
+    for(int k=0;k<A*8/T;k++){
+        int r=t+k*T;
+        f.x[k]=__builtin_convertvector(x[(blockIdx.y*A+r/8)*(K/4)+h*8+(r&7)],H4);
+    }
+#pragma unroll
+    for(int k=0;k<B*4/T;k++){
+        int r=t+k*T,c=r%8,i=(blockIdx.x*(B/2)+r/8)*(K/32)+h;
+        int offset=i*16+(c/2)*4+(c%2);
+        H2 d=scales[i];
+        f.w[k*2]=__builtin_convertvector(bytes[offset],H4)*d.x;
+        f.w[k*2+1]=__builtin_convertvector(bytes[offset+2],H4)*d.y;
+    }
+}
+template<int A,int B,int T>
+__device__ __forceinline__ void store_tile(Tile<A,B>& a,int t, const Fetch<A,B,T>& f){
+#pragma unroll
+    for(int k=0;k<A*8/T;k++){
+        int r=(t+k*T)/8,j=2*(t%8);
+        a.x[j][r]=f.x[k].lo;a.x[j+1][r]=f.x[k].hi;
+    }
+#pragma unroll
+    for(int k=0;k<B*4/T;k++){
+        int r=2*((t+k*T)/8),j=2*(t%8);
+        a.w[j][r]=f.w[k*2].lo; a.w[j+1][r]=f.w[k*2].hi;
+        a.w[j][r+1]=f.w[k*2+1].lo; a.w[j+1][r+1]=f.w[k*2+1].hi;
+    }
+}
+template<int A,int B,int R,int C,int T=A*B/R/C>
+__global__ void __launch_bounds__(T) tiled(const B4* q,const H2* d,const F4* x,float* y,int K,int N) {
+    static_assert(A*8%T==0 && B*4%T==0 && T%32==0 && A%R==0 && B%C==0);
+    __shared__ Tile<A,B> buf[2];
+    int t=threadIdx.x, row=R*(t/(B/C)), col=C*(t%(B/C));
+    float acc[R][C]={};
+    Fetch<A,B,T> f;
+    fetch(f,t,0,K,q,d,x);store_tile(buf[0],t,f);
+    __syncthreads();
+#pragma unroll 1
+    for(int k=0;k<K/32;k++){
+        if(k+1<K/32)fetch(f,t,k+1,K,q,d,x);
+#pragma unroll
+        for(int p=0;p<16;p++){
+            H2 a[R],b[C];
+#pragma unroll
+            for(int i=0;i<R;i++)a[i]=buf[k&1].x[p][row+i];
+#pragma unroll
+            for(int j=0;j<C;j++)b[j]=buf[k&1].w[p][col+j];
+#pragma unroll
+            for(int i=0;i<R;i++)
+#pragma unroll
+                for(int j=0;j<C;j++)acc[i][j]=__builtin_amdgcn_fdot2(a[i],b[j],acc[i][j],false);
+        }
+        if(k+1<K/32)store_tile(buf[(k+1)&1],t,f);
+        __syncthreads();
+    }
+#pragma unroll
+    for(int i=0;i<R;i++)
+#pragma unroll
+        for(int j=0;j<C;j++)y[(blockIdx.y*A+row+i)*N+blockIdx.x*B+col+j]=acc[i][j];
+}
+
+// Only called on whitelisted full tiles. Preserve K accumulation order.
+static bool tuned(const void* w,const float* x,float* y,int K,int N,hipStream_t stream) {
+    const auto* scales=reinterpret_cast<const H2*>(static_cast<const unsigned char*>(w)+K*N);
+#define RUN(A,B,R,C) tiled<A,B,R,C><<<dim3(N/B,128/A),A*B/R/C,0,stream>>>(static_cast<const B4*>(w),scales,reinterpret_cast<const F4*>(x),y,K,N)
+    if(K!=3072 || N==3072) { RUN(64,32,4,4); }
+    else if(N==768) { RUN(32,64,4,4); }
+    else if(N==4608 || N==9216) { RUN(128,64,8,4); }
+    else { RUN(64,128,8,4); }
+#undef RUN
+    return true;
+}
+}
 // Strict whitelist. All other shapes continue through the original path.
 bool try_dense_fdot(const void* w,const float* x,float* y,int in,int out,int n,hipStream_t stream) {
     if(n!=128) return false;
-#define TRY(K,N) if(in==(K) && out==(N)) return dense_fdot::launch<K,N>(w,x,y,stream)
+    static const bool tune=[] { auto p=std::getenv("NEMO_FDOT2_TILES"); return p && p[0]=='1' && !p[1]; }();
+#define TRY(K,N) if(in==(K) && out==(N)) return tune ? dense_fdot::tuned(w,x,y,K,N,stream) : dense_fdot::launch<K,N>(w,x,y,stream)
     TRY(3072,9216);
     TRY(3072,3072);
     TRY(3072,4608);

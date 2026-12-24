@@ -221,6 +221,59 @@ __global__ void recur_pair(const float* state, const float* __restrict__ qkv,
     if (!lane) output[row] = result;
 }
 
+#if defined(NEMO_RX_FDOT2)
+// Batch counterpart to recur_pair on gfx1031. Each half-wave owns one
+// 128-element state row across the entire microbatch. The first butterfly
+// (distance 32) is a local add and the remaining five stay in that half.
+const bool batch_pair = [] {
+    const char* mode = std::getenv("NEMO_GDP_BATCH_PAIR");
+    return mode && mode[0] == '1' && !mode[1];
+}();
+
+__global__ void recur_pair_batch(float* __restrict__ state, const float* __restrict__ qkv,
+                                 const float* decay, const float* beta, float* output, int n) {
+    static_assert(dk == 128 && dv % 2 == 0 && steps == 3);
+    const int row = blockIdx.x * 2 + threadIdx.x / 32;
+    const int lane = threadIdx.x % 32, h = row / dv, j = row % dv;
+    float* s = state + row * dk + lane;
+    float a = s[0], b = s[64], c = s[32], e = s[96];
+    for (int f = 0; f < n; ++f) {
+        const float* q = qkv + h * dk + lane;
+        const float* k = qkv + nq + lane;
+        const float* v = qkv + nq + nk + j;
+        const float d = decay[h];
+        a *= d;
+        b *= d;
+        c *= d;
+        e *= d;
+#pragma unroll
+        for (int u = 0; u < steps; ++u) {
+            const int t = h * steps + u;
+            const float* key = k + t * dk;
+            const float ka = key[0], kb = key[64], kc = key[32], ke = key[96];
+            const float lo = a * ka + b * kb, hi = c * kc + e * ke;
+            const float prediction = row_sum<true, true>(lo + hi);
+            const float delta = beta[t] * (v[t * dv] - prediction);
+            a = fmaf(ka, delta, a);
+            b = fmaf(kb, delta, b);
+            c = fmaf(kc, delta, c);
+            e = fmaf(ke, delta, e);
+        }
+        const float lo = a * q[0] + b * q[64], hi = c * q[32] + e * q[96];
+        const float result = row_sum<true, true>(lo + hi);
+        if (!lane) output[row] = result;
+        qkv += channels;
+        beta += steps * heads;
+        decay += heads;
+        output += nv;
+    }
+    s[0] = a;
+    s[64] = b;
+    s[32] = c;
+    s[96] = e;
+}
+#endif
+
 template<bool branch>
 inline void decode(float* matrix, const float* qkv, const float* decay, const float* beta,
                    float* output, float* alternate, hipStream_t s) {
@@ -368,6 +421,11 @@ struct GDP {
             prepared, history, cq, ck, cv, d, b, a_log, dt_bias, raw, nullptr);
         finish_history<<<(channels + 255) / 256, 256, 0, s>>>(history, raw, n);
         float* out = raw; // Raw projections are dead after the history commit.
+#if defined(NEMO_RX_FDOT2)
+        if (batch_pair)
+            recur_pair_batch<<<nv / 2, 64, 0, s>>>(matrix, prepared, d, b, out, n);
+        else
+#endif
         if (batch_dpp)
             recur<true, true><<<nv, 64, 0, s>>>(matrix, prepared, d, b, out, n, nullptr);
         else
