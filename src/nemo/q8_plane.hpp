@@ -122,30 +122,31 @@ struct Stripe {
     __half scale[4];
 };
 
-template<int N>
+template<int N, bool Shared=false>
 __device__ __forceinline__ Stripe fetch_stripe(const Pair* q, const uint32_t* d,
-        const Inputs* x, int k) {
+        const Inputs* x, const Inputs* sx, int k) {
     Stripe p;
-    p.a = x[k];
+    if constexpr (Shared) p.a = sx[k];
+    else p.a = x[k];
     load_pairs(q, d, N, 0, k, p.v, p.scale);
     return p;
 }
 
-template<int N>
+template<int N, bool Shared=false>
 __device__ __forceinline__ void stream_four_rows(const Pair* __restrict__ q,
         const uint32_t* __restrict__ d, const Inputs* __restrict__ x,
-        float* __restrict__ y, int base) {
-    static_assert(N == 384 || N == 512);
+        float* __restrict__ y, int base, const Inputs* sx=nullptr) {
+    static_assert(N == 384 || N == 512 || N == 1536);
     const int lane = threadIdx.x % 64;
     const int row = base + 4 * __builtin_amdgcn_readfirstlane(threadIdx.x / 64);
     q += (row/2)*N;
     d += (row/2)*(N/4);
     float acc[4] = {};
-    Stripe current = fetch_stripe<N>(q, d, x, lane);
+    Stripe current = fetch_stripe<N,Shared>(q, d, x, sx, lane);
 #pragma unroll
     for (int k = 0; k < N; k += 64) {
         Stripe next;
-        if (k + 64 < N) next = fetch_stripe<N>(q, d, x, lane + k + 64);
+        if (k + 64 < N) next = fetch_stripe<N,Shared>(q, d, x, sx, lane + k + 64);
         // Bound the scheduling window to two stripes. Not a waitcnt or
         // a workgroup barrier: the next stripe can still be in flight.
         __builtin_amdgcn_sched_barrier(0);
@@ -169,6 +170,15 @@ template<int N>
 __global__ void __launch_bounds__(256) streamed(const Pair* q, const uint32_t* d,
         const Inputs* x, float* y) {
     stream_four_rows<N>(q, d, x, y, blockIdx.x * 16);
+}
+
+template<int N>
+__global__ void __launch_bounds__(256) streamed_shared(const Pair* q, const uint32_t* d,
+        const Inputs* x, float* y) {
+    __shared__ Inputs sx[N];
+    for (int i = threadIdx.x; i < N; i += 256) sx[i] = x[i];
+    __syncthreads();
+    stream_four_rows<N,true>(q, d, x, y, blockIdx.x * 16, sx);
 }
 
 // Full tiles only. Trade two K steps x two rows for one x four: same
@@ -250,9 +260,11 @@ void q8_plane(const void* w, const float* x, float* y, int in, int out, hipStrea
     if (fast_mode && out >= 128 && !(out%8) && !(in%1024)) {
         if (fast_mode == 2 && out >= 3072 && !(out%16)) {
             if (in == 3072)
-                streamed<3072/8><<<out/16,256,0,s>>>(q,d,a,y);
+                streamed_shared<3072/8><<<out/16,256,0,s>>>(q,d,a,y);
             else if (in == 4096)
-                streamed<4096/8><<<out/16,256,0,s>>>(q,d,a,y);
+                streamed_shared<4096/8><<<out/16,256,0,s>>>(q,d,a,y);
+            else if (in == 12288)
+                streamed<12288/8><<<out/16,256,0,s>>>(q,d,a,y);
             else
                 tiled<4,1><<<out/16,256,0,s>>>(q,d,a,y,in/8);
         } else {

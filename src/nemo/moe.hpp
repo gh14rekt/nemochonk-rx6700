@@ -201,14 +201,17 @@ route_raw(const float* __restrict__ gate, const float* __restrict__ x, float* lo
           const float* __restrict__ bias, int* ids, float* weights, unsigned* counter) {
     using gate_detail::Quad;
     __shared__ bool last;
+    __shared__ Quad sx[embed / 4];
     const int t = threadIdx.x, lane = t & 63, expert = blockIdx.x * 4 + (t >> 6);
     const float* w = gate + (Bf16 ? expert * embed / 2 : expert * embed);
     const auto* v = reinterpret_cast<const Quad*>(x);
+    for (int i = t; i < embed / 4; i += 256) sx[i] = v[i];
+    __syncthreads();
     Quad a = {}, b = {};
 #pragma unroll
     for (int j = 0; j < embed / 512; ++j) {
         int i = j * 128 + lane;
-        Quad wa = gate_quad<Bf16>(w, i), wb = gate_quad<Bf16>(w, i+64), xa = v[i], xb = v[i+64];
+        Quad wa = gate_quad<Bf16>(w, i), wb = gate_quad<Bf16>(w, i+64), xa = sx[i], xb = sx[i+64];
 #pragma unroll
         for (int c = 0; c < 4; ++c) {
             a[c] = fmaf(wa[c], xa[c], a[c]);
