@@ -21,6 +21,8 @@ class Cancelled(Exception):
 class Engine:
     def __init__(self, binary, model, ctx):
         self.ctx = ctx
+        self.ram_enabled = int(os.getenv('NEMO_RAM_MIB', '0')) > 0
+        self.ram_stats = None
         self.position = 0
         self.drafts_offered = self.drafts_accepted = 0
         self._stats_reply = None
@@ -147,6 +149,17 @@ class Engine:
             kind, value = self._exchange('C')
         if kind != 'OK' or value > len(ids):
             raise EngineError()
+        if self.ram_enabled:
+            # Read M inside the same engine lock as P/C. No history or token IDs.
+            fields = self._round_trip(b'M\n', COMMAND_TIMEOUT_S).split()
+            if len(fields) != 12 or fields[0] != 'RAM' or not all(v.isdecimal() for v in fields[1:]):
+                raise EngineError()
+            source, _, cached, fresh, save, restore, used, evict, expired, pressure, failures = map(int, fields[1:])
+            if source > 2 or cached != value or fresh + cached != len(ids):
+                raise EngineError()
+            self.ram_stats = dict(mode=('cold', 'active', 'ram')[source], used_bytes=used,
+                                  save_us=save, restore_us=restore, evicted=evict,
+                                  expired=expired, pressure=pressure, alloc_failures=failures)
         self.position = len(ids)
         return value
 

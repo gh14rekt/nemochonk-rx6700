@@ -2,10 +2,13 @@
 #include <hip/hip_runtime.h>
 #include <hip/hip_fp16.h>
 #include <sys/mman.h>
+#include <dlfcn.h>
+#include <map>
 #include <sys/socket.h>
 #include <linux/if_alg.h>
 #include <unistd.h>
 #include <algorithm>
+#include <functional>
 #include <future>
 #include <thread>
 #include <mutex>
@@ -37,6 +40,7 @@
 #include "sampling.hpp"
 
 #if defined(NEMO_RX_FDOT2)
+void rx_down32(const void*,const unsigned*,const int*,const int*,const void*,float*,int,hipStream_t);
 bool try_dense_fdot(const void*,const float*,float*,int,int,int,hipStream_t);
 #endif
 namespace nemo {
@@ -582,9 +586,11 @@ struct Stage {
 
 // A check point stores the whole recurrent state but no duplicate KV rows.
 // Snapshots belong to a single lineage. Trim descendants *before* appending.
+#include "pinned_alloc.hpp"
 struct Checkpoint {
     int pos;
-    std::vector<float> state, scores, hidden;
+    std::vector<float,PinnedAlloc<float>> state;
+    std::vector<float> scores, hidden;
 };
 using Tokens = std::vector<int>;
 // Lab-only, in-process SHA-256 via Linux AF_ALG. No files or raw state IPC.
@@ -592,6 +598,45 @@ const bool state_test=[] {
     const char* p=std::getenv("NEMO_STATE_TEST");
     return p && p[0]=='1' && !p[1];
 }();
+// Reusable worker for the two decode3 side tasks. std::async created two
+// threads per token; keeping them alive removes that per-token overhead.
+struct Worker {
+    std::thread thread;
+    std::mutex mutex;
+    std::condition_variable cv;
+    std::function<void()> job;
+    bool has=false, done=true, stop=false;
+    Worker(): thread([this]{ loop(); }) {}
+    ~Worker() {
+        { std::lock_guard<std::mutex> g(mutex); stop=true; }
+        cv.notify_all();
+        if (thread.joinable()) thread.join();
+    }
+    void loop() {
+        for (;;) {
+            std::function<void()> f;
+            {
+                std::unique_lock<std::mutex> g(mutex);
+                cv.wait(g,[&]{return stop || has;});
+                if (stop) return;
+                f=std::move(job);
+                has=false;
+            }
+            f();
+            { std::lock_guard<std::mutex> g(mutex); done=true; }
+            cv.notify_all();
+        }
+    }
+    void submit(std::function<void()> f) {
+        { std::lock_guard<std::mutex> g(mutex); job=std::move(f); has=true; done=false; }
+        cv.notify_all();
+    }
+    void wait() {
+        std::unique_lock<std::mutex> g(mutex);
+        cv.wait(g,[&]{return done;});
+    }
+};
+
 struct Session {
     int ctx;
     int devices=0, last_gpu=0;
@@ -639,6 +684,7 @@ struct Session {
     long restart_profile_n=0;
 #endif
     std::vector<std::unique_ptr<Stage>> stages;
+    Worker b_worker, c_worker;
     int batch = 1024;
     int chunk = 1024;
     int micro = planes ? tile_rows : 1;
@@ -859,17 +905,19 @@ struct Session {
         }
         return hex;
     }
-    void save() {
+    void save(bool parking=false) {
         int pos=int(tokens.size());
         if (!pos || (!snapshots.empty() && snapshots.back().pos==pos)) return;
-        if (snapshots.size()==6) snapshots.pop_front();
+        if (!parking && snapshots.size()==6) snapshots.pop_front();
         if (device_winner>=0) materialize();
         Checkpoint cp{pos,{},scores,{}};
         if (previous) cp.hidden.assign(previous,previous+width);
-        cp.state.reserve(32*(1536*128+3*16896));
+        size_t total=0,k=0;
+        history([&](Span h) { total+=h.count; });
+        cp.state.resize(total);
         history([&](Span h) {
-            auto k=cp.state.size(); cp.state.resize(k+h.count);
             HIP_OK(hipMemcpy(cp.state.data()+k,h.ptr,h.count*4,hipMemcpyDeviceToHost));
+            k+=h.count;
         });
         snapshots.emplace_back(std::move(cp));
     }
@@ -1241,26 +1289,34 @@ struct Session {
             const auto t0=Clock::now();
             auto since=[&]{ return std::chrono::duration<double,std::milli>(Clock::now()-t0).count(); };
             double tb1=0,tb2=0,tc1=0,tc2=0,ta1=0,ta2=0;
-            auto b_task=std::async(std::launch::async,[&] {
-                run(1,next,pos+1,true); tb1=since();
-                for (int d=2;d<spec_gpus;++d) propose(d,next,pos+1);
-                tb2=since();
+            std::exception_ptr b_failure, c_failure;
+            int c_guess=-1;
+            b_worker.submit([&] {
+                try {
+                    run(1,next,pos+1,true); tb1=since();
+                    for (int d=2;d<spec_gpus;++d) propose(d,next,pos+1);
+                    tb2=since();
+                } catch (...) { b_failure=std::current_exception(); }
             });
-            auto c_task=std::async(std::launch::async,[&] {
-                draft->step(previous,id,pos-1);
-                draft->chain(next,pos);
-                const int g=draft->pick(pos); tc1=since();
-                run(0,g,pos+2,true); tc2=since();
-                return g;
+            c_worker.submit([&] {
+                try {
+                    draft->step(previous,id,pos-1);
+                    draft->chain(next,pos);
+                    const int g=draft->pick(pos); tc1=since();
+                    run(0,g,pos+2,true); tc2=since();
+                    c_guess=g;
+                } catch (...) { c_failure=std::current_exception(); }
             });
             std::exception_ptr failure;
             try {
                 finish_target(); ta1=since();
                 projected=split->project_host(previous+width,host); ta2=since();
             } catch (...) { failure=std::current_exception(); }
-            try { b_task.get(); } catch (...) { if (!failure) failure=std::current_exception(); }
-            int g=-1;
-            try { g=c_task.get(); } catch (...) { if (!failure) failure=std::current_exception(); }
+            b_worker.wait();
+            c_worker.wait();
+            if (!failure && b_failure) failure=b_failure;
+            if (!failure && c_failure) failure=c_failure;
+            int g=c_guess;
             if (failure) { discard(); std::rethrow_exception(failure); }
             tentative=next; tentative2=g;
             commit(&id,1,projected);
@@ -1300,7 +1356,9 @@ struct Session {
             { std::lock_guard<std::mutex> g(lock); fn(); }
             changed.notify_all();
         };
-        auto b_task=std::async(std::launch::async,[&] {
+        std::exception_ptr b_failure, c_failure;
+        int c_guess=-1;
+        b_worker.submit([&] {
             try {
                 // Keep the draft off GPU 0 while the verified token's stage 0 runs.
                 if (!wait([&]{return done>0;})) return;
@@ -1322,26 +1380,26 @@ struct Session {
 #ifdef NEMO_RX_LAB
                 stamp_at(8);
 #endif
-            } catch (...) { mark([&]{ failed=true; }); throw; }
+            } catch (...) { b_failure=std::current_exception(); mark([&]{ failed=true; }); }
         });
-        auto c_task=std::async(std::launch::async,[&] {
+        c_worker.submit([&] {
             try {
                 // Chain after B leaves stage 0: the chained MTP and its projection
                 // would otherwise slow B's stage 0 on GPU 0 (restart -0.4 ms).
                 // GPU 3 also holds draft output shards. Optionally keep the
                 // chained pick off it until the verified token has passed.
-                if (!wait([&]{return drafted && b_done>0 && (!defer_chain || done>=4);})) return -1;
+                if (!wait([&]{return drafted && b_done>0 && (!defer_chain || done>=4);})) return;
 #ifdef NEMO_RX_LAB
                 stamp_at(9);
 #endif
                 draft->chain(b_guess,pos);
                 const int g=draft->pick(pos);
                 run(0,g,pos+2,true);
+                c_guess=g;
 #ifdef NEMO_RX_LAB
                 stamp_at(10);
 #endif
-                return g;
-            } catch (...) { mark([&]{ failed=true; }); throw; }
+            } catch (...) { c_failure=std::current_exception(); mark([&]{ failed=true; }); }
         });
         std::exception_ptr failure;
         const auto r0=std::chrono::steady_clock::now();
@@ -1363,9 +1421,11 @@ struct Session {
             stamp_at(11);
 #endif
         } catch (...) { failure=std::current_exception(); mark([&]{ failed=true; }); }
-        try { b_task.get(); } catch (...) { if (!failure) failure=std::current_exception(); }
-        int g=-1;
-        try { g=c_task.get(); } catch (...) { if (!failure) failure=std::current_exception(); }
+        b_worker.wait();
+        c_worker.wait();
+        if (!failure && b_failure) failure=b_failure;
+        if (!failure && c_failure) failure=c_failure;
+        int g=c_guess;
         draft_head->restart=false;
         if (failure || failed) { discard(); if (failure) std::rethrow_exception(failure); throw std::runtime_error("pipelined draft failed"); }
         draft_head->restart=false;
@@ -1462,7 +1522,10 @@ bool number(std::istringstream& in, T& value) {
     if (std::is_unsigned<T>::value && in.peek()=='-') return false;
     return (in>>value) && (in.eof() || std::isspace(char(in.peek()),in.getloc()));
 }
+// Single trusted local stdin client. RAM entries never cross a process or R.
+#include "ram_cache.hpp"
 void serve(Session& session) {
+    RamCache ram(session);
     std::cout<<"READY"<<std::endl;
     std::string line;
     Tokens pending;
@@ -1526,7 +1589,14 @@ void serve(Session& session) {
             continue;
         }
 #endif
+        if (cmd=="M" && end(in) && prompt_ready && ram.limit && pending.empty()) {
+            std::cout<<"RAM "<<ram.source<<' '<<ram.lcp<<' '<<reused<<' '<<session.tokens.size()-reused
+                     <<' '<<long(ram.save_ms*1000)<<' '<<long(ram.restore_ms*1000)
+                     <<' '<<ram.used<<' '<<ram.evicted<<' '<<ram.expired<<' '<<ram.pressure<<' '<<ram.alloc_failures<<std::endl;
+            continue;
+        }
         if (cmd=="R" && end(in)) {
+            ram.clear(); ram.completed=0;
             pending.clear();
             prompt_ready=false;
             session.rewind(0);
@@ -1551,7 +1621,7 @@ void serve(Session& session) {
             }
             if (!ids.empty()) {
                 prompt_ready=false;
-                reused=session.begin_prompt(ids);
+                reused=ram.begin(ids);
                 // Only verified guesses count. Keep the adaptive window across prompts.
                 if (report) {
                     attempts=session.draft->attempts;
@@ -1563,6 +1633,7 @@ void serve(Session& session) {
         }
         if (cmd=="C" && end(in) && !pending.empty()) {
             if (session.advance(pending)) {
+                ram.completed=int(pending.size());
                 prompt_ready=true;
                 pending.clear();
                 std::cout<<"OK "<<reused<<std::endl;

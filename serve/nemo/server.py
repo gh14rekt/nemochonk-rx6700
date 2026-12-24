@@ -22,6 +22,7 @@ MAX_CONNECTIONS = 32
 MAX_PREPARING = 2
 MAX_JOBS = 8
 SAMPLING_DEFAULTS = {'temperature': 1.0, 'top_p': 1.0, 'top_k': 0, 'min_p': 0.0}
+DEFAULT_MAX_TOKENS = 32768  # Match the previous X99 chat service when clients omit a limit.
 
 
 class Server(ThreadingHTTPServer):
@@ -144,7 +145,7 @@ def options(req, ctx, size):
     require(not ('max_tokens' in req and 'max_completion_tokens' in req), 'conflicting token limits')
     limit = req.get('max_completion_tokens', req.get('max_tokens'))
     if limit is None:
-        limit = ctx - size
+        limit = min(DEFAULT_MAX_TOKENS, ctx - size)
     require(type(limit) is int and limit > 0, 'expected a positive token limit')
     temp = SAMPLING_DEFAULTS['temperature'] if req.get('temperature') is None else req['temperature']
     top_p = SAMPLING_DEFAULTS['top_p'] if req.get('top_p') is None else req['top_p']
@@ -246,7 +247,7 @@ class Handler(BaseHTTPRequestHandler):
                     return
                 self.reply({'total_slots': 1, 'model_alias': self.server.model, 'modalities': {'vision': False},
                             'default_generation_settings': {'n_ctx': self.server.engine.ctx,
-                                                            'params': {**SAMPLING_DEFAULTS, 'n_predict': -1}}})
+                                                            'params': {**SAMPLING_DEFAULTS, 'n_predict': DEFAULT_MAX_TOKENS}}})
             elif path == '/metrics':
                 self.reply(self.server.metrics())
             elif path in ('/models', '/v1/models'):
@@ -425,7 +426,8 @@ class Handler(BaseHTTPRequestHandler):
             started = time.monotonic()
             reused = engine.prefill(ids, self.check, progress.more)
             prompt_s = time.monotonic() - started
-            progress.prefilled(reused, previous, prompt_s)
+            ram = getattr(engine, 'ram_stats', None)
+            progress.prefilled(reused, previous, prompt_s, ram)
             decode_s = 0.0
             for count in range(1, limit + 1):
                 self.check()
@@ -448,7 +450,7 @@ class Handler(BaseHTTPRequestHandler):
             offered = getattr(engine, 'drafts_offered', 0)
             accepted = getattr(engine, 'drafts_accepted', 0)
             with self.server.mutex:
-                self.server.latest = {'prompt_total': len(ids), 'prompt_read': fresh, 'reused': reused,
+                self.server.latest = {**({'ram_cache': ram} if ram else {}), 'prompt_total': len(ids), 'prompt_read': fresh, 'reused': reused,
                                       'engine_generated': count, 'output_tokens': count,
                                       'drafts_offered': offered, 'drafts_accepted': accepted,
                                       'reasoning_tokens': output.reasoning_tokens, 'reasoning_recoveries': 0}
