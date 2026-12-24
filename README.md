@@ -14,14 +14,26 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 
 ## Measured
 
-2026-12-23, UD-Q4_K_XL with MTP Q8, one HTTP request on a loaded engine, 129 W per card and four active prefill stages:
+2026-12-24, the profile in this repository: UD-Q4_K_XL with MTP Q8, six active prefill stages, 138 W per card. One HTTP request at a time on a loaded engine, with nothing cached, temperature 0 and low reasoning effort for prose and coding. Other light work was running on the host.
+
+Long prompts, median of three runs:
 
 | Prompt + answer | Prefill | Decode | Whole request |
 | --- | ---: | ---: | ---: |
-| 4,096 + 256 tokens | 1,625 tok/s | 66 tok/s | 6.4 s |
-| 16,384 + 1,024 tokens | 1,834 tok/s | 70 tok/s | 23.5 s |
+| 4,103 + 256 tokens | 1,628 tok/s | 70 tok/s | 6.2 s |
+| 16,391 + 1,024 tokens | 2,118 tok/s | 72 tok/s | 22.0 s |
 
-Returning to a parked 16.7K conversation with a tool result took 0.32 s to the first data instead of 9.4 s. The profile in this repository allows six active stages. It has no recorded comparison here yet.
+Decode depends on how well the draft model predicts the text. "Whole answer" includes the reasoning, which is slower than code. "Code only" is the part after it:
+
+| Task | Runs | Whole answer | Code only |
+| --- | ---: | ---: | ---: |
+| Small edit, returning a 138-line file | 3 | 100 to 101 tok/s | 103 tok/s |
+| Type hints and docstrings for that file | 4 | 87 to 92 tok/s | 95 to 102 tok/s (2 runs) |
+| Bug fix in that file | 3 | 77 to 88 tok/s | 101 tok/s (1 run) |
+| New module, 2,048 to 3,072 tokens, mostly reasoning | 3 | 78 tok/s | not reached |
+| Polish prose, 700 tokens | 2 | 70 to 71 tok/s | |
+
+On 2026-12-23, with four active stages and 129 W, the 16K request reached 1,834 tok/s prefill and took 23.5 s. Returning to a parked 16.7K conversation with a tool result then took 0.32 s to the first data instead of 9.4 s.
 
 ## Build and run
 
