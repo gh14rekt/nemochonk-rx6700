@@ -274,6 +274,20 @@ class OracleTests(Fixture):
             with self.assertRaisesRegex(RuntimeError, 'counter step'):
                 speculation.sample_reply('T 12 3 2', (1, 1), stats=True, first=False)
 
+    def test_ram_counters_follow_the_prompt(self):
+        reply = 'RAM 2 5 4 1 1000 2000 4096 0 0 0 0'
+        for answer, valid in ((reply, True), (reply.replace('RAM 2 5 4 1', 'RAM 2 5 3 2'), False), ('ERR', False)):
+            with self.subTest(answer=answer):
+                engine = Engine.__new__(Engine)
+                engine.ram_enabled = True
+                engine._round_trip = Mock(side_effect=['OK 4', answer])
+                if valid:
+                    self.assertEqual(engine.prefill([1] * 5, lambda: None), 4)
+                    self.assertEqual((engine.ram_stats['mode'], engine.ram_stats['restore_us']), ('ram', 2000))
+                else:
+                    with self.assertRaises(EngineError):
+                        engine.prefill([1] * 5, lambda: None)
+
     def test_sample_transcripts(self):
         from tools.nemo_oracle.speculation import sample_reply
 
@@ -285,6 +299,7 @@ class OracleTests(Fixture):
                                ([zero, 'T 12 2 1'], False), ([zero, 'T 12 0 1'], False)):
             with self.subTest(replies=replies):
                 engine = Engine.__new__(Engine)
+                engine.ram_enabled = False
                 engine._round_trip = Mock(side_effect=['OK 0', *replies])
                 engine.prefill([1], lambda: None)
                 counters = (0, 0)
