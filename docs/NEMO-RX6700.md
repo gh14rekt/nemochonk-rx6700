@@ -33,6 +33,24 @@ The engine reads token IDs over stdin. `P` followed by input IDs submits a promp
 
 Omit `NEMO_CUTS` for automatic allocation. Estimates include weights, cache and the main workspace and exclude some transient buffers, context overhead and allocator rounding. The four equal vocabulary shards stay on devices 0–3 when split. The target uses all visible devices. By default the three-token schedule uses stages 0–2 for proposals and runs the remaining stages in sequence. See the four-stage option below. Use the regular head for fewer than four devices. Planning with fewer GPUs does not imply the model will fit.
 
+## Card order
+
+The first visible card runs stage 0, and the last one runs the final stage. `HIP_VISIBLE_DEVICES` sets the order. In engine messages, "GPU 0" means the first card in this list, not physical card 0.
+
+The current profile uses `HIP_VISIBLE_DEVICES=3,4,5,1,2,0` on the tested host. Cards 0-2 belong to one processor and cards 3-5 to the other. The order keeps each group together, so the pipeline crosses between processors only once. Card 0 sits in a PCIe 3.0 x8 slot and logs corrected link errors, so it runs the last stage. It no longer runs stage 0, where the draft model and the optional Engram graft live.
+
+On 2026-12-25 this order was compared with the default order at 138 W, in six alternating starts with nine requests each and greedy sampling:
+
+| Mean | Default order | Current order |
+| --- | --- | --- |
+| Prose decode with MTP | 69.9 tok/s | 69.6 tok/s |
+| Code decode with MTP | 78.7 tok/s | 78.5 tok/s |
+| Prefill, 14.5K to 16.6K tokens | 2,081 tok/s | 2,089 tok/s |
+
+Matching requests gave identical answers. The order did not make the engine faster and did not lower the total number of link errors. Errors rose from about 4,000 to 72,000 per start during the test without a change in speed on repeated requests.
+
+The first requests after a start can be up to 7% slower. Send at least two full requests before measuring.
+
 ## Device checks and limits
 
 ```sh
