@@ -174,6 +174,43 @@ class LaneTests(unittest.TestCase):
             u.join(120)
         self.assertEqual(results, {3: True, 4: True, 5: True})
 
+    def test_long_prompt_between_neighbours(self):
+        # The second writer sits in the middle. The long prompt fits only after it moves.
+        # Both writers have at least 4,000 tokens to go, so waiting for one of them takes too long.
+        results, started = {}, threading.Barrier(3)
+        pair = [k for k in range(10, 400) if len(self.expected([k] * 600, 4000, k)) == 4000][:2]
+        long = ROWS * 6 // 10
+
+        def writer(k):
+            ids, rng, got = [k] * 600, random.Random(k), []
+            with self.engine.session(lambda: None, ids, 100000) as client:
+                client.prefill(ids, lambda: None, lambda position: None)
+                for token in client.stream(1, 1, 0, 0, rng, lambda: None):
+                    got.append(token)
+                    if len(got) == 1:
+                        started.wait(20)
+                    if done.is_set() or token == EOS:
+                        break
+                    time.sleep(0.001)
+            results[k] = got == self.expected(ids, len(got), k)
+        done = threading.Event()
+        users = [threading.Thread(target=writer, args=(k,)) for k in pair]
+        for u in users:
+            u.start()
+        started.wait(20)
+        ids, deadline = [9] * long, time.monotonic() + 3
+
+        def check():
+            if time.monotonic() > deadline:
+                raise Cancelled()
+        try:
+            results[9] = self.answer(ids, 20, 9, check) == self.expected(ids, 20, 9)
+        finally:
+            done.set()
+            for u in users:
+                u.join(20)
+        self.assertEqual(results, {pair[0]: True, pair[1]: True, 9: True})
+
 
 if __name__ == '__main__':
     unittest.main()

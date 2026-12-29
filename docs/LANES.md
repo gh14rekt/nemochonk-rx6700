@@ -19,6 +19,7 @@ The six cards form a pipeline. One token visits them one after another, so with 
 - A prompt that arrives beside running answers is read in steps of 1,024 tokens, with one round of the others between the steps.
 - A lone prompt is read in steps of 16,384 tokens. If someone else arrives meanwhile, the server sends `SIGUSR1`: no new tile enters the first card, the tiles in flight finish, and the rest of the prompt continues in short steps.
 - A lane reserves its prompt plus up to 8,192 rows and grows. If a neighbour is in the way, it is parked in RAM and placed again.
+- If a new conversation fits only into the sum of the holes, the running ones move together first. They go through RAM and continue.
 - Finished conversations stay on the cards until someone needs their rows, then they move to the RAM cache.
 
 Tile sizes of prefill change rounding. The engine plans the tiles as for a prompt that is alone, and shorter steps only cut that plan, so an answer does not depend on who else is using the server. Extending a cached prompt is a different split than reading it cold, with or without lanes.
@@ -51,6 +52,8 @@ Six RX 6700, UD-Q4_K_XL, 200,704 rows, over HTTP, 400 tokens each, temperature 0
 A 43,003-token prompt takes 20.6 s alone and 26.1 s beside three writers, whose longest gap is 0.71 s.
 
 A lone conversation is faster per user because it keeps the speculation. All answers were equal to the ones each conversation gets alone, also at temperature 0.7.
+
+A 98,324-token prompt that needed such a move beside two writers was placed after 0.7 s. The longest gap of the writers was 1.1 s. Beside a long prompt they write about 16 tok/s each, because every round of 16 tokens waits for a step of 1,024 prompt tokens.
 
 ## Checks
 

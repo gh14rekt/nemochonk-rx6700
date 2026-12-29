@@ -244,10 +244,13 @@ class LaneEngine(Engine):
             return False
         need = min(self.rows, up(len(client.ids) + min(client.left, ROOM) + WINDOW + 8))
         gaps = [(a, b) for a, b in self._gaps() if b - a >= need]
-        if not gaps:
+        if not gaps and (sum(b - a for a, b in self._gaps()) < need or any(c.sent for c in self.clients)):
             return False
         if not act:
             return True
+        if not gaps:
+            self._compact()
+            gaps = [(a, b) for a, b in self._gaps() if b - a >= need]
         slot = base = None
         for s in idle:  # continue in place when the conversation is still on the cards
             if s.tokens and any(a <= s.base and b - s.base >= need for a, b in gaps):
@@ -272,6 +275,25 @@ class LaneEngine(Engine):
         for s in self.slots:
             if s is not keep and s.client is None and s.tokens and s.base < high and low < s.base + s.cap:
                 self._park(s)
+
+    def _compact(self):
+        """Close the holes between conversations. A moved one goes through RAM; its next prompt step restores it."""
+        low = 0
+        for client in sorted(self.clients, key=lambda c: c.slot.base):
+            slot, cap = client.slot, client.slot.cap
+            if slot.base != low:
+                if client.phase == 'active':
+                    ids = list(slot.tokens)
+                self._park(slot)
+                self._clear(low, low + cap, slot)
+                slot.base, slot.cap = low, cap
+                self._bind(slot)
+                with self.wake:
+                    if client.phase == 'active':
+                        client.ids = ids
+                        client.phase = 'prefill'
+                        client.resumed = client.asked = True
+            low += cap
 
     def _admit(self):
         while self.queue:
