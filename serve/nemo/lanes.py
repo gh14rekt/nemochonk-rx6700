@@ -17,7 +17,7 @@ from .chat import EngineError
 from .engine import COMMAND_TIMEOUT_S, Engine
 
 WINDOW = 16  # tokens per conversation between scheduling decisions
-STEP_BUSY, STEP_SHARED, STEP_ALONE = 1024, 4096, 16384  # prompt tokens per step
+STEP_BUSY, STEP_SHARED, STEP_LONG, STEP_ALONE = 1024, 4096, 8192, 16384
 ROOM = 8192  # rows reserved for an answer, extended while it grows
 GRAIN = 128
 
@@ -133,6 +133,10 @@ class LaneEngine(Engine):
 
     def poke(self, client):
         """Cut a long prefill step short: someone else is waiting for the cards."""
+        # Existing readers must not interrupt each other's shared steps.
+        # A new request can interrupt a long step if it has a free lane.
+        if self.step == STEP_LONG and (client.phase != 'queued' or len(self.clients) >= len(self.slots)):
+            return
         if self.reading not in (None, client) and self.proc.poll() is None:
             self.proc.send_signal(signal.SIGUSR1)
 
@@ -324,6 +328,17 @@ class LaneEngine(Engine):
                 client.sent = False
                 self.wake.notify_all()
 
+    def _prompt_step(self, reading):
+        if any(c.phase == 'active' for c in self.clients):
+            return STEP_BUSY
+        if len(reading) == 1:
+            return STEP_ALONE
+        # A slot can still contain an older conversation before P. After
+        # MORE the slot records the current prefix, even on a RAM resume.
+        if all(len(c.ids) - (len(c.slot.tokens) if c.sent else 0) >= STEP_LONG for c in reading):
+            return STEP_LONG
+        return STEP_SHARED
+
     def _prompt(self):
         reading = [c for c in self.clients if c.phase == 'prefill' and (c.asked or c.resumed)]
         if not reading:
@@ -331,15 +346,13 @@ class LaneEngine(Engine):
         self.turn += 1
         client = reading[self.turn % len(reading)]
         slot = client.slot
-        step = (STEP_BUSY if any(c.phase == 'active' for c in self.clients) else
-                STEP_SHARED if len(reading) > 1 else STEP_ALONE)
+        step = self._prompt_step(reading)
         if step != self.step:
             self._say(f'H {step}', 'OK')
             self.step = step
         self._bind(slot)
         # Waiting users repeat the signal, so one that comes too early is not lost.
-        # Shared steps are short already. Cutting them too would only empty the pipeline.
-        self.reading = client if step == STEP_ALONE else None
+        self.reading = client if step > STEP_SHARED else None
         try:
             fields = self._say('C' if client.sent else 'P ' + ' '.join(map(str, client.ids)), 'OK', 'MORE')
         finally:
