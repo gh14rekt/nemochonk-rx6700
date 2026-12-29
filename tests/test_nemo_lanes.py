@@ -23,7 +23,8 @@ def draw(history, seed):
     return 2 if n % 997 == 0 else 10 + n % 5000
 '''
 FAKE = '#!' + sys.executable + '\n' + RULES + '''
-import sys, time
+import signal, sys, time
+signal.signal(signal.SIGUSR1, lambda *a: None)
 rows = int(sys.argv[2]); lanes = [dict(base=0, cap=rows if not i else 0, t=[], ready=False, pending=[], reused=0) for i in range(4)]
 cur = 0; step = 16384; ram = []; jobs = []
 def out(*a): print(*a, flush=True)

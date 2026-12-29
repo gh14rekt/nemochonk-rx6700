@@ -637,6 +637,8 @@ struct Worker {
     }
 };
 
+volatile std::sig_atomic_t yield_requested=0;
+
 struct Session {
     int ctx;
     int devices=0, last_gpu=0;
@@ -972,7 +974,8 @@ struct Session {
         int tiles=(count+cap-1)/cap;
         return std::min(cap,16*((count+16*tiles-1)/(16*tiles)));
     }
-    void forward(const int* ids, int count, int step=0) {
+    // Returns the rows done: fewer than count after a yield, always whole tiles.
+    int forward(const int* ids, int count, int step=0) {
         if (!step) step=tile_for(count);
         using Clock=std::chrono::steady_clock;
         std::vector<double> busy, wait, fill, queue_seconds;
@@ -1003,6 +1006,9 @@ struct Session {
             for (int ticket:waiting) if (ticket<waiting[d]) return false;
             return true;
         };
+        // SIGUSR1 ends a long prefill early: no new tile enters stage 0, the
+        // tiles in flight finish. Guarded by the handoff lock.
+        int end=count;
         auto append=[&](int i, int n) {
             if (!i && !base) { ++i; --n; }
             if (n) draft->append(previous+i*width,ids+i,base+i-1,n);
@@ -1015,15 +1021,16 @@ struct Session {
                     int n=std::min(count-i,step);
                     if (count>step) {
                         std::unique_lock<std::mutex> g(lock);
+                        if (!d && i && yield_requested && end==count) { end=i; changed.notify_all(); }
                         const bool blocked=stage_stats && d && done[d-1]<=i;
                         const auto since=blocked ? Clock::now() : Clock::time_point{};
-                        changed.wait(g,[&]{return failure || !d || done[d-1]>i;});
+                        changed.wait(g,[&]{return failure || i>=end || !d || done[d-1]>i;});
                         if (blocked) {
                             const double seconds=std::chrono::duration<double>(Clock::now()-since).count();
                             wait[d]+=seconds;
                             if (!i) fill[d]+=seconds;
                         }
-                        if (failure) return;
+                        if (failure || i>=end) return;
                         if (limit) {
                             const auto ready=stage_stats ? Clock::now() : Clock::time_point{};
                             waiting[d]=(tail_priority && d==last_gpu) ? -1 : next_ticket++;
@@ -1076,6 +1083,7 @@ struct Session {
             for (auto& thread:workers) if (thread.joinable()) thread.join();
         }
         if (failure) std::rethrow_exception(failure);
+        count=end;
         if (draft && !overlap) {
             // hidden[t-1] and embed[t] produce MTP cache row t-1; no BOS pair.
             for (int i=base?0:1;i<count;) {
@@ -1096,6 +1104,7 @@ struct Session {
             std::cerr<<" queue"; for (double s:queue_seconds) std::cerr<<" "<<s;
             std::cerr<<"\n";
         }
+        return count;
     }
     void materialize() {
         stages.back()->select();
@@ -1117,7 +1126,7 @@ struct Session {
         if (draft_head) draft_head->note(ids,count);
     }
     void decode(int id, bool ranked) {
-        if (!draft) return forward(&id,1);
+        if (!draft) return void(forward(&id,1));
         if (pipe3) return decode3(id,ranked);
         using Clock=std::chrono::steady_clock;
         const auto begin=time_chain ? Clock::now() : Clock::time_point{};
@@ -1141,7 +1150,7 @@ struct Session {
             stages[d]->step(&id,pos,1,d?edge(d-1):nullptr,d==last_gpu?previous+width:edge(d),true);
         };
         if ((hit && !chain) || !draft->enabled() || pos+1>=ctx || trace) {
-            if (!hit && !trace) return forward(&id,1);
+            if (!hit && !trace) return void(forward(&id,1));
             if (trace) draft->predict(previous,id,pos-1);
             else draft->append(previous,&id,pos-1,1);
             for (int d=start;d<devices;++d) target(d);
@@ -1334,7 +1343,7 @@ struct Session {
             commit(&id,1);
             return;
         }
-        if (!speculate) return forward(&id,1);
+        if (!speculate) return void(forward(&id,1));
         // Restart: id crosses every stage; B (fresh draft) follows it through
         // the speculative prefix; C (chained) follows B into stage 0.
         std::mutex lock;
@@ -1485,8 +1494,7 @@ struct Session {
             // A shorter step beside other lanes ends on a tile of the same
             // plan. Tile sizes change rounding, so they must not follow load.
             const int n=std::min(planned,std::max(1,step_limit/planned_tile)*planned_tile);
-            forward(ids.data()+pos,n,planned_tile);
-            planned-=n;
+            planned-=forward(ids.data()+pos,n,planned_tile);
             if (tokens.size()%16384==0) save();
         }
         if (tokens.size()<ids.size()) return false;
@@ -1551,6 +1559,7 @@ void serve(Session& session) {
     int reused=0;
     uint64_t attempts=0, accepted=0;
     const bool report=session.draft && std::getenv("NEMO_DRAFT_STATS");
+    if (lanes) std::signal(SIGUSR1,[](int) { yield_requested=1; });
     // The request state above belongs to the bound lane.
     auto hand_over=[&](bool back) {
         auto& l=lanes->lane[lanes->current];
@@ -1569,6 +1578,7 @@ void serve(Session& session) {
     };
     while (std::getline(std::cin,line)) {
         std::istringstream in(line); std::string cmd; in>>cmd;
+        yield_requested=0;
         // L lane base rows: bind a conversation to a region of the KV rows.
         if (lanes && cmd=="L") {
             int k,base,cap;

@@ -44,6 +44,8 @@ class Server(ThreadingHTTPServer):
         self.log_progress = None
         self.mutex = threading.Lock()
         self.stopping = threading.Event()
+        # Users of a server with lanes arrive together. Do not turn them away.
+        self.lanes = len(getattr(engine, 'slots', ()))
         super().__init__(address, Handler)
 
     def health(self):
@@ -303,8 +305,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.error(404, 'not found')
                 return
             with self.server.mutex:
-                busy = (self.server.preparing >= MAX_PREPARING or
-                        len(self.server.jobs) + self.server.preparing >= MAX_JOBS)
+                busy = (self.server.preparing >= max(MAX_PREPARING, self.server.lanes) or
+                        len(self.server.jobs) + self.server.preparing >= MAX_JOBS + 2 * self.server.lanes)
                 if not busy:
                     self.server.preparing += 1
             if busy:

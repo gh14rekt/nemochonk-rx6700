@@ -7,6 +7,7 @@ in joint windows, and prompts are read in short steps between the windows.
 
 import os
 import select
+import signal
 import threading
 import time
 from collections import deque
@@ -74,6 +75,7 @@ class Client:
                     raise EngineError()
                 if ready():
                     return
+                self.owner.poke(self)
                 self.owner.wake.wait(0.1)
                 if ready() and not self.owner.failed:
                     return
@@ -119,7 +121,7 @@ class LaneEngine(Engine):
         self.wake = threading.Condition()
         self.failed = self.closing = False
         self.turn = 0
-        self.step = self.bound = None
+        self.step = self.bound = self.reading = None
         self.thread = threading.Thread(target=self._loop, name='nemo-lanes')
         self.thread.start()
 
@@ -127,6 +129,11 @@ class LaneEngine(Engine):
 
     def running(self):
         return len(self.clients)
+
+    def poke(self, client):
+        """Cut a long prefill step short: someone else is waiting for the cards."""
+        if self.reading not in (None, client) and self.proc.poll() is None:
+            self.proc.send_signal(signal.SIGUSR1)
 
     def drain(self, timeout):
         deadline = time.monotonic() + timeout
@@ -294,7 +301,12 @@ class LaneEngine(Engine):
             self._say(f'H {step}', 'OK')
             self.step = step
         self._bind(slot)
-        fields = self._say('C' if client.sent else 'P ' + ' '.join(map(str, client.ids)), 'OK', 'MORE')
+        # Waiting users repeat the signal, so one that comes too early is not lost.
+        self.reading = client if step > STEP_BUSY else None
+        try:
+            fields = self._say('C' if client.sent else 'P ' + ' '.join(map(str, client.ids)), 'OK', 'MORE')
+        finally:
+            self.reading = None
         value = int(fields[1])
         if fields[0] == 'MORE':
             client.sent = True
