@@ -8,7 +8,7 @@ The six cards form a pipeline. One token visits them one after another, so with 
 
 - Weights are loaded once. A lane has its own recurrent state (about 1 MB per GDP block) and a contiguous region of the KV rows.
 - The kernels still see single rows. A conversation therefore gets the same tokens and the same state as it would alone. No batched decode kernel was added.
-- All lanes share the `--ctx` rows. Two long conversations fit only if their sizes add up to less than that.
+- All lanes share the `--ctx` rows. Each conversation also needs a guard and alignment space. The pool is separate from the RAM cache.
 
 ## Scheduling
 
@@ -17,9 +17,11 @@ The six cards form a pipeline. One token visits them one after another, so with 
 - A lone conversation runs the ordinary three-token speculation.
 - Two or more generate together, 16 tokens per round, without speculation. Draft rows are written after each round, so speculation can resume.
 - A prompt that arrives beside running answers is read in steps of 1,024 tokens, with one round of the others between the steps.
-- Several waiting prompts take turns in steps of 4,096 tokens while nobody is writing.
+- While nobody is writing, two or more readers take turns with a limit of 8,192 if they all have at least that much input left. A shorter input or tail lowers the limit to 4,096. Before the first read, the scheduler knows the full input length. After a partial read it also knows the reused prefix.
+- Only a new request at the front of the queue may interrupt a long shared step when a lane is free. If there is no suitable region, the scheduler marks the request as deferred. Its timed waits cannot repeatedly interrupt the readers. The scheduler retries admission at the next scheduling opportunity. Cancellation allows the new front of the queue to interrupt.
 - A lone prompt is read in steps of 16,384 tokens. If someone else arrives meanwhile, the server sends `SIGUSR1`: no new tile enters the first card, the tiles in flight finish, and the rest of the prompt continues in short steps.
-- A lane reserves its prompt plus up to 8,192 rows and grows. If a neighbour is in the way, it is parked in RAM and placed again.
+- Each admission reserves room for the input, at most 8,192 answer tokens and a guard. A lane can grow in place. If a neighbour is in the way, the conversation is requeued and may be parked in RAM and placed again.
+- An existing prefix may be reused at its current address. Otherwise, when all answers fit their reservations, the allocator uses the start of the first adequate gap. Check the full input for a partial reader and the committed length plus remaining budget for a writer. If more room could be needed, the allocator leaves growth space in the largest gap.
 - If a new conversation fits only into the sum of the holes, the running ones move together first. They go through RAM and continue.
 - Finished conversations stay on the cards until someone needs their rows, then they move to the RAM cache.
 
@@ -40,7 +42,45 @@ On six GPUs, the last seven numbers are the six stage times in device order and 
 
 `P`, `C`, `X`, `M`, `S`, `D` and `J` act on the bound lane.
 
-## Measured
+## FP16 row budget
+
+For a fresh request with a rendered input length of `n` tokens and a generation
+limit of `k`, the initial reservation in rows is
+
+```
+min(pool, 128 * ceil((n + min(k, 8192) + 16 + 8) / 128))
+```
+
+The extra 16 rows cover one generation window. Eight more are guard space.
+The pool is shared by all lanes. Count the template and tool definitions in
+the rendered input. On a clean layout, the following limits apply to **six**
+equal requests with 32,768 input tokens each.
+
+| Output per request | Per lane | Six lanes | Free at 200,704 | Free at 221,952 |
+|---:|---:|---:|---:|---:|
+| 128 | 33,024 | 198,144 | 2,560 | 23,808 |
+| 512 | 33,408 | 200,448 | 256 | 21,504 |
+| 1,024 | 33,920 | 203,520 | −2,816 | 18,432 |
+| 4,096 | 36,992 | 221,952 | −21,248 | 0 |
+
+Negative values mean that the sixth request needs to wait. At 221,952 rows
+there are 104 extra tokens per lane before the next alignment boundary.
+For example, 32,872 + 4,096 fits and 32,873 + 4,096 needs another 128 rows
+per lane. Zero unallocated rows does not mean zero free VRAM. A two-layer
+device needs about 52 MiB more memory for the larger pool. Weights, scratch
+buffers and other processes affect the usable margin.
+
+## Integrity of joint windows
+
+The adapter checks the number of queued jobs after every `A`, each token's
+lane and range, and the final `DONE` count. Each lane needs its entire window
+unless it emits a native stop. Its last token is held until the whole window
+passes these checks. A missing, extra or malformed record fails the stream.
+This does not detect a substitution by another valid token ID or retract bytes
+already delivered. Token comparisons and committed state digests are separate
+checks. The worker's synchronization objects now exist before its thread starts.
+
+## Earlier measurements with 200,704 rows
 
 Six RX 6700, UD-Q4_K_XL, 200,704 rows, over HTTP, 400 tokens each, temperature 0. The prompts were already in the cache, so the totals show writing and include only the restore. New prompts share one prefill rate of about 2,000 tok/s.
 
@@ -62,14 +102,23 @@ See [Nano performance](NANO-PERFORMANCE.md) for measurements on fresh prompts an
 
 ## Known limits
 
-- **Six long prompts do not always run together.** Six requests of 32,768 tokens with 128-token answers fit into the rows, but over HTTP only four were active and two waited. A conversation cannot be moved while its prompt is being read, so the free rows can be split into holes that are too small. All six finished after 118 s.
-- **Long inputs with long answers need more rows than there are.** Six times 32,768 + 1,024 tokens is over 200,704 with guards. Five run and the sixth waits.
-- **Reading several prompts is slower than reading one.** Shared reads use shorter steps: about 2,000 instead of 2,150 to 2,190 tok/s from 16,384 tokens on. With 128-token answers a group of long prompts can finish slightly later than one after another.
-- **A damaged token stream is not detected.** The server does not check the job count in `DONE` or that every lane delivered all its tokens. A simulated loss went through as a success. It has not been seen on the cards.
-- **The engine can hang when it exits right after the start.** The worker thread may run before its mutex is initialized. It happened in 7 of 160 runs of a CPU model of the loop. The service manager ends such a process after its stop timeout.
+- A partially read prompt cannot move. Reused positions, mixed budgets and
+  long growing replies can still split free space into unusable holes. A
+  request at the front of the queue can delay smaller requests behind it.
+- Earlier HTTP runs peaked at four active requests with six fresh inputs
+  of 32,768 tokens and 128-token answers. The allocator at that time left
+  growth gaps even when all answers fit. Increasing the pool alone did
+  not eliminate those gaps in the scheduler tests.
+- A single request gets the speculative path. The current multi-request
+  path shares the six stages. A slow prefill step can increase first-token
+  latency or interrupt an answer even if aggregate decode throughput is high.
+- The configured context is a row capacity. A full single conversation at
+  the new limit needs separate validation of model quality and service time.
 
 ## Checks
 
+- `tests/test_nemo_lane_integrity.py` covers controls, missing tokens, guards and row placement.
+- `tests/test_nemo_prompt_step.py` covers long reads, short tails, a blocked queue and cancellation.
 - `tests/test_nemo_lanes.py`: the scheduler against a strict fake engine, no cards needed
 - `bench/rx6700/lanes.py`: tokens and state digests of 1 to 6 lanes against each conversation alone
 - `bench/rx6700/lanes_split.py`: prompts read in short steps beside a writer

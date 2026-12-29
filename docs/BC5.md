@@ -24,7 +24,9 @@ directly. The two experiments answer different questions.
 
 ## RX 6700 measurements
 
-A HIP benchmark read 2,048 selected rows from a 200,704-row allocation.
+An isolated HIP benchmark used a copy of the engine attention kernel.
+It read 2,048 selected rows from a 200,704-row allocation. Each timing
+is the best of five rounds.
 It used a manually constructed image descriptor and the device image-load
 intrinsic on linear memory. This demonstrated one working device path.
 It did not need a second Vulkan device. A descriptor for this GPU family
