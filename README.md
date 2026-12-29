@@ -15,6 +15,76 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 
 ## Measured
 
+### One to six users, new prompts
+
+Six requests with **4,096 input and 4,096 output tokens each** went from 339.88 to 115.79 s of engine time. Aggregate decode rose from 75.2 to 239.2 tok/s. With long inputs and short replies, prompt processing can dominate. Six requests of 32,768 + 128 took 102.31 s with lanes, up from 100.89 s.
+
+**Previous release (one request at a time) → lanes**, in tokens per second for all users together. PP measures fresh prompt processing and TD measures decoding. Column numbers give output tokens per request. A row covers the entire group. The serial baseline runs the same jobs one after another.
+
+Six RX 6700 10 GB cards at 138 W each, Nano UD-Q4_K_XL, Q8_0 draft, temperature 0.7, 200,704 shared rows. Measured on 2026-12-29. A single conversation uses speculative decoding. Concurrent conversations share the pipeline.
+
+#### 1,024 input tokens per request
+
+| Requests | PP | TD 128 | TD 512 | TD 1,024 | TD 4,096 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,636 → 1,631 | 86.2 → 86.0 | 82.2 → 82.1 | 81.5 → 81.3 | 78.8 → 78.7 |
+| 2 | 1,633 → 1,646 | 82.4 → 98.2 | 80.1 → 98.1 | 79.6 → 98.1 | 75.8 → 95.9 |
+| 4 | 1,634 → 1,654 | 80.5 → 180.4 | 78.3 → 180.1 | 78.6 → 179.7 | 74.9 → 176.0 |
+| 6 | 1,632 → 1,656 | 81.8 → 251.1 | 79.0 → 250.2 | 79.5 → 249.5 | 75.1 → 242.5 |
+
+#### 4,096 input tokens per request
+
+| Requests | PP | TD 128 | TD 512 | TD 1,024 | TD 4,096 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 1,891 → 1,889 | 79.1 → 78.9 | 82.0 → 81.8 | 66.2 → 83.1 | 73.0 → 76.4 |
+| 2 | 1,881 → 1,879 | 80.8 → 86.7 | 80.8 → 93.0 | 71.0 → 94.1 | 74.1 → 94.2 |
+| 4 | 1,877 → 1,215 | 77.8 → 174.7 | 80.7 → 174.7 | 74.3 → 174.7 | 74.3 → 173.2 |
+| 6 | 1,876 → 1,881 | 79.7 → 240.0 | 79.9 → 240.1 | 75.1 → 240.1 | 75.2 → 239.2 |
+
+One prompt in the four-request group took 6.95 s. The table keeps that pause. The reverse-order repeat measured **1,876 → 1,880 tok/s PP**. A separate 2.69 s pause during serial decoding affected the 1,024 and 4,096 output checkpoints.
+
+#### 16,384 input tokens per request
+
+| Requests | PP | TD 128 | TD 512 | TD 1,024 | TD 4,096 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2,193 → 2,191 | 83.8 → 83.6 | 78.3 → 78.1 | 76.6 → 76.4 | 79.9 → 79.7 |
+| 2 | 2,193 → 2,019 | 80.2 → 93.4 | 77.3 → 93.5 | 75.8 → 93.5 | 77.3 → 91.4 |
+| 4 | 2,193 → 2,020 | 79.7 → 171.5 | 76.7 → 171.6 | 75.7 → 171.6 | 76.1 → 171.4 |
+| 6 | 2,193 → 2,020 | 79.8 → 234.4 | 76.7 → 234.7 | 76.3 → 234.7 | 76.5 → 234.5 |
+
+#### 32,768 input tokens per request
+
+| Requests | PP | TD 128 | TD 512 | TD 1,024 | TD 4,096 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 2,154 → 2,157 | 78.6 → 78.5 | 78.9 → 79.2 | 76.9 → 77.2 | 77.6 → 77.7 |
+| 2 | 2,157 → 1,988 | 75.5 → 92.9 | 76.6 → 92.9 | 75.6 → 93.0 | 78.2 → 93.0 |
+| 4 | 2,159 → 1,988 | 78.2 → 170.3 | 77.5 → 170.2 | 75.5 → 170.1 | 77.4 → 170.1 |
+| 6 | 2,159 → 1,986 | 78.2 → 232.2 | 77.7 → 232.3 | — | — |
+| 6 (5+1) | 2,159 → 2,013 | — | — | 76.0 → 161.0 | 77.3 → 162.6 |
+
+Six requests fit together through 512 output tokens with compact placement. At 1,024 and 4,096 the engine ran five, then one. Both phases include the sixth request. Dashes mark the unused layout for each budget.
+
+#### Time until all six users have their complete answers
+
+Reading and writing together, previous release → lanes:
+
+| Prompt | 128 tokens | 512 tokens | 1K tokens | 4K tokens |
+| ---: | ---: | ---: | ---: | ---: |
+| 1K | 13 → 7 s | 43 → 16 s | 81 → 28 s | 331 → 105 s |
+| 4K | 23 → 16 s | 52 → 26 s | 95 → 39 s | 340 → 116 s |
+| 16K | 54 → 52 s | 85 → 62 s | 125 → 75 s | 366 → 153 s |
+| 32K | 101 → 102 s | 131 → 112 s | 172 → 136 s | 409 → 249 s |
+
+#### How to read the results
+
+Across the 48 multi-request cases, aggregate TD increased in all 48. Total prompt and decode time fell in 42. The engine produced matching token IDs in 208 prefix comparisons and matching final states in all 52 comparable pairs. The four output lengths are checkpoints within a continuous run. The six-request 32K case used separate short and long runs.
+
+These timings exclude HTTP scheduling and network overhead. In a separate live HTTP check, six fresh 32,768 + 128 requests peaked at four active requests and took 118.17 s including queueing. With six fresh 4,096 + 128 requests all six streams overlapped and finished in 17.89 s. Replaying those prompts from cache took 5.45 s.
+
+[Full comparison](docs/NANO-NATIVE.md) · [method and streaming delays](docs/NANO-PERFORMANCE.md) · [known limits](docs/LANES.md#known-limits)
+
+### Single requests and cached prompts
+
 2026-12-24, the profile in this repository: UD-Q4_K_XL with MTP Q8, six active prefill stages, 138 W per card. One HTTP request at a time on a loaded engine, with nothing cached, temperature 0 and low reasoning effort for prose and coding. Other light work was running on the host.
 
 Long prompts, median of three runs:
@@ -37,8 +107,6 @@ Decode depends on how well the draft model predicts the text. "Whole answer" inc
 On 2026-12-23, with four active stages and 129 W, the 16K request reached 1,834 tok/s prefill and took 23.5 s. Returning to a parked 16.7K conversation with a tool result then took 0.32 s to the first data instead of 9.4 s.
 
 Several users at once, 2026-12-29, 400 tokens each, prompts already in the cache: 92 tok/s in total for two, 158 for four and 204 for six (40 to 42 per user). New prompts are read one after another, so they add their full prefill time. See [lanes](docs/LANES.md).
-
-With new prompts of 4,096 tokens and answers of 4,096 tokens, six users finish in 116 s instead of 340 s one after another. For two users it is 91 s instead of 115 s, for four 108 s instead of 229 s. See [Nano performance](docs/NANO-PERFORMANCE.md) and the [known limits](docs/LANES.md#known-limits).
 
 ## Build and run
 
