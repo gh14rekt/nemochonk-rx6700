@@ -56,6 +56,7 @@ class Client:
         self.left = max(1, limit)
         self.phase = 'queued'  # prefill, active, closed
         self.slot = None
+        self.deferred = False  # already considered by the admission loop
         self.asked = self.sent = False  # prompt requested, P sent
         self.resumed = False
         self.sampling = None
@@ -133,11 +134,18 @@ class LaneEngine(Engine):
 
     def poke(self, client):
         """Cut a long prefill step short: someone else is waiting for the cards."""
-        # Existing readers must not interrupt each other's shared steps.
-        # A new request can interrupt a long step if it has a free lane.
-        if self.step == STEP_LONG and (client.phase != 'queued' or len(self.clients) >= len(self.slots)):
+        if self.reading in (None, client):
             return
-        if self.reading not in (None, client) and self.proc.poll() is None:
+        if client.phase == 'queued':
+            # Only a new head of the queue can interrupt. A free lane
+            # alone says nothing about space in the KV pool. Once _admit
+            # has tried it, normal scheduling will retry it after each step.
+            if (client.deferred or not self.queue or self.queue[0] is not client
+                    or len(self.clients) >= len(self.slots)):
+                return
+        elif self.step == STEP_LONG:
+            return  # existing readers must not interrupt one another
+        if self.proc.poll() is None:
             self.proc.send_signal(signal.SIGUSR1)
 
     def drain(self, timeout):
@@ -314,10 +322,17 @@ class LaneEngine(Engine):
             low += cap
 
     def _admit(self):
-        while self.queue:
-            client = self.queue[0]
+        while True:
+            with self.wake:
+                if not self.queue:
+                    return
+                client = self.queue[0]
             if client.phase == 'closed' or not self._place(client):
-                break
+                with self.wake:
+                    if client not in self.queue:
+                        continue
+                    client.deferred = True
+                return
             with self.wake:
                 if client not in self.queue:  # closed meanwhile
                     client.slot.client = None
@@ -325,6 +340,7 @@ class LaneEngine(Engine):
                 self.queue.remove(client)
                 self.clients.append(client)
                 client.phase = 'prefill'
+                client.deferred = False
                 client.sent = False
                 self.wake.notify_all()
 
