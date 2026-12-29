@@ -127,7 +127,8 @@ lines); inference and cancellation never wait for the operator.
 The server accepts up to 32 simultaneous connections (excess connections are
 closed with a best-effort 503). At most two chat requests can read, parse and
 tokenize bodies concurrently. At most eight chat requests total can prepare,
-queue or run; excess chat requests get 429. Status and cancellation bypass
+queue or run; excess chat requests get 429. With `NEMO_LANES=n` the limits
+are n (at least two) and 8 + 2n. Status and cancellation bypass
 both chat limits, not the connection cap. Use an upstream proxy with request
 and connection limits. Cancellation JSON is limited to 4 KiB.
 

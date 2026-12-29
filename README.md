@@ -1,6 +1,6 @@
 # NemoChonk on six Radeon RX 6700
 
-A native HIP engine that runs [Mistral 5 NemoChonk Nano 95B-A7B](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) on six RX 6700 10 GB cards (RDNA2, gfx1031) in a dual-socket X99 machine. It serves one generation at a time over an OpenAI-compatible HTTP API, with speculative decoding and a cache of idle conversations in host RAM.
+A native HIP engine that runs [Mistral 5 NemoChonk Nano 95B-A7B](https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview) on six RX 6700 10 GB cards (RDNA2, gfx1031) in a dual-socket X99 machine. It serves up to six conversations at a time over an OpenAI-compatible HTTP API, with speculative decoding for a lone conversation and a cache of idle ones in host RAM.
 
 This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`, which targets the MI50 and is itself a fork of [Strata](https://github.com/Niko1221/Strata). Both are MIT licensed. See [LICENSE](LICENSE). The rest of the GCNStrata tree is unchanged and its other engines are not tested here.
 
@@ -11,6 +11,7 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 - a paired GDP recurrence kernel
 - six pipeline stages with four of them speculating ahead
 - parking of idle conversations in RAM, so that returning to one does not read it again
+- [lanes](docs/LANES.md): several conversations at once, each on a different card of the pipeline
 
 ## Measured
 
@@ -34,6 +35,8 @@ Decode depends on how well the draft model predicts the text. "Whole answer" inc
 | Polish prose, 700 tokens | 2 | 70 to 71 tok/s | |
 
 On 2026-12-23, with four active stages and 129 W, the 16K request reached 1,834 tok/s prefill and took 23.5 s. Returning to a parked 16.7K conversation with a tool result then took 0.32 s to the first data instead of 9.4 s.
+
+Several users at once, 2026-12-29, 400 tokens each: 92 tok/s in total for two, 158 for four and 204 for six (40 to 42 per user). See [lanes](docs/LANES.md).
 
 ## Build and run
 
