@@ -114,7 +114,7 @@ class LaneEngine(Engine):
     def __init__(self, binary, model, ctx, lanes, stops):
         super().__init__(binary, model, ctx)
         self.stops = frozenset(stops)
-        self.rows = ctx // GRAIN * GRAIN
+        self.rows = ctx  # align starts, keep the final partial grain usable
         self.slots = [Slot(i) for i in range(lanes)]
         self.queue = deque()
         self.clients = []
@@ -128,7 +128,8 @@ class LaneEngine(Engine):
     # Called by the server.
 
     def running(self):
-        return len(self.clients)
+        with self.wake:
+            return sum(c.phase in ('prefill', 'active') for c in self.clients)
 
     def poke(self, client):
         """Cut a long prefill step short: someone else is waiting for the cards."""
@@ -238,6 +239,14 @@ class LaneEngine(Engine):
         gaps.append((low, self.rows))
         return [(a, b) for a, b in gaps if b > a]
 
+    @staticmethod
+    def _fits_reservation(client):
+        # A writer can already have spent part of its initial ROOM rows.
+        # A reader still needs space for the whole prompt, including any
+        # prefix that has not reached the device yet.
+        used = len(client.ids) if client.phase == 'prefill' else len(client.slot.tokens)
+        return used + client.left + 8 <= client.slot.cap
+
     def _place(self, client, act=True):
         idle = [s for s in self.slots if s.client is None]
         if not idle:
@@ -263,9 +272,14 @@ class LaneEngine(Engine):
         else:
             slot = min(idle, key=lambda s: (bool(s.tokens), s.used))
             self._park(slot)
-            low, high = max(gaps, key=lambda g: g[1] - g[0])
-            # Leave room to grow on both sides of a neighbour.
-            base = low if not low else low + (high - low - need) // 2 // GRAIN * GRAIN
+            if client.left <= ROOM and all(self._fits_reservation(c) for c in self.clients):
+                # All answers fit their current reservations. Avoid
+                # splitting a usable gap while another prefill is in flight.
+                base = gaps[0][0]
+            else:
+                low, high = max(gaps, key=lambda g: g[1] - g[0])
+                # Keep growth space when a longer generation is possible.
+                base = low if not low else low + (high - low - need) // 2 // GRAIN * GRAIN
         self._clear(base, base + need, slot)
         slot.base, slot.cap, slot.client, client.slot = base, need, client, slot
         self._bind(slot)
@@ -417,7 +431,7 @@ class LaneEngine(Engine):
                 if client.phase != 'active' or not client.left:
                     break
             return
-        jobs = {}
+        jobs, remaining = {}, {}
         for client in hungry:
             slot = client.slot
             count = min(client.left, WINDOW, slot.cap - len(slot.tokens) - 2)
@@ -425,15 +439,36 @@ class LaneEngine(Engine):
                 continue  # the last rows of the context, once it is alone
             temp, top_p, top_k, min_p = client.sampling
             seeds = ' '.join(map(str, self._seeds(client, count)))
-            self._say(f'A {slot.index} {temp} {top_p} {top_k} {min_p} {seeds}', 'OK')
+            ok = self._say(f'A {slot.index} {temp} {top_p} {top_k} {min_p} {seeds}', 'OK')
+            if ok != ['OK', str(len(jobs) + 1)] or slot.index in jobs:
+                raise EngineError()
             jobs[slot.index] = client
-        if jobs:
-            for fields in self._lines(' '.join(['G', *map(str, sorted(self.stops))])):
-                if fields[0] == 'DONE':
-                    return
-                if fields[0] != 't' or len(fields) != 3:
+            remaining[slot.index] = count
+        if not jobs:
+            return
+
+        # A lane may finish early at a native stop. Hold its final token
+        # until the engine confirms every lane completed this window.
+        final = {}
+        for fields in self._lines(' '.join(['G', *map(str, sorted(self.stops))])):
+            if fields[0] == 'DONE':
+                if fields != ['DONE', str(len(jobs))] or len(final) != len(jobs):
                     raise EngineError()
-                self._deliver(jobs[int(fields[1])], int(fields[2]))
+                for index, token in final.items():
+                    self._deliver(jobs[index], token)
+                return
+            if (fields[0] != 't' or len(fields) != 3 or
+                    not all(f.isdecimal() and len(f) <= 6 for f in fields[1:])):
+                raise EngineError()
+            index, token = int(fields[1]), int(fields[2])
+            if index not in jobs or index in final or token >= 262144:
+                raise EngineError()
+            remaining[index] -= 1
+            if token in self.stops or remaining[index] == 0:
+                final[index] = token
+            else:
+                self._deliver(jobs[index], token)
+        raise EngineError()
 
     def _lines(self, command):
         """Replies of one joint window, up to and including DONE."""

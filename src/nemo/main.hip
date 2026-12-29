@@ -601,11 +601,11 @@ const bool state_test=[] {
 // Reusable worker for the two decode3 side tasks. std::async created two
 // threads per token; keeping them alive removes that per-token overhead.
 struct Worker {
-    std::thread thread;
     std::mutex mutex;
     std::condition_variable cv;
     std::function<void()> job;
     bool has=false, done=true, stop=false;
+    std::thread thread; // last, the callback can start immediately
     Worker(): thread([this]{ loop(); }) {}
     ~Worker() {
         { std::lock_guard<std::mutex> g(mutex); stop=true; }
