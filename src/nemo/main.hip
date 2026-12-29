@@ -687,6 +687,7 @@ struct Session {
     Worker b_worker, c_worker;
     int batch = 1024;
     int chunk = 1024, step_limit = 16384;
+    int planned=0, planned_tile=0; // rest of the prefill chunk in progress
     int micro = planes ? tile_rows : 1;
     float* pinned=nullptr;
     float* previous=nullptr;
@@ -963,15 +964,16 @@ struct Session {
     const bool serial_prefill=std::getenv("NEMO_SERIAL_PREFILL");
     const bool stage_stats=std::getenv("NEMO_STAGE_STATS");
     bool tail_priority=false;
-    void forward(const int* ids, int count) {
-        // Bound pipeline drain on short continuations; keep earlier tiles
-        // equal so hidden[row] and the KV consumer agree on the last row.
-        int step=micro;
-        if (balance && count>=32 && count<8*micro) {
-            const int cap=std::min(micro, count<=192 ? 32 : count<1024 ? 64 : 128);
-            int tiles=(count+cap-1)/cap;
-            step=std::min(cap,16*((count+16*tiles-1)/(16*tiles)));
-        }
+    // Bound pipeline drain on short continuations; keep earlier tiles
+    // equal so hidden[row] and the KV consumer agree on the last row.
+    int tile_for(int count) const {
+        if (!balance || count<32 || count>=8*micro) return micro;
+        const int cap=std::min(micro, count<=192 ? 32 : count<1024 ? 64 : 128);
+        int tiles=(count+cap-1)/cap;
+        return std::min(cap,16*((count+16*tiles-1)/(16*tiles)));
+    }
+    void forward(const int* ids, int count, int step=0) {
+        if (!step) step=tile_for(count);
         using Clock=std::chrono::steady_clock;
         std::vector<double> busy, wait, fill, queue_seconds;
         if (stage_stats) {
@@ -1460,6 +1462,7 @@ struct Session {
         if (draft) { draft->reset_policy(); draft->attempts=draft->accepted=0; }
     }
     int begin_prompt(const Tokens& ids) {
+        planned=0;
         int common=int(std::mismatch(tokens.begin(),tokens.end(),ids.begin(),ids.end()).first-tokens.begin());
         rewind(common);
         return int(tokens.size());
@@ -1467,17 +1470,23 @@ struct Session {
     bool advance(const Tokens& ids) {
         if (tokens.size()<ids.size()) {
             int pos=int(tokens.size());
-            // Keep a cancellation point on medium continuations even
-            // when bulk prompts opt into a deeper pipeline.
-            int remaining=int(ids.size())-pos;
-            const int most=std::min(chunk,step_limit);
-            int n=std::min({most,remaining,16384-pos%16384});
-            // Avoid draining all four stages every 1K on a nearly full
-            // chunk. Leave one cancellable suffix of at most 1K; align the
-            // preceding tiles to micro so the KV pipeline ends on a full row.
-            if (n==remaining && n<most && n>1024)
-                n=n<=2048 ? 1024 : ((n-1024+micro-1)/micro)*micro;
-            forward(ids.data()+pos,n);
+            if (!planned) {
+                // Keep a cancellation point on medium continuations even
+                // when bulk prompts opt into a deeper pipeline.
+                int remaining=int(ids.size())-pos;
+                int n=std::min({chunk,remaining,16384-pos%16384});
+                // Avoid draining all four stages every 1K on a nearly full
+                // chunk. Leave one cancellable suffix of at most 1K; align the
+                // preceding tiles to micro so the KV pipeline ends on a full row.
+                if (n==remaining && n<chunk && n>1024)
+                    n=n<=2048 ? 1024 : ((n-1024+micro-1)/micro)*micro;
+                planned=n; planned_tile=tile_for(n);
+            }
+            // A shorter step beside other lanes ends on a tile of the same
+            // plan. Tile sizes change rounding, so they must not follow load.
+            const int n=std::min(planned,std::max(1,step_limit/planned_tile)*planned_tile);
+            forward(ids.data()+pos,n,planned_tile);
+            planned-=n;
             if (tokens.size()%16384==0) save();
         }
         if (tokens.size()<ids.size()) return false;
@@ -1550,9 +1559,11 @@ void serve(Session& session) {
             l.pending.swap(pending); l.ready=prompt_ready; l.reused=reused;
             l.attempts=n.attempts-attempts; l.accepted=n.accepted-accepted;
             l.ram={ram.source,ram.lcp,ram.save_ms,ram.restore_ms};
+            l.planned=session.planned; l.planned_tile=session.planned_tile;
         } else {
             pending.swap(l.pending); l.pending.clear(); prompt_ready=l.ready; reused=l.reused;
             attempts=n.attempts-l.attempts; accepted=n.accepted-l.accepted;
+            session.planned=l.planned; session.planned_tile=l.planned_tile;
             ram.source=l.ram.source; ram.lcp=l.ram.lcp; ram.save_ms=l.ram.save_ms; ram.restore_ms=l.ram.restore_ms;
         }
     };
@@ -1712,6 +1723,7 @@ void serve(Session& session) {
             }
             if (!ids.empty()) {
                 prompt_ready=false;
+                session.planned=0;
                 reused=ram.begin(ids);
                 // Only verified guesses count. Keep the adaptive window across prompts.
                 if (report) {

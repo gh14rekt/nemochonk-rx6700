@@ -22,7 +22,7 @@ struct Lanes {
         // Serve state of this conversation.
         Tokens pending;
         bool ready=false;
-        int reused=0;
+        int reused=0, planned=0, planned_tile=0;
         uint64_t attempts=0, accepted=0;
         struct { int source=0, lcp=0; double save_ms=0, restore_ms=0; } ram;
         float* pinned=nullptr;             // edges, then window+1 hidden rows
