@@ -34,7 +34,9 @@ Tile sizes of prefill change rounding. The engine plans the tiles as for a promp
 | `H rows` | `OK rows` | longest prefill step, a multiple of 128 |
 | `A lane temp top_p top_k min_p seed...` | `OK jobs` | queue up to 128 tokens for a lane whose prompt is complete |
 | `G stop...` | `t lane token` lines, then `DONE jobs` | generate on all queued lanes. A lane ends after a stop token |
-| `U` | `BUSY tokens seconds` and eight shares | time spent in the stages and the head since the last `U` |
+| `U` | `BUSY tokens seconds`, then one duration per stage and one for the head | Joint decoding since the last `U`. All times are in seconds. Reading resets the counters. |
+
+On six GPUs, the last seven numbers are the six stage times in device order and the head time. Divide each by the joint elapsed seconds when that value is positive to get a share. The timers start after their respective locks are acquired. Stages can overlap, so the shares need not add up to one.
 
 `P`, `C`, `X`, `M`, `S`, `D` and `J` act on the bound lane.
 
