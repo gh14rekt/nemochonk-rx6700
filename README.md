@@ -12,6 +12,7 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 - six pipeline stages with four of them speculating ahead
 - parking of idle conversations in RAM, so that returning to one does not read it again
 - [lanes](docs/LANES.md): several conversations at once, each on a different card of the pipeline
+- [Nano performance](docs/NANO-PERFORMANCE.md) covers fresh prompts, aggregate decode rates and streaming delays
 
 ## Measured
 

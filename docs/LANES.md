@@ -55,6 +55,8 @@ A lone conversation is faster per user because it keeps the speculation. All ans
 
 A 98,324-token prompt that needed such a move beside two writers was placed after 0.7 s. The longest gap of the writers was 1.1 s. Beside a long prompt they write about 16 tok/s each, because every round of 16 tokens waits for a step of 1,024 prompt tokens.
 
+See [Nano performance](NANO-PERFORMANCE.md) for measurements on fresh prompts and the effect of interrupting prompt reads.
+
 ## Checks
 
 - `tests/test_nemo_lanes.py`: the scheduler against a strict fake engine, no cards needed
