@@ -15,18 +15,29 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 
 ## Measured
 
-### Long prompts over HTTP, 221,952 FP16 rows
+### Balanced prefill for long prompts
 
-Six fresh prompts of **32,768 tokens** each and **4,096 output tokens**
-per client took **203.22 s** together. All six streams were writing for
-104.28 s in common. This uses one shared pool across six RX 6700 cards
-at 138 W each. No prompts were restored from RAM.
+Six clients each sent **32,768 fresh input tokens** and received **4,096
+output tokens**. All six finished in **203.22 s** over local HTTP, including
+the time to read the prompts. Their output streams overlapped for 104.28 s.
 
-The two schedules below use the same row capacity and native engine.
-**4,096 shared limit → balanced reads up to 8,192**. PP is aggregate fresh
-input per second of reading. TD is aggregate output per second of decoding.
-Elapsed times include scheduling and local HTTP. The 16K rows have two
-runs per policy with pooled rates. Each 32K cell is one burst.
+Two changes make this possible on six RX 6700 cards at 138 W each.
+
+- **Capacity.** The scheduler places bounded requests together. The shared
+  FP16 pool grew from 200,704 to **221,952 rows**, just enough for six
+  reservations of 36,992 rows including alignment and guards. See the
+  [row budget](docs/LANES.md#fp16-row-budget) for other output lengths.
+- **Scheduling.** For [similar long prompts](docs/LANES.md#balancing-the-last-prompt-reads),
+  the reader with the most input left goes next. It reads up to 8,192
+  tokens at a time and leaves a short final step for each client. Once
+  a client starts writing, reads are capped at 1,024 tokens. For the
+  longest test this reduced read commands from 64 to 31.
+
+**4,096-token shared limit → balanced prefill** on the same 221,952-row
+pool and native engine. PP and TD are aggregate rates during prompt
+processing and decoding respectively. Times include scheduling and local
+HTTP. The 16K case has two runs per policy with pooled rates. Each 32K
+cell is one burst with no prompt reuse.
 
 | Clients | Input | Output | PP, tok/s | TD, tok/s | All done, s |
 |---:|---:|---:|---:|---:|---:|
@@ -34,10 +45,17 @@ runs per policy with pooled rates. Each 32K cell is one burst.
 | 6 | 32,768 | 128 | 1,929.0 → 2,051.9 | 109.8 → 167.3 | 109.12 → **100.57** |
 | 6 | 32,768 | 4,096 | 1,919.2 → 2,061.3 | 222.6 → 228.3 | 213.10 → **203.22** |
 
-The 32K + 4K run saved 9.88 s overall. The first client to see output
-waited 3.20 s longer and the last waited 10.40 s less.
-[Cold and cached results, controls, latency and VRAM](docs/NANO-FP16.md)
-include the slower first attempt with a plain 8,192 limit.
+For 32K + 4K, the group finished **9.88 s sooner**. Median time to
+first content fell from 105.42 to 95.04 s. The earliest response began
+3.20 s later and the last began 10.40 s sooner. A client with a head
+start can wait longer while other readers catch up. These tests used
+requests sent together. With 128 output tokens, the longest pause within
+a stream rose from 0.77 to 1.28 s.
+
+[Full results](docs/NANO-FP16.md) include first-output ranges, the
+plain 8,192-token trial, RAM replays, correctness checks and per-card
+memory margins. Concurrent replies use the pipeline. Speculative
+decoding runs only with a single active conversation.
 
 ### Earlier engine measurements, 200,704 rows
 
