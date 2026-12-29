@@ -302,7 +302,8 @@ class LaneEngine(Engine):
             self.step = step
         self._bind(slot)
         # Waiting users repeat the signal, so one that comes too early is not lost.
-        self.reading = client if step > STEP_BUSY else None
+        # Shared steps are short already. Cutting them too would only empty the pipeline.
+        self.reading = client if step == STEP_ALONE else None
         try:
             fields = self._say('C' if client.sent else 'P ' + ' '.join(map(str, client.ids)), 'OK', 'MORE')
         finally:
