@@ -104,6 +104,14 @@ This does not detect a substitution by another valid token ID or retract bytes
 already delivered. Token comparisons and committed state digests are separate
 checks. The worker's synchronization objects now exist before its thread starts.
 
+## Cold HTTP measurements with 221,952 rows
+
+The [six-client FP16 trial](NANO-FP16.md) used 32,768 input and 4,096
+output tokens per client. The scheduler admitted all six, with 251
+full-width decode rounds and 104.28 seconds of simultaneous streams.
+All six generated token sequences and the corresponding target and
+draft state digests matched the independent native reference.
+
 ## Earlier measurements with 200,704 rows
 
 Six RX 6700, UD-Q4_K_XL, 200,704 rows, over HTTP, 400 tokens each, temperature 0. The prompts were already in the cache, so the totals show writing and include only the restore. New prompts share one prefill rate of about 2,000 tok/s.

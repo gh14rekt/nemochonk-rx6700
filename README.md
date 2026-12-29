@@ -15,7 +15,31 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 
 ## Measured
 
-### One to six users, new prompts
+### Long prompts over HTTP, 221,952 FP16 rows
+
+Six fresh prompts of **32,768 tokens** each and **4,096 output tokens**
+per client took **203.22 s** together. All six streams were writing for
+104.28 s in common. This uses one shared pool across six RX 6700 cards
+at 138 W each. No prompts were restored from RAM.
+
+The two schedules below use the same row capacity and native engine.
+**4,096 shared limit → balanced reads up to 8,192**. PP is aggregate fresh
+input per second of reading. TD is aggregate output per second of decoding.
+Elapsed times include scheduling and local HTTP. The 16K rows have two
+runs per policy with pooled rates. Each 32K cell is one burst.
+
+| Clients | Input | Output | PP, tok/s | TD, tok/s | All done, s |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 16,384 | 128 | 1,922.6 → 2,050.4 | 83.6 → 90.4 | 20.14–20.16 → **18.85–18.87** |
+| 6 | 32,768 | 128 | 1,929.0 → 2,051.9 | 109.8 → 167.3 | 109.12 → **100.57** |
+| 6 | 32,768 | 4,096 | 1,919.2 → 2,061.3 | 222.6 → 228.3 | 213.10 → **203.22** |
+
+The 32K + 4K run saved 9.88 s overall. The first client to see output
+waited 3.20 s longer and the last waited 10.40 s less.
+[Cold and cached results, controls, latency and VRAM](docs/NANO-FP16.md)
+include the slower first attempt with a plain 8,192 limit.
+
+### Earlier engine measurements, 200,704 rows
 
 Six requests with **4,096 input and 4,096 output tokens each** went from 339.88 to 115.79 s of engine time. Aggregate decode rose from 75.2 to 239.2 tok/s. With long inputs and short replies, prompt processing can dominate. Six requests of 32,768 + 128 took 102.31 s with lanes, up from 100.89 s.
 
@@ -62,7 +86,7 @@ One prompt in the four-request group took 6.95 s. The table keeps that pause. Th
 | 6 | 2,159 → 1,986 | 78.2 → 232.2 | 77.7 → 232.3 | — | — |
 | 6 (5+1) | 2,159 → 2,013 | — | — | 76.0 → 161.0 | 77.3 → 162.6 |
 
-Six requests fit together through 512 output tokens with compact placement. At 1,024 and 4,096 the engine ran five, then one. Both phases include the sixth request. Dashes mark the unused layout for each budget.
+At 200,704 rows, six requests fit together through 512 output tokens with compact placement. At 1,024 and 4,096 the engine ran five, then one. Both phases include the sixth request. Dashes mark the unused layout for each budget.
 
 #### Time until all six users have their complete answers
 
@@ -79,7 +103,7 @@ Reading and writing together, previous release → lanes:
 
 Across the 48 multi-request cases, aggregate TD increased in all 48. Total prompt and decode time fell in 42. The engine produced matching token IDs in 208 prefix comparisons and matching final states in all 52 comparable pairs. The four output lengths are checkpoints within a continuous run. The six-request 32K case used separate short and long runs.
 
-These timings exclude HTTP scheduling and network overhead. In a separate live HTTP check, six fresh 32,768 + 128 requests peaked at four active requests and took 118.17 s including queueing. With six fresh 4,096 + 128 requests all six streams overlapped and finished in 17.89 s. Replaying those prompts from cache took 5.45 s.
+These timings exclude HTTP scheduling and network overhead. In a separate HTTP check with the earlier allocator, six fresh 32,768 + 128 requests peaked at four active requests and took 118.17 s including queueing. With six fresh 4,096 + 128 requests all six streams overlapped and finished in 17.89 s. Replaying those prompts from cache took 5.45 s.
 
 [Full comparison](docs/NANO-NATIVE.md) · [method and streaming delays](docs/NANO-PERFORMANCE.md) · [known limits](docs/LANES.md#known-limits) · [BC5 evaluation](docs/BC5.md)
 
@@ -106,7 +130,7 @@ Decode depends on how well the draft model predicts the text. "Whole answer" inc
 
 On 2026-12-23, with four active stages and 129 W, the 16K request reached 1,834 tok/s prefill and took 23.5 s. Returning to a parked 16.7K conversation with a tool result then took 0.32 s to the first data instead of 9.4 s.
 
-Several users at once, 2026-12-29, 400 tokens each, prompts already in the cache: 92 tok/s in total for two, 158 for four and 204 for six (40 to 42 per user). New prompts are read one after another, so they add their full prefill time. See [lanes](docs/LANES.md).
+Several users at once, 2026-12-29, 400 tokens each, prompts already in the cache: 92 tok/s in total for two, 158 for four and 204 for six (40 to 42 per user). Fresh prompts share prefill throughput, so the group also pays the time to read them. See [lanes](docs/LANES.md).
 
 ## Build and run
 
@@ -120,9 +144,9 @@ export NEMO_MTP_FILE=/models/mtp-NemoChonk-Nano-95B-A7B-Preview-Q8_0.gguf
 source configs/nemo-rx6700x6.env
 numactl --interleave=0,1 python3 -m serve.nemo \
   --model /models/NemoChonk-Nano-95B-A7B-Preview-UD-Q4_K_XL-00001-of-00002.gguf \
-  --engine build-rx/strata-nemo --ctx 200704 --host 127.0.0.1 --port 18087
+  --engine build-rx/strata-nemo --ctx 221952 --host 127.0.0.1 --port 18087
 ```
 
-The layer cuts leave little free VRAM, so keep other programs off the cards. The API has no authentication by default. Keep it on localhost. The RAM cache holds up to 16 GiB and is lost on restart.
+Keep the cards exclusive. The larger pool left about 60 MiB free on the tightest card in the cold HTTP run. Measure the minimum per device on your setup. Lower `--ctx` to `200704` if headroom is insufficient. See the [limits for six requests](docs/LANES.md#fp16-row-budget). The API has no authentication by default. Keep it on localhost. The RAM cache holds up to 16 GiB and is lost on restart.
 
 [RX 6700 notes](docs/NEMO-RX6700.md) explain the switches and how they were tested. [RAM cache notes](docs/NEMO-X99-RAM.md) describe parking. Both record earlier experiments, so their settings can differ from the current profile.
