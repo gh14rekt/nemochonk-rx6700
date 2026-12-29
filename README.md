@@ -36,7 +36,7 @@ Decode depends on how well the draft model predicts the text. "Whole answer" inc
 
 On 2026-12-23, with four active stages and 129 W, the 16K request reached 1,834 tok/s prefill and took 23.5 s. Returning to a parked 16.7K conversation with a tool result then took 0.32 s to the first data instead of 9.4 s.
 
-Several users at once, 2026-12-29, 400 tokens each: 92 tok/s in total for two, 158 for four and 204 for six (40 to 42 per user). See [lanes](docs/LANES.md).
+Several users at once, 2026-12-29, 400 tokens each, prompts already in the cache: 92 tok/s in total for two, 158 for four and 204 for six (40 to 42 per user). New prompts are read one after another, so they add their full prefill time. See [lanes](docs/LANES.md).
 
 ## Build and run
 

@@ -38,7 +38,7 @@ Tile sizes of prefill change rounding. The engine plans the tiles as for a promp
 
 ## Measured
 
-Six RX 6700, UD-Q4_K_XL, 200,704 rows, over HTTP, 400 tokens each, temperature 0, warm prompts. The totals include reading the prompts.
+Six RX 6700, UD-Q4_K_XL, 200,704 rows, over HTTP, 400 tokens each, temperature 0. The prompts were already in the cache, so the totals show writing and include only the restore. New prompts share one prefill rate of about 2,000 tok/s.
 
 | Users | Total tok/s | Per user | Longest gap |
 | ---: | ---: | ---: | ---: |
