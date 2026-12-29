@@ -81,7 +81,7 @@ Across the 48 multi-request cases, aggregate TD increased in all 48. Total promp
 
 These timings exclude HTTP scheduling and network overhead. In a separate live HTTP check, six fresh 32,768 + 128 requests peaked at four active requests and took 118.17 s including queueing. With six fresh 4,096 + 128 requests all six streams overlapped and finished in 17.89 s. Replaying those prompts from cache took 5.45 s.
 
-[Full comparison](docs/NANO-NATIVE.md) · [method and streaming delays](docs/NANO-PERFORMANCE.md) · [known limits](docs/LANES.md#known-limits)
+[Full comparison](docs/NANO-NATIVE.md) · [method and streaming delays](docs/NANO-PERFORMANCE.md) · [known limits](docs/LANES.md#known-limits) · [BC5 evaluation](docs/BC5.md)
 
 ### Single requests and cached prompts
 
