@@ -120,8 +120,21 @@ class Engine:
             self._stats_reply = extended
         return fields[0], int(fields[1])
 
+    def running(self):
+        return int(self.lock.locked())
+
+    def drain(self, timeout):
+        if not self.lock.acquire(timeout=timeout):
+            return False
+        self.lock.release()
+        return True
+
+    def stream(self, temperature, top_p, top_k, min_p, rng, check):
+        while True:
+            yield self.sample(temperature, top_p, top_k, rng.getrandbits(63), min_p)
+
     @contextmanager
-    def session(self, check):
+    def session(self, check, ids=(), limit=1):
         while not self.lock.acquire(timeout=0.1):
             check()
         try:

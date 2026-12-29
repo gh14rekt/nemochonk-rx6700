@@ -1545,8 +1545,16 @@ void serve(Session& session) {
     // The request state above belongs to the bound lane.
     auto hand_over=[&](bool back) {
         auto& l=lanes->lane[lanes->current];
-        if (!back) { l.pending.swap(pending); l.ready=prompt_ready; l.reused=reused; l.attempts=attempts; l.accepted=accepted; }
-        else { pending.swap(l.pending); l.pending.clear(); prompt_ready=l.ready; reused=l.reused; attempts=l.attempts; accepted=l.accepted; }
+        auto& n=*session.draft; // the counters of the draft run on across lanes
+        if (!back) {
+            l.pending.swap(pending); l.ready=prompt_ready; l.reused=reused;
+            l.attempts=n.attempts-attempts; l.accepted=n.accepted-accepted;
+            l.ram={ram.source,ram.lcp,ram.save_ms,ram.restore_ms};
+        } else {
+            pending.swap(l.pending); l.pending.clear(); prompt_ready=l.ready; reused=l.reused;
+            attempts=n.attempts-l.attempts; accepted=n.accepted-l.accepted;
+            ram.source=l.ram.source; ram.lcp=l.ram.lcp; ram.save_ms=l.ram.save_ms; ram.restore_ms=l.ram.restore_ms;
+        }
     };
     while (std::getline(std::cin,line)) {
         std::istringstream in(line); std::string cmd; in>>cmd;
@@ -1558,6 +1566,16 @@ void serve(Session& session) {
                 const bool ok=lanes->bind(k,base,cap);
                 hand_over(true);
                 if (ok) { std::cout<<"OK "<<session.tokens.size()<<std::endl; continue; }
+            }
+        }
+        // F lane: park a conversation in RAM and free its rows.
+        if (lanes && cmd=="F") {
+            int k;
+            if (number(in,k) && end(in)) {
+                hand_over(false);
+                const bool ok=lanes->release(k);
+                hand_over(true);
+                if (ok) { std::cout<<"OK 0"<<std::endl; continue; }
             }
         }
         // H rows: longest prefill step before the next MORE.

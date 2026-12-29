@@ -40,7 +40,7 @@ class Server(ThreadingHTTPServer):
         self.jobs = {}
         self.total = 0
         self.latest = None
-        self.progress = None
+        self.active = []
         self.log_progress = None
         self.mutex = threading.Lock()
         self.stopping = threading.Event()
@@ -54,15 +54,19 @@ class Server(ThreadingHTTPServer):
                 'api_key': bool(self.keys), 'images': False}
 
     @contextmanager
-    def slot(self, check, progress):
-        with self.engine.session(check) as engine:
+    def slot(self, check, progress, ids, limit):
+        with self.engine.session(check, ids, limit) as engine:
             with self.mutex:
-                self.progress = progress
+                self.active.append(progress)
             try:
                 yield engine
             finally:
                 with self.mutex:
-                    self.progress = None
+                    self.active.remove(progress)
+
+    @property
+    def progress(self):
+        return self.active[0] if self.active else None
 
     def slots(self):
         if not self.health()['loaded']:
@@ -76,10 +80,12 @@ class Server(ThreadingHTTPServer):
         # AgentOps counters only. No prompts, IDs, arguments or output text.
         with self.mutex:
             admitted = len(self.jobs) + self.preparing
-            running = int(self.engine.lock.locked())
+            running = self.engine.running()
             live = {'state': 'busy' if admitted else 'idle', 'running': running, 'queued': admitted - running}
             if self.progress:
                 live['progress'] = self.progress.live
+            if len(self.active) > 1:
+                live['lanes'] = [p.live for p in self.active]
             return {'engine': {'context': self.engine.ctx}, 'totals': {'requests': self.total},
                     'live': live,
                     'requests': [self.latest] if self.latest else []}
@@ -115,9 +121,7 @@ class Server(ThreadingHTTPServer):
                     conn.shutdown(socket.SHUT_RD)
         # Let normal cancellation drain first. Don't wait a full IPC deadline
         # on intentional shutdown; service_actions is no longer running here.
-        if self.engine.lock.acquire(timeout=2):
-            self.engine.lock.release()
-        else:
+        if not self.engine.drain(2):
             self.engine.proc.kill()
         super().server_close()
         if self.log_progress is not None:
@@ -420,7 +424,7 @@ class Handler(BaseHTTPRequestHandler):
             self.streaming = True
             emit({'role': 'assistant'})
         queued_at = time.monotonic()
-        with self.keepalive(), self.server.slot(self.check, progress) as engine:
+        with self.keepalive(), self.server.slot(self.check, progress, ids, limit) as engine:
             progress.start(queued_at)
             previous = engine.position
             started = time.monotonic()
@@ -429,10 +433,11 @@ class Handler(BaseHTTPRequestHandler):
             ram = getattr(engine, 'ram_stats', None)
             progress.prefilled(reused, previous, prompt_s, ram)
             decode_s = 0.0
+            tokens = engine.stream(temp, top_p, top_k, min_p, rng, self.check)
             for count in range(1, limit + 1):
                 self.check()
                 started = time.monotonic()
-                token = engine.sample(temp, top_p, top_k, rng.getrandbits(63), min_p)
+                token = next(tokens)
                 now = time.monotonic()
                 decode_s += now - started
                 progress.sampled(count, decode_s, now, engine)

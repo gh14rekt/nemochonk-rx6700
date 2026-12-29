@@ -24,6 +24,7 @@ struct Lanes {
         bool ready=false;
         int reused=0;
         uint64_t attempts=0, accepted=0;
+        struct { int source=0, lcp=0; double save_ms=0, restore_ms=0; } ram;
         float* pinned=nullptr;             // edges, then window+1 hidden rows
         std::unique_ptr<Worker> worker;
     };
@@ -172,6 +173,13 @@ struct Lanes {
             store(); load(k);
         }
         l.cap=cap; s.ctx=cap;
+        return true;
+    }
+    bool release(int k) {
+        if (k<0 || k>=int(lane.size())) return false;
+        if (k!=current) { store(); load(k); }
+        if (!s.tokens.empty()) ram.transition();
+        lane[k].ready=false; lane[k].pending.clear();
         return true;
     }
     void run(Job& job, const std::vector<int>& stops) {

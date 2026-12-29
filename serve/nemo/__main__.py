@@ -11,6 +11,7 @@ from contextlib import closing
 
 from .chat import EngineError
 from .engine import Engine
+from .lanes import LaneEngine
 from .progress import ProgressLog
 from .server import Server, unique_object
 from .tekken import Tekken
@@ -147,7 +148,9 @@ def main():
     signal.signal(signal.SIGTERM, terminate)
     try:
         tok = Tekken(args.model)
-        with closing(Engine(args.engine, args.model, args.ctx)) as engine:
+        lanes = int(os.getenv('NEMO_LANES', '1'))
+        make = Engine if lanes < 2 else lambda *a: LaneEngine(*a, lanes, [tok.eos])
+        with closing(make(args.engine, args.model, args.ctx)) as engine:
             with StrataServer((args.host, args.port), engine, tok, args.model_id, keys) as server:
                 if getattr(args, 'log_progress', False):
                     server.log_progress = ProgressLog()
