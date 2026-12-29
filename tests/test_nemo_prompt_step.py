@@ -14,6 +14,7 @@ class PromptStep(unittest.TestCase):
         e = self.engine = LaneEngine.__new__(LaneEngine)
         e.slots = [Slot(i) for i in range(6)]
         e.clients = []
+        e.turn = 0
         e.queue = deque()
         e.wake = threading.Condition()
         for i in range(2):
@@ -26,24 +27,66 @@ class PromptStep(unittest.TestCase):
 
     def test_long_readers_and_writer(self):
         e = self.engine
-        self.assertEqual(e._prompt_step(e.clients), 8192)
+        self.assertEqual(e._prompt_plan(e.clients)[1], 8192)
         self.b.phase = 'active'
-        self.assertEqual(e._prompt_step([self.a]), 1024)
+        self.assertEqual(e._prompt_plan([self.a])[1], 1024)
         e.clients.pop()
-        self.assertEqual(e._prompt_step(e.clients), 16384)
+        self.assertEqual(e._prompt_plan(e.clients)[1], 16384)
 
     def test_short_prompt_or_tail_constrains_other_readers(self):
         e = self.engine
         self.a.ids = self.a.ids[:1024]
-        self.assertEqual(e._prompt_step(e.clients), 4096)
+        self.assertEqual(e._prompt_plan(e.clients)[1], 4096)
         self.a.ids = self.a.ids * 32
         self.b.slot.tokens = [3] * 32768  # stale, no P yet
-        self.assertEqual(e._prompt_step(e.clients), 8192)
+        self.assertEqual(e._prompt_plan(e.clients)[1], 8192)
         self.b.sent = self.b.resumed = True
         self.b.slot.tokens = self.b.ids[:24576]
-        self.assertEqual(e._prompt_step(e.clients), 8192)
-        self.b.slot.tokens = self.b.ids[:24704]
-        self.assertEqual(e._prompt_step(e.clients), 4096)
+        self.assertEqual(e._prompt_plan(e.clients), (0, 4096))
+        self.a.sent = True
+        self.a.slot.tokens = self.a.ids[:24576]
+        self.assertEqual(e._prompt_plan(e.clients), (0, 7168))
+        self.a.slot.tokens = self.a.ids[:31744]
+        self.assertEqual(e._prompt_plan(e.clients), (1, 7168))
+        self.b.slot.tokens = self.b.ids[:31744]
+        self.assertEqual(e._prompt_plan(e.clients), (0, 1024))
+
+    def test_round_robin_and_head_start(self):
+        e = self.engine
+        e.turn = 1
+        self.assertEqual(e._prompt_plan(e.clients), (1, 8192))
+        self.b.sent = True
+        self.b.slot.tokens = self.b.ids[:2048]
+        self.assertEqual(e._prompt_plan(e.clients), (0, 8192))
+        # A writer always takes priority. Mixed lengths keep round robin.
+        self.b.ids = self.b.ids[:-2048]
+        self.assertEqual(e._prompt_plan(e.clients), (1, 4096))
+        self.b.phase = 'active'
+        self.assertEqual(e._prompt_plan([self.a]), (0, 1024))
+
+    def test_limits_never_end_aligned_long_reads_early(self):
+        e = self.engine
+        for n in range(1, 17409):
+            for c in e.clients:
+                c.sent = True
+                c.slot.tokens = range(len(c.ids) - n)
+            _, step = e._prompt_plan(e.clients)
+            self.assertIn(step, range(1024, 8193, 1024))
+            if n > 1024:
+                self.assertLess(step, n)
+            if 1024 < n <= 8192:
+                self.assertIn(n - step, range(1, 1025))
+
+    def test_shape_does_not_change_control_profile(self):
+        e = self.engine
+        with patch('serve.nemo.lanes.STEP_LONG', 4096):
+            self.assertEqual(e._prompt_plan(e.clients), (0, 4096))
+        e.reading = self.a
+        e.proc = Mock()
+        e.proc.poll.return_value = None
+        for e.step in (5120, 6144, 7168, 8192):
+            e.poke(self.b)
+        e.proc.send_signal.assert_not_called()
 
     def test_new_request_can_interrupt_without_reader_ping_pong(self):
         e = self.engine

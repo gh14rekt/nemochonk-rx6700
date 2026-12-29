@@ -143,7 +143,7 @@ class LaneEngine(Engine):
             if (client.deferred or not self.queue or self.queue[0] is not client
                     or len(self.clients) >= len(self.slots)):
                 return
-        elif self.step == STEP_LONG:
+        elif self.step != STEP_ALONE:
             return  # existing readers must not interrupt one another
         if self.proc.poll() is None:
             self.proc.send_signal(signal.SIGUSR1)
@@ -344,25 +344,41 @@ class LaneEngine(Engine):
                 client.sent = False
                 self.wake.notify_all()
 
-    def _prompt_step(self, reading):
+    def _prompt_plan(self, reading):
+        pick = self.turn % len(reading)
         if any(c.phase == 'active' for c in self.clients):
-            return STEP_BUSY
+            return pick, STEP_BUSY
         if len(reading) == 1:
-            return STEP_ALONE
-        # A slot can still contain an older conversation before P. After
-        # MORE the slot records the current prefix, even on a RAM resume.
-        if all(len(c.ids) - (len(c.slot.tokens) if c.sent else 0) >= STEP_LONG for c in reading):
-            return STEP_LONG
-        return STEP_SHARED
+            return pick, STEP_ALONE
+        # Avoid leaving one full shared step for every other lane when
+        # the first long reader finishes. Beside a writer those steps
+        # would be split into many smaller commands. Only shape the last
+        # shared read for a group of similar long prompts. The native
+        # engine still controls alignment, tile sizes and restore points.
+        sizes = [len(c.ids) for c in reading]
+        if (STEP_LONG > STEP_SHARED and min(sizes) >= STEP_ALONE
+                and max(sizes) - min(sizes) <= STEP_BUSY):
+            # Until P returns, the slot may still hold an older prompt.
+            left = [size - (len(c.slot.tokens) if c.sent else 0)
+                    for size, c in zip(sizes, reading)]
+            if max(left) - min(left) <= STEP_ALONE:
+                # The first prompt may have had a head start. Let its
+                # peers catch up, breaking ties in round-robin order.
+                order = [(pick + i) % len(reading) for i in range(len(reading))]
+                pick = max(order, key=left.__getitem__)
+                bulk = ((left[pick] - 1) // STEP_BUSY) * STEP_BUSY
+                return pick, min(STEP_LONG, max(STEP_BUSY, bulk))
+        return pick, STEP_SHARED
 
     def _prompt(self):
         reading = [c for c in self.clients if c.phase == 'prefill' and (c.asked or c.resumed)]
         if not reading:
             return
         self.turn += 1
-        client = reading[self.turn % len(reading)]
+        pick, step = self._prompt_plan(reading)
+        self.turn += (pick - self.turn) % len(reading)
+        client = reading[pick]
         slot = client.slot
-        step = self._prompt_step(reading)
         if step != self.step:
             self._say(f'H {step}', 'OK')
             self.step = step
