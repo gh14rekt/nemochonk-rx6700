@@ -686,7 +686,7 @@ struct Session {
     std::vector<std::unique_ptr<Stage>> stages;
     Worker b_worker, c_worker;
     int batch = 1024;
-    int chunk = 1024;
+    int chunk = 1024, step_limit = 16384;
     int micro = planes ? tile_rows : 1;
     float* pinned=nullptr;
     float* previous=nullptr;
@@ -1470,11 +1470,12 @@ struct Session {
             // Keep a cancellation point on medium continuations even
             // when bulk prompts opt into a deeper pipeline.
             int remaining=int(ids.size())-pos;
-            int n=std::min({chunk,remaining,16384-pos%16384});
+            const int most=std::min(chunk,step_limit);
+            int n=std::min({most,remaining,16384-pos%16384});
             // Avoid draining all four stages every 1K on a nearly full
             // chunk. Leave one cancellable suffix of at most 1K; align the
             // preceding tiles to micro so the KV pipeline ends on a full row.
-            if (n==remaining && n<chunk && n>1024)
+            if (n==remaining && n<most && n>1024)
                 n=n<=2048 ? 1024 : ((n-1024+micro-1)/micro)*micro;
             forward(ids.data()+pos,n);
             if (tokens.size()%16384==0) save();
@@ -1524,8 +1525,16 @@ bool number(std::istringstream& in, T& value) {
 }
 // Single trusted local stdin client. RAM entries never cross a process or R.
 #include "ram_cache.hpp"
+#include "lanes.hpp"
 void serve(Session& session) {
     RamCache ram(session);
+    std::unique_ptr<Lanes> lanes;
+    if (const char* value=std::getenv("NEMO_LANES")) {
+        const std::string n(value);
+        if (n.size()!=1 || n[0]<'1' || n[0]>'0'+Lanes::max_lanes) throw std::runtime_error("NEMO_LANES expects 1..6");
+        if (n[0]>'1') lanes=std::make_unique<Lanes>(session,ram,n[0]-'0');
+    }
+    std::vector<Lanes::Job> jobs;
     std::cout<<"READY"<<std::endl;
     std::string line;
     Tokens pending;
@@ -1533,8 +1542,72 @@ void serve(Session& session) {
     int reused=0;
     uint64_t attempts=0, accepted=0;
     const bool report=session.draft && std::getenv("NEMO_DRAFT_STATS");
+    // The request state above belongs to the bound lane.
+    auto hand_over=[&](bool back) {
+        auto& l=lanes->lane[lanes->current];
+        if (!back) { l.pending.swap(pending); l.ready=prompt_ready; l.reused=reused; l.attempts=attempts; l.accepted=accepted; }
+        else { pending.swap(l.pending); l.pending.clear(); prompt_ready=l.ready; reused=l.reused; attempts=l.attempts; accepted=l.accepted; }
+    };
     while (std::getline(std::cin,line)) {
         std::istringstream in(line); std::string cmd; in>>cmd;
+        // L lane base rows: bind a conversation to a region of the KV rows.
+        if (lanes && cmd=="L") {
+            int k,base,cap;
+            if (number(in,k) && number(in,base) && number(in,cap) && end(in)) {
+                hand_over(false);
+                const bool ok=lanes->bind(k,base,cap);
+                hand_over(true);
+                if (ok) { std::cout<<"OK "<<session.tokens.size()<<std::endl; continue; }
+            }
+        }
+        // H rows: longest prefill step before the next MORE.
+        if (lanes && cmd=="H") {
+            int n;
+            if (number(in,n) && end(in) && n>=128 && n<=16384 && n%128==0) {
+                session.step_limit=n; std::cout<<"OK "<<n<<std::endl; continue;
+            }
+        }
+        // A lane temp p k min_p seed...: queue one generation. G stop...: run all.
+        if (lanes && cmd=="A") {
+            Lanes::Job job;
+            bool ok=number(in,job.lane) && number(in,job.temp) && number(in,job.p) && number(in,job.k) && number(in,job.min_p) &&
+                job.lane>=0 && job.lane<int(lanes->lane.size()) && std::isfinite(job.temp) && job.temp>=0 && job.p>0 && job.p<=1 &&
+                job.k>=0 && job.k<=vocab && job.min_p>=0 && job.min_p<=1;
+            while (ok && !end(in)) {
+                uint64_t seed;
+                ok=number(in,seed) && int(job.seeds.size())<Lanes::window;
+                if (ok) job.seeds.push_back(seed);
+            }
+            if (ok && !job.seeds.empty()) {
+                const auto& l=lanes->lane[job.lane];
+                const bool bound=job.lane==lanes->current;
+                const int used=int(bound ? session.tokens.size() : l.tokens.size());
+                ok=(bound ? prompt_ready : l.ready) && used>1 && used+1<l.cap &&
+                    std::none_of(jobs.begin(),jobs.end(),[&](auto& j){ return j.lane==job.lane; });
+                if (ok) { jobs.push_back(std::move(job)); std::cout<<"OK "<<jobs.size()<<std::endl; continue; }
+            }
+            jobs.clear();
+        }
+        if (lanes && cmd=="G" && !jobs.empty()) {
+            std::vector<int> stops; int id; bool ok=true;
+            while (ok && !end(in)) if ((ok=number(in,id))) stops.push_back(id);
+            if (ok) {
+                hand_over(false);
+                lanes->joint(jobs,stops);
+                hand_over(true);
+                std::cout<<"DONE "<<jobs.size()<<std::endl;
+                jobs.clear();
+                continue;
+            }
+            jobs.clear();
+        }
+        if (lanes && cmd=="U" && end(in)) {
+            std::cout<<"BUSY "<<lanes->joint_tokens<<' '<<lanes->joint_seconds;
+            for (double& t:lanes->busy) { std::cout<<' '<<t; t=0; }
+            std::cout<<std::endl;
+            lanes->joint_tokens=0; lanes->joint_seconds=0;
+            continue;
+        }
         if (cmd=="Q" && end(in)) break;
 #ifdef NEMO_RX_LAB
         // Laboratory build only. Switch after P has completed and before
