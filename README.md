@@ -12,7 +12,6 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 - six pipeline stages with four of them speculating ahead
 - parking of idle conversations in RAM, so that returning to one does not read it again
 - [lanes](docs/LANES.md): several conversations at once, each on a different card of the pipeline
-- [Nano performance](docs/NANO-PERFORMANCE.md) covers fresh prompts, aggregate decode rates and streaming delays
 
 ## Measured
 
@@ -38,6 +37,8 @@ Decode depends on how well the draft model predicts the text. "Whole answer" inc
 On 2026-12-23, with four active stages and 129 W, the 16K request reached 1,834 tok/s prefill and took 23.5 s. Returning to a parked 16.7K conversation with a tool result then took 0.32 s to the first data instead of 9.4 s.
 
 Several users at once, 2026-12-29, 400 tokens each, prompts already in the cache: 92 tok/s in total for two, 158 for four and 204 for six (40 to 42 per user). New prompts are read one after another, so they add their full prefill time. See [lanes](docs/LANES.md).
+
+With new prompts of 4,096 tokens and answers of 4,096 tokens, six users finish in 116 s instead of 340 s one after another. For two users it is 91 s instead of 115 s, for four 108 s instead of 229 s. See [Nano performance](docs/NANO-PERFORMANCE.md) and the [known limits](docs/LANES.md#known-limits).
 
 ## Build and run
 

@@ -17,6 +17,7 @@ The six cards form a pipeline. One token visits them one after another, so with 
 - A lone conversation runs the ordinary three-token speculation.
 - Two or more generate together, 16 tokens per round, without speculation. Draft rows are written after each round, so speculation can resume.
 - A prompt that arrives beside running answers is read in steps of 1,024 tokens, with one round of the others between the steps.
+- Several waiting prompts take turns in steps of 4,096 tokens while nobody is writing.
 - A lone prompt is read in steps of 16,384 tokens. If someone else arrives meanwhile, the server sends `SIGUSR1`: no new tile enters the first card, the tiles in flight finish, and the rest of the prompt continues in short steps.
 - A lane reserves its prompt plus up to 8,192 rows and grows. If a neighbour is in the way, it is parked in RAM and placed again.
 - If a new conversation fits only into the sum of the holes, the running ones move together first. They go through RAM and continue.
@@ -56,6 +57,14 @@ A lone conversation is faster per user because it keeps the speculation. All ans
 A 98,324-token prompt that needed such a move beside two writers was placed after 0.7 s. The longest gap of the writers was 1.1 s. Beside a long prompt they write about 16 tok/s each, because every round of 16 tokens waits for a step of 1,024 prompt tokens.
 
 See [Nano performance](NANO-PERFORMANCE.md) for measurements on fresh prompts and the effect of interrupting prompt reads.
+
+## Known limits
+
+- **Six long prompts do not always run together.** Six requests of 32,768 tokens with 128-token answers fit into the rows, but over HTTP only four were active and two waited. A conversation cannot be moved while its prompt is being read, so the free rows can be split into holes that are too small. All six finished after 118 s.
+- **Long inputs with long answers need more rows than there are.** Six times 32,768 + 1,024 tokens is over 200,704 with guards. Five run and the sixth waits.
+- **Reading several prompts is slower than reading one.** Shared reads use shorter steps: about 2,000 instead of 2,150 to 2,190 tok/s from 16,384 tokens on. With 128-token answers a group of long prompts can finish slightly later than one after another.
+- **A damaged token stream is not detected.** The server does not check the job count in `DONE` or that every lane delivered all its tokens. A simulated loss went through as a success. It has not been seen on the cards.
+- **The engine can hang when it exits right after the start.** The worker thread may run before its mutex is initialized. It happened in 7 of 160 runs of a CPU model of the loop. The service manager ends such a process after its stop timeout.
 
 ## Checks
 
