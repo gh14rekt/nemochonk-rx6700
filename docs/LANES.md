@@ -17,13 +17,37 @@ The six cards form a pipeline. One token visits them one after another, so with 
 - A lone conversation runs the ordinary three-token speculation.
 - Two or more generate together, 16 tokens per round, without speculation. Draft rows are written after each round, so speculation can resume.
 - A prompt that arrives beside running answers is read in steps of 1,024 tokens, with one round of the others between the steps.
-- While nobody is writing, two or more readers take turns with a limit of 8,192 if they all have at least that much input left. A shorter input or tail lowers the limit to 4,096. Before the first read, the scheduler knows the full input length. After a partial read it also knows the reused prefix.
+- When several requests are reading and none is writing, the usual limit is 4,096 tokens. The scheduler raises it to 8,192 for a group of similar long prompts. The final shared reads get smaller limits to keep one early writer from delaying every other prompt.
 - Only a new request at the front of the queue may interrupt a long shared step when a lane is free. If there is no suitable region, the scheduler marks the request as deferred. Its timed waits cannot repeatedly interrupt the readers. The scheduler retries admission at the next scheduling opportunity. Cancellation allows the new front of the queue to interrupt.
-- A lone prompt is read in steps of 16,384 tokens. If someone else arrives meanwhile, the server sends `SIGUSR1`: no new tile enters the first card, the tiles in flight finish, and the rest of the prompt continues in short steps.
+- A lone prompt is read in steps of 16,384 tokens. When another eligible request arrives, the server sends `SIGUSR1`. The tiles in flight finish before the scheduler chooses the next reader and limit.
 - Each admission reserves room for the input, at most 8,192 answer tokens and a guard. A lane can grow in place. If a neighbour is in the way, the conversation is requeued and may be parked in RAM and placed again.
 - An existing prefix may be reused at its current address. Otherwise, when all answers fit their reservations, the allocator uses the start of the first adequate gap. Check the full input for a partial reader and the committed length plus remaining budget for a writer. If more room could be needed, the allocator leaves growth space in the largest gap.
 - If a new conversation fits only into the sum of the holes, the running ones move together first. They go through RAM and continue.
 - Finished conversations stay on the cards until someone needs their rows, then they move to the RAM cache.
+
+### Balancing the last prompt reads
+
+The long-read policy applies when all rendered prompts are at least 16,384
+tokens, their lengths differ by at most 1,024 and their remaining counts
+differ by at most 16,384. Before the first read the scheduler counts the
+whole input. After a partial read it subtracts the prefix the engine
+actually reports. An older prompt in a reused slot cannot reduce the
+estimated length of a new request before its first read.
+
+Give the next turn to the reader with the most input left. Break ties in
+round-robin order. For `r` remaining tokens the upper bound is
+
+```
+min(8192, max(1024, 1024 * floor((r - 1) / 1024)))
+```
+
+For example, with 8,192 left, request up to 7,168. This gives the other
+readers a chance to reach their last 1,024 before the first answer starts.
+These limits apply to commands. Engine tiling, a restored prefix or an
+interruption can change the number of tokens actually read. Once a lane
+is writing, the 1,024 limit and round-robin order take precedence. A new
+queue head may still interrupt. The heuristic limits the time between
+first outputs on matched bursts. It can delay the earliest first output.
 
 Tile sizes of prefill change rounding. The engine plans the tiles as for a prompt that is alone, and shorter steps only cut that plan, so an answer does not depend on who else is using the server. Extending a cached prompt is a different split than reading it cold, with or without lanes.
 
