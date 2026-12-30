@@ -60,7 +60,7 @@ build-rx-tested/wave64-test
 
 On these GPUs, forcing wave64 alone yielded two incorrect half-wave reductions. The port exchanges values across 32-lane boundaries using wave-local LDS slots. The test covers all six devices, five workgroup sizes and several data types.
 
-Leave `NEMO_Q8I` unset. The original integer activation warmup aborted with invalid ISA, including a reduced-panel experiment. The RX build now rejects that option before starting HIP. Leave `NEMO_DSA_RADIX` unset in this profile. One experiment combining radix selection, larger chunks and other options failed at 16K. Its precise cause was not isolated. The RX build now takes the general sparse selection path beyond 8192 instead of the large resident specialization. The upstream production JSON forces different options and was not qualified for this port.
+Leave `NEMO_Q8I` unset. Its kernels need more vector registers per workgroup than one compute unit of gfx1031 holds. The runtime reports this as invalid ISA. The RX build rejects the option before starting HIP. `NEMO_PREFILL_BITS` selects separate integer kernels that fit, see [below](#integer-activations-for-prefill). Leave `NEMO_DSA_RADIX` unset in this profile. One experiment combining radix selection, larger chunks and other options failed at 16K. Its precise cause was not isolated. The RX build now takes the general sparse selection path beyond 8192 instead of the large resident specialization. The upstream production JSON forces different options and was not qualified for this port.
 
 The test used the native executable with network namespaces and read-only weights. No HTTP service was installed. A 200704-token allocation has been tested with prompts up to 16384 tokens. Full-window correctness and performance have not been established.
 
@@ -86,6 +86,67 @@ The experimental executable uses the normal Q8 path by default. It selects the n
 For the diagnostic A/B on this host use the same cuts and MTP configuration as above, with `NEMO_SERIAL_PREFILL=1 NEMO_MICRO=128`. Leave `NEMO_FDOT2` unset for A and set it to `1` for B. Presence of `NEMO_SERIAL_PREFILL` disables concurrent prefill workers, including the overlapping MTP KV worker. The target stages run in order, followed by the MTP KV pass. The split output head and decode retain their own scheduling. This mode is for functional checks and stage cost comparisons. Its throughput cannot establish performance under parallel loading.
 
 The host unexpectedly restarted during a separate, instrumented parallel experiment with a narrower kernel on the last GPU. Cause unknown. Subsequent capped runs exercised the expanded feature in the native X99 launcher with three concurrent prefill workers. The engine requires an explicit build option and runtime switch. No HTTP service was enabled.
+
+## Integer activations for prefill
+
+`NEMO_PREFILL_BITS=8` or `16` replaces the FP16 path of `NEMO_FDOT2=1` for the same eleven matrix shapes. It is off by default and needs the `NEMO_BUILD_RX_FDOT2` build. The kernels are in `src/nemo/rdna_int8.hip`.
+
+- The Q8_0 weights stay as they are. Each tile's activations are encoded once per matrix with one scale per 32 inputs. The dot products use `sdot4`.
+- 8 bits need one dot product, 16 bits need two (high and low part). Accumulation is in FP32.
+- Tiles of 16 to 128 rows qualify when the count is a multiple of 16. The FP16 path takes only full 128-row tiles, so short prompts gain most.
+- Decoding, MTP decoding and the MXFP4 expert weights do not change.
+- Each GPU stream reserves a 3.2 MiB buffer at startup.
+
+### Register limit of gfx1031
+
+A dispatch is refused when a workgroup needs more vector registers than one compute unit holds, although LLVM allows twice as many in WGP mode. ROCm 7.1 reports it as `HSA_STATUS_ERROR_INVALID_ISA`, the same status as for a wrong instruction set. The limits confirmed on two cards:
+
+- Wave32: waves per workgroup / 2 × VGPRs per lane must not exceed 1024.
+- Wave64: waves per workgroup / 2 × VGPRs per lane must not exceed 512.
+
+Check the VGPR count of every new kernel in the code object metadata.
+
+### Results on 2026-12-30
+
+Six RX 6700, cap 138 W, one request, `NEMO_STAGE_LIMIT=6`, no lanes. Prefill in tok/s:
+
+| Prompt tokens | FP16 (current) | 8 bits | 16 bits |
+| ---: | ---: | ---: | ---: |
+| 16,384 | 2,359 | 2,866 (+21%) | 2,497 (+6%) |
+| 4,096 | 2,030 | 2,517 (+24%) | 2,159 (+6%) |
+| 1,000 | 1,208 | 2,054 (+70%) | 1,887 (+56%) |
+| 300 | 811 | 1,076 (+33%) | 1,040 (+28%) |
+
+Next-token distributions compared with the FP32 path, on the model's own greedy answers (17 prompts, 48 tokens each):
+
+| | FP16 (current) | 8 bits | 16 bits |
+| --- | ---: | ---: | ---: |
+| Mean KL divergence | 0.00042 | 0.00134 | 0.00016 |
+| Same top token | 99.63% | 99.39% | 99.51% |
+
+Outputs are not bit-exact with either older path. Score the model's own answers: on arbitrary user text the loss is 4 to 8 per token and the divergence is dominated by noise.
+
+Seventy checkable tasks over HTTP with `NEMO_LANES=6`, six at a time, greedy, low effort, 391,589 prompt tokens in total, one run each:
+
+| | FP16 (current) | 8 bits | 16 bits |
+| --- | ---: | ---: | ---: |
+| Facts in long Polish text | 10 of 10 | 10 of 10 | 10 of 10 |
+| Sums over a table | 12 of 12 | 12 of 12 | 12 of 12 |
+| Tool calls after a long file | 9 of 9 | 9 of 9 | 9 of 9 |
+| Ten exact lines from a long file | 13 of 39 | 12 of 39 | 13 of 39 |
+| Same answer as FP16 | | 53 of 70 | 64 of 70 |
+| Time for the set | 407 s | 337 s | 360 s |
+
+The FP16 column is the running service, the other two are a fresh process of this branch. The model often misses the line numbers in the copying task, with every setting. 8 bits lost two of those tasks and won one, which this set cannot tell from chance. Free VRAM on the tightest card was 57 MiB with 8 bits and 61 MiB in the running service.
+
+Not tested: prompts near the full 221,952 rows and restoring a conversation from RAM.
+
+### Checks
+
+`tools/nemo_oracle/int8.hip` compares the kernels with their definition on the CPU, bit for bit. The lab build (`-DCMAKE_CXX_FLAGS=-DNEMO_RX_LAB=1`) adds two commands:
+
+- `LAB_PREFILL fdot2 mask8 mask16` selects the path per matrix shape between prompts.
+- `SCORE keep id...` returns the loss, the divergence from the kept reference and the top-1 agreement per token.
 
 ## Limiting simultaneous prefill work
 
