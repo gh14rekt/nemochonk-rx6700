@@ -114,7 +114,7 @@ draft state digests matched the independent native reference.
 
 ## Earlier measurements with 200,704 rows
 
-Six RX 6700, UD-Q4_K_XL, 200,704 rows, over HTTP, 400 tokens each, temperature 0. The prompts were already in the cache, so the totals show writing and include only the restore. New prompts share one prefill rate of about 2,000 tok/s.
+Six RX 6700, UD-Q4_K_XL, 200,704 rows, over HTTP, 400 tokens each, temperature 0. The prompts were already in the cache, so the totals show writing and include only the restore. New prompts share one prefill rate, about 2,000 tok/s then and about 2,480 with 8-bit prefill.
 
 | Users | Total tok/s | Per user | Longest gap |
 | ---: | ---: | ---: | ---: |

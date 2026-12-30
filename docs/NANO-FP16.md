@@ -1,5 +1,7 @@
 # Six fresh 32K prompts with the FP16 cache
 
+> The service has read prompts with 8-bit activations since the evening of 2026-12-30. This report used the FP16 kernels. The FP16 cache and the scheduler are the same. See the [same bursts with 8 bits](NEMO-RX6700.md#full-context-bursts-and-ram).
+
 **2026-12-30, six RX 6700 cards.** All six clients read 32,768 fresh
 tokens each and received **4,096 tokens each in 203.22 s** over local HTTP.
 All six generated together for 251 joint rounds. The intersection of

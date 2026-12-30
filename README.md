@@ -8,12 +8,39 @@ This is a port of [GCNStrata](https://github.com/0FL01/GCNStrata) at `aaf5fdb8`,
 
 - gfx1031 support, a variable number of stages and sharded GGUF input
 - Wave32 kernels for dense and MXFP4 expert projections during prefill
+- [8-bit activations](docs/NEMO-RX6700.md#integer-activations-for-prefill) for the dense projections of prefill
 - a paired GDP recurrence kernel
 - six pipeline stages with four of them speculating ahead
 - parking of idle conversations in RAM, so that returning to one does not read it again
 - [lanes](docs/LANES.md): several conversations at once, each on a different card of the pipeline
 
 ## Measured
+
+### 8-bit prefill
+
+Since the evening of 2026-12-30 the profile reads prompts with **8-bit activations** in the dense Q8_0 matrices (`NEMO_PREFILL_BITS=8`). The weights, the expert matrices and decoding are the same as before. Decode speed does not change.
+
+**FP16 → 8 bits**, six cards at 138 W each. One request, fresh prompt:
+
+| Prompt tokens | Prefill, tok/s | Gain |
+| ---: | ---: | ---: |
+| 300 | 811 → 1,076 | 33% |
+| 1,000 | 1,208 → 2,054 | 70% |
+| 4,096 | 2,030 → 2,517 | 24% |
+| 16,384 | 2,359 → 2,866 | 21% |
+| 209,297 (over HTTP) | 1,965 → 2,337 | 19% |
+
+Several clients at once over local HTTP, fresh prompts, one run per cell with 8 bits:
+
+| Clients | Input | Output | PP, tok/s | TD, tok/s | Median first output, s | All done, s |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 16,384 | 128 | 2,050 → 2,486 | 90.4 → 90.5 | 16.2 → 13.4 | 18.9 → **16.1** |
+| 6 | 32,768 | 128 | 2,052 → 2,485 | 167.3 → 165.4 | 95.5 → 78.9 | 100.6 → **83.9** |
+| 6 | 32,768 | 4,096 | 2,061 → 2,461 | 228.3 → 228.3 | 95.0 → 79.7 | 203.2 → **187.7** |
+
+Answers are not identical to the FP16 version. In 70 checkable tasks (facts in long Polish texts, sums over tables, tool calls, exact copying) FP16 solved 44 and 8 bits 43. Both missed only copying tasks. Next-token distributions move about three times further from the FP32 path than with FP16, with the same top token in 99.4% of positions against 99.6%. `NEMO_PREFILL_BITS=16` is closer to FP32 than FP16 and still faster, mostly on short prompts. [Method, limits and the 16-bit numbers](docs/NEMO-RX6700.md#integer-activations-for-prefill).
+
+The sections below were measured with the FP16 prefill kernels.
 
 ### Balanced prefill for long prompts
 
@@ -165,6 +192,8 @@ numactl --interleave=0,1 python3 -m serve.nemo \
   --engine build-rx/strata-nemo --ctx 221952 --host 127.0.0.1 --port 18087
 ```
 
-Keep the cards exclusive. The larger pool left about 60 MiB free on the tightest card in the cold HTTP run. Measure the minimum per device on your setup. Lower `--ctx` to `200704` if headroom is insufficient. See the [limits for six requests](docs/LANES.md#fp16-row-budget). The API has no authentication by default. Keep it on localhost. The RAM cache holds up to 16 GiB and is lost on restart.
+Keep the cards exclusive. The larger pool leaves about 50 MiB free on the tightest card. Measure the minimum per device on your setup. Lower `--ctx` to `200704` if headroom is insufficient. See the [limits for six requests](docs/LANES.md#fp16-row-budget). The API has no authentication by default. Keep it on localhost. The RAM cache holds up to 16 GiB and is lost on restart.
+
+The profile selects 8-bit prefill. Remove the `NEMO_PREFILL_BITS` line for the FP16 path or set it to `16`.
 
 [RX 6700 notes](docs/NEMO-RX6700.md) explain the switches and how they were tested. [RAM cache notes](docs/NEMO-X99-RAM.md) describe parking. Both record earlier experiments, so their settings can differ from the current profile.

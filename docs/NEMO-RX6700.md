@@ -89,7 +89,7 @@ The host unexpectedly restarted during a separate, instrumented parallel experim
 
 ## Integer activations for prefill
 
-`NEMO_PREFILL_BITS=8` or `16` replaces the FP16 path of `NEMO_FDOT2=1` for the same eleven matrix shapes. It is off by default and needs the `NEMO_BUILD_RX_FDOT2` build. The kernels are in `src/nemo/rdna_int8.hip`.
+`NEMO_PREFILL_BITS=8` or `16` replaces the FP16 path of `NEMO_FDOT2=1` for the same eleven matrix shapes. The engine leaves it off by default. The profile `configs/nemo-rx6700x6.env` selects 8 since 2026-12-30. It needs the `NEMO_BUILD_RX_FDOT2` build. The kernels are in `src/nemo/rdna_int8.hip`.
 
 - The Q8_0 weights stay as they are. Each tile's activations are encoded once per matrix with one scale per 32 inputs. The dot products use `sdot4`.
 - 8 bits need one dot product, 16 bits need two (high and low part). Accumulation is in FP32.
@@ -110,7 +110,7 @@ Check the VGPR count of every new kernel in the code object metadata.
 
 Six RX 6700, cap 138 W, one request, `NEMO_STAGE_LIMIT=6`, no lanes. Prefill in tok/s:
 
-| Prompt tokens | FP16 (current) | 8 bits | 16 bits |
+| Prompt tokens | FP16 | 8 bits | 16 bits |
 | ---: | ---: | ---: | ---: |
 | 16,384 | 2,359 | 2,866 (+21%) | 2,497 (+6%) |
 | 4,096 | 2,030 | 2,517 (+24%) | 2,159 (+6%) |
@@ -119,7 +119,7 @@ Six RX 6700, cap 138 W, one request, `NEMO_STAGE_LIMIT=6`, no lanes. Prefill in 
 
 Next-token distributions compared with the FP32 path, on the model's own greedy answers (17 prompts, 48 tokens each):
 
-| | FP16 (current) | 8 bits | 16 bits |
+| | FP16 | 8 bits | 16 bits |
 | --- | ---: | ---: | ---: |
 | Mean KL divergence | 0.00042 | 0.00134 | 0.00016 |
 | Same top token | 99.63% | 99.39% | 99.51% |
@@ -128,7 +128,7 @@ Outputs are not bit-exact with either older path. Score the model's own answers:
 
 Seventy checkable tasks over HTTP with `NEMO_LANES=6`, six at a time, greedy, low effort, 391,589 prompt tokens in total, one run each:
 
-| | FP16 (current) | 8 bits | 16 bits |
+| | FP16 | 8 bits | 16 bits |
 | --- | ---: | ---: | ---: |
 | Facts in long Polish text | 10 of 10 | 10 of 10 | 10 of 10 |
 | Sums over a table | 12 of 12 | 12 of 12 | 12 of 12 |
@@ -137,9 +137,23 @@ Seventy checkable tasks over HTTP with `NEMO_LANES=6`, six at a time, greedy, lo
 | Same answer as FP16 | | 53 of 70 | 64 of 70 |
 | Time for the set | 407 s | 337 s | 360 s |
 
-The FP16 column is the running service, the other two are a fresh process of this branch. The model often misses the line numbers in the copying task, with every setting. 8 bits lost two of those tasks and won one, which this set cannot tell from chance. Free VRAM on the tightest card was 57 MiB with 8 bits and 61 MiB in the running service.
+The FP16 column is the service as it ran before the change, the other two are a fresh process of the new build. The model often misses the line numbers in the copying task, with every setting. 8 bits lost two of those tasks and won one, which this set cannot tell from chance. Free VRAM on the tightest card was 57 MiB with 8 bits and 61 MiB in the FP16 service.
 
-Not tested: prompts near the full 221,952 rows and restoring a conversation from RAM.
+### Full context, bursts and RAM
+
+Checked before the release, on the installed build with 221,952 rows and six lanes:
+
+- **209,297 tokens in one prompt**, with five facts between 3% and 97% of the text. Both versions returned all five. Prefill rose from 1,965 to 2,337 tok/s, the whole request took 91.3 instead of 108.4 s. The tightest card had 52 MiB free.
+- **Cold bursts** with the harness, inputs and balanced policy of [the FP16 trial](NANO-FP16.md). One run per cell:
+
+| Requests × input + output | PP, tok/s | TD, tok/s | Median first, s | Max gap, ms | All done, s |
+|---|---:|---:|---:|---:|---:|
+| 2 × 16,384 + 128 | 2,486.0 | 90.5 | 13.36 | 48.6 | 16.06 |
+| 6 × 32,768 + 128 | 2,485.4 | 165.4 | 78.93 | 650.2 | 83.91 |
+| 6 × 32,768 + 4,096 | 2,461.3 | 228.3 | 79.72 | 1,174.7 | 187.72 |
+
+- **RAM replay** of the six 32,768-token inputs. All were restored in full without allocation failures and repeated their 128 output tokens. It took 5.77 s.
+- The two bursts of 32,768 tokens ran in one process. Neither was compared with FP16 token by token, because the versions round differently.
 
 ### Checks
 
