@@ -150,7 +150,7 @@ void q8_batch(const void* w, const float* x, float* y, int in, int out, int n, h
     if (q8i::enabled) return q8i::project(w, x, y, in, out, n, s);
     if (n == 1) return q8_plane(w,x,y,in,out,s);
 #if defined(NEMO_RX_FDOT2)
-    if (prefill_int8 && ::try_dense_int8(w,x,y,in,out,n,prefill_int8,s)) {
+    if ((prefill_int8 || prefill_int16) && ::try_dense_int8(w,x,y,in,out,n,prefill_int8,prefill_int16,s)) {
         HIP_OK(hipGetLastError());
         return;
     }

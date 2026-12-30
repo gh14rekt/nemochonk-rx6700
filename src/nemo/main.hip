@@ -44,7 +44,7 @@
 void rx_down32(const void*,const unsigned*,const int*,const int*,const void*,float*,int,hipStream_t);
 bool try_dense_fdot(const void*,const float*,float*,int,int,int,hipStream_t);
 bool dense_int8_reserve(hipStream_t);
-bool try_dense_int8(const void*,const float*,float*,int,int,int,unsigned,hipStream_t);
+bool try_dense_int8(const void*,const float*,float*,int,int,int,unsigned,unsigned,hipStream_t);
 #endif
 namespace nemo {
 constexpr int width = 3072, wide = width * 3, vocab = 262144;
@@ -66,11 +66,16 @@ const int tile_rows = [] {
 }();
 constexpr size_t scratch_words = 32000000;
 #include "q8i.hpp"
-// Prefill arithmetic of the dense Q8 matrices. NEMO_PREFILL_INT8=1 selects 8-bit activations for every listed shape,
-// NEMO_FDOT2=1 the FP16 kernels for full tiles. Neither: the FP32 path. Variables only so that a lab build can switch.
-unsigned prefill_int8=[] {
-    const char* mode=std::getenv("NEMO_PREFILL_INT8");
-    return mode && mode[0]=='1' && !mode[1] ? ~0u : 0u;
+// Prefill arithmetic of the dense Q8 matrices. NEMO_PREFILL_BITS=8 or 16 selects integer activations for every listed
+// shape, NEMO_FDOT2=1 the FP16 kernels for full tiles. Neither: the FP32 path. Variables only for the lab build.
+unsigned prefill_int8=0, prefill_int16=0;
+const bool prefill_integer=[] {
+    const char* bits=std::getenv("NEMO_PREFILL_BITS");
+    if (!bits) return false;
+    const std::string value(bits);
+    if (value!="8" && value!="16") throw std::runtime_error("NEMO_PREFILL_BITS expects 8 or 16");
+    (value=="8" ? prefill_int8 : prefill_int16)=~0u;
+    return true;
 }();
 bool prefill_fdot=[] {
     const char* mode=std::getenv("NEMO_FDOT2");
@@ -79,11 +84,11 @@ bool prefill_fdot=[] {
 void prefill_buffers(hipStream_t s) {
 #if defined(NEMO_RX_FDOT2)
 #ifndef NEMO_RX_LAB
-    if (!prefill_int8) return;
+    if (!prefill_integer) return;
 #endif
-    if (!dense_int8_reserve(s)) throw std::runtime_error("no VRAM for the 8-bit prefill buffer");
+    if (!dense_int8_reserve(s)) throw std::runtime_error("no VRAM for the integer prefill buffer");
 #else
-    if (prefill_int8) throw std::runtime_error("NEMO_PREFILL_INT8 needs a build with NEMO_BUILD_RX_FDOT2");
+    if (prefill_integer) throw std::runtime_error("NEMO_PREFILL_BITS needs a build with NEMO_BUILD_RX_FDOT2");
     (void)s;
 #endif
 }
@@ -1674,11 +1679,11 @@ void serve(Session& session) {
         }
         if (cmd=="Q" && end(in)) break;
 #ifdef NEMO_RX_LAB
-        // LAB_PREFILL fdot2 int8_mask: arithmetic of the prompts read from now on.
+        // LAB_PREFILL fdot2 mask8 mask16: arithmetic of the prompts read from now on.
         if (cmd=="LAB_PREFILL" && pending.empty()) {
-            int fdot; unsigned mask;
-            if (number(in,fdot) && number(in,mask) && end(in)) {
-                prefill_fdot=fdot; prefill_int8=mask; std::cout<<"OK"<<std::endl; continue;
+            int fdot; unsigned low,high;
+            if (number(in,fdot) && number(in,low) && number(in,high) && end(in)) {
+                prefill_fdot=fdot; prefill_int8=low; prefill_int16=high; std::cout<<"OK"<<std::endl; continue;
             }
         }
         // SCORE keep id...: force these tokens after a prompt, single-token steps. Replies with the count, then per token
