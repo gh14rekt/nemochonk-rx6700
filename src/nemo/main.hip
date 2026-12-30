@@ -22,6 +22,7 @@
 #include <cstring>
 #include <deque>
 #include <fstream>
+#include <iomanip>
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -42,6 +43,8 @@
 #if defined(NEMO_RX_FDOT2)
 void rx_down32(const void*,const unsigned*,const int*,const int*,const void*,float*,int,hipStream_t);
 bool try_dense_fdot(const void*,const float*,float*,int,int,int,hipStream_t);
+bool dense_int8_reserve(hipStream_t);
+bool try_dense_int8(const void*,const float*,float*,int,int,int,unsigned,hipStream_t);
 #endif
 namespace nemo {
 constexpr int width = 3072, wide = width * 3, vocab = 262144;
@@ -63,6 +66,27 @@ const int tile_rows = [] {
 }();
 constexpr size_t scratch_words = 32000000;
 #include "q8i.hpp"
+// Prefill arithmetic of the dense Q8 matrices. NEMO_PREFILL_INT8=1 selects 8-bit activations for every listed shape,
+// NEMO_FDOT2=1 the FP16 kernels for full tiles. Neither: the FP32 path. Variables only so that a lab build can switch.
+unsigned prefill_int8=[] {
+    const char* mode=std::getenv("NEMO_PREFILL_INT8");
+    return mode && mode[0]=='1' && !mode[1] ? ~0u : 0u;
+}();
+bool prefill_fdot=[] {
+    const char* mode=std::getenv("NEMO_FDOT2");
+    return mode && mode[0]=='1' && !mode[1];
+}();
+void prefill_buffers(hipStream_t s) {
+#if defined(NEMO_RX_FDOT2)
+#ifndef NEMO_RX_LAB
+    if (!prefill_int8) return;
+#endif
+    if (!dense_int8_reserve(s)) throw std::runtime_error("no VRAM for the 8-bit prefill buffer");
+#else
+    if (prefill_int8) throw std::runtime_error("NEMO_PREFILL_INT8 needs a build with NEMO_BUILD_RX_FDOT2");
+    (void)s;
+#endif
+}
 struct Layer {
     Model& model;
     std::string prefix;
@@ -388,6 +412,7 @@ struct Stage {
         if (std::getenv("NEMO_STAGE_STATS"))
             for (auto& marker:marks) HIP_OK(hipEventCreate(&marker));
         if (q8i::enabled) q8i::workspace(stream); // allocate before any request
+        prefill_buffers(stream);
         if (fork_decode) fork=std::make_unique<Fork>();
         r=global.alloc(tile_rows*wide);
         scratch=global.alloc(scratch_words);
@@ -1649,6 +1674,46 @@ void serve(Session& session) {
         }
         if (cmd=="Q" && end(in)) break;
 #ifdef NEMO_RX_LAB
+        // LAB_PREFILL fdot2 int8_mask: arithmetic of the prompts read from now on.
+        if (cmd=="LAB_PREFILL" && pending.empty()) {
+            int fdot; unsigned mask;
+            if (number(in,fdot) && number(in,mask) && end(in)) {
+                prefill_fdot=fdot; prefill_int8=mask; std::cout<<"OK"<<std::endl; continue;
+            }
+        }
+        // SCORE keep id...: force these tokens after a prompt, single-token steps. Replies with the count, then per token
+        // -log p, KL(kept||this) and whether the best token agrees. keep=1 stores the distributions for later runs.
+        if (cmd=="SCORE" && prompt_ready && pending.empty() && !session.tokens.empty()) {
+            static std::vector<std::vector<float>> kept;
+            int keep,id; Tokens ids; bool ok=number(in,keep) && (keep==0 || keep==1);
+            while (ok && !end(in)) if ((ok=number(in,id) && id>=0 && id<vocab)) ids.push_back(id);
+            ok=ok && !ids.empty() && session.tokens.size()+ids.size()<size_t(session.ctx) && (keep || kept.size()==ids.size());
+            if (ok) {
+                session.discard();
+                if (keep) kept.assign(ids.size(),{});
+                std::ostringstream reply; reply<<"SCORE "<<ids.size()<<std::setprecision(7);
+                std::vector<float> now(vocab);
+                for (size_t i=0;i<ids.size();++i) {
+                    if (session.device_winner>=0) session.materialize();
+                    const auto& z=session.scores;
+                    const float top=*std::max_element(z.begin(),z.end());
+                    double sum=0; for (float f:z) sum+=std::exp(double(f-top));
+                    const float shift=float(top+std::log(sum));
+                    for (int j=0;j<vocab;++j) now[j]=z[j]-shift;
+                    double kl=0; int same=1;
+                    if (keep) kept[i]=now;
+                    else {
+                        const auto& q=kept[i];
+                        for (int j=0;j<vocab;++j) if (q[j]>-40) kl+=std::exp(double(q[j]))*(double(q[j])-now[j]);
+                        same=std::max_element(q.begin(),q.end())-q.begin()==std::max_element(now.begin(),now.end())-now.begin();
+                    }
+                    reply<<' '<<-now[ids[i]]<<' '<<kl<<' '<<same;
+                    session.forward(&ids[i],1);
+                }
+                std::cout<<reply.str()<<std::endl;
+                continue;
+            }
+        }
         // Laboratory build only. Switch after P has completed and before
         // sampling, with no speculative slots left from the previous request.
         if (cmd=="LAB_DEPTH" && session.pipe3 && prompt_ready && pending.empty() &&

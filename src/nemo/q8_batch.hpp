@@ -150,12 +150,12 @@ void q8_batch(const void* w, const float* x, float* y, int in, int out, int n, h
     if (q8i::enabled) return q8i::project(w, x, y, in, out, n, s);
     if (n == 1) return q8_plane(w,x,y,in,out,s);
 #if defined(NEMO_RX_FDOT2)
+    if (prefill_int8 && ::try_dense_int8(w,x,y,in,out,n,prefill_int8,s)) {
+        HIP_OK(hipGetLastError());
+        return;
+    }
     // Only selected dense matrices in a full prefill tile are eligible.
-    static const bool fdot=[] {
-        const char* mode=std::getenv("NEMO_FDOT2");
-        return mode && std::string(mode)=="1";
-    }();
-    if (fdot && ::try_dense_fdot(w,x,y,in,out,n,s)) {
+    if (prefill_fdot && ::try_dense_fdot(w,x,y,in,out,n,s)) {
         HIP_OK(hipGetLastError());
         return;
     }
