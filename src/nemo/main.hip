@@ -73,9 +73,9 @@ const bool prefill_integer=[] {
     const char* bits=std::getenv("NEMO_PREFILL_BITS");
     if (!bits) return false;
     const std::string value(bits);
-    if (value!="8" && value!="16") throw std::runtime_error("NEMO_PREFILL_BITS expects 8 or 16");
-    (value=="8" ? prefill_int8 : prefill_int16)=~0u;
-    return true;
+    if (value=="8") prefill_int8=~0u;
+    if (value=="16") prefill_int16=~0u;
+    return true; // main() rejects any other value
 }();
 bool prefill_fdot=[] {
     const char* mode=std::getenv("NEMO_FDOT2");
@@ -1854,7 +1854,9 @@ int main(int argc,char** argv) try {
     int ctx=std::stoi(cap);
     if (ctx<=0 || ctx>350000) throw std::runtime_error("context outside 1..350000");
     if (nemo::q8i::enabled && std::string_view(NEMO_TARGET_ARCH)=="gfx1031")
-        throw std::runtime_error("NEMO_Q8I=1 failed RDNA2 warmup (HSA invalid ISA). Unset NEMO_Q8I for native Q8_0.");
+        throw std::runtime_error("NEMO_Q8I=1 needs more vector registers per workgroup than gfx1031 has. Unset it.");
+    if (nemo::prefill_integer && !nemo::prefill_int8 && !nemo::prefill_int16)
+        throw std::runtime_error("NEMO_PREFILL_BITS expects 8 or 16");
     nemo::Model model(argv[1],std::getenv("NEMO_MTP_FILE"));
     if (plan_only) {
         const std::string n=argv[4];
